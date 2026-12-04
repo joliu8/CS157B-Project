@@ -1,0 +1,38 @@
+import os
+
+import psycopg
+import pytest
+from streamlit.testing.v1 import AppTest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+@pytest.fixture
+def scratch_rows(test_db):
+    """Committed minimal rows, removed afterwards."""
+    with psycopg.connect(dbname=test_db, autocommit=True) as c:
+        sid = c.execute("INSERT INTO sellers (name, email) VALUES ('S','smoke_s@x.com') RETURNING seller_id").fetchone()[0]
+        parent = c.execute("INSERT INTO categories (name) VALUES ('smoke_parent') RETURNING category_id").fetchone()[0]
+        leaf = c.execute("INSERT INTO categories (name, parent_id) VALUES ('smoke_leaf', %s) RETURNING category_id", (parent,)).fetchone()[0]
+        c.execute("INSERT INTO products (seller_id, category_id, name, price, stock) VALUES (%s,%s,'Smoke lamp',5,3),(%s,%s,'Smoke desk',9,3)", (sid, leaf, sid, leaf))
+        c.execute("INSERT INTO customers (email, full_name) VALUES ('smoke_c@x.com','Smoke C')")
+        yield
+        c.execute("DELETE FROM order_items")
+        c.execute("DELETE FROM orders")
+        c.execute("DELETE FROM reviews")
+        c.execute("DELETE FROM products")
+        c.execute("DELETE FROM customers")
+        c.execute("DELETE FROM categories WHERE parent_id IS NOT NULL")
+        c.execute("DELETE FROM categories")
+        c.execute("DELETE FROM sellers")
+
+
+@pytest.mark.parametrize("page", ["app/app.py", "app/pages/1_Shop.py"])
+@pytest.mark.parametrize("seeded", [False, True])
+def test_pages_run_without_exception(test_db, monkeypatch, request, page, seeded):
+    monkeypatch.setenv("PGDATABASE", test_db)
+    if seeded:
+        request.getfixturevalue("scratch_rows")
+    at = AppTest.from_file(os.path.join(ROOT, page), default_timeout=30).run()
+    assert not at.exception
+    assert not at.error

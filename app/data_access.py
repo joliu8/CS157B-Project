@@ -1,0 +1,114 @@
+"""Query helpers for the Streamlit app.
+
+Every function returns (result, elapsed_ms); elapsed_ms is wall-clock time
+around execute + fetch.  Work runs inside conn.transaction(): on a fresh
+connection that commits or rolls back, and inside an already-open
+transaction it becomes a savepoint.
+"""
+import time
+
+import psycopg
+from psycopg.rows import dict_row
+
+
+def escape_like(keyword: str) -> str:
+    """Escape LIKE metacharacters (backslash first) and wrap in %...%."""
+    esc = keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{esc}%"
+
+
+def _run(conn, sql, params=None, one=False):
+    """Execute a query, return (rows, elapsed_ms)."""
+    with conn.transaction():
+        with conn.cursor(row_factory=dict_row) as cur:
+            start = time.perf_counter()
+            cur.execute(sql, params)
+            rows = cur.fetchall()
+            elapsed = (time.perf_counter() - start) * 1000
+    return rows, elapsed
+
+
+def search_products(conn, keyword=None, category_id=None, min_price=None,
+                    max_price=None, limit=50):
+    where, params = [], []
+    if keyword and keyword.strip():
+        where.append("name ILIKE %s")
+        params.append(escape_like(keyword.strip()))
+    if category_id is not None:
+        where.append("category_id = %s")
+        params.append(category_id)
+    if min_price is not None:
+        where.append("price >= %s")
+        params.append(min_price)
+    if max_price is not None:
+        where.append("price <= %s")
+        params.append(max_price)
+    sql = "SELECT * FROM v_product_catalog"
+    if where:
+        sql += " WHERE " + " AND ".join(where)
+    sql += " ORDER BY name, product_id LIMIT %s"
+    params.append(limit)
+    return _run(conn, sql, params)
+
+
+def list_categories(conn):
+    """Leaf categories (those with no children), with their parent name."""
+    return _run(conn, """
+        SELECT c.category_id, c.name, p.name AS parent_name
+        FROM categories c
+        LEFT JOIN categories p ON p.category_id = c.parent_id
+        WHERE NOT EXISTS (SELECT 1 FROM categories k WHERE k.parent_id = c.category_id)
+        ORDER BY c.name""")
+
+
+def price_bounds(conn):
+    rows, ms = _run(conn, "SELECT min(price) AS lo, max(price) AS hi FROM products")
+    r = rows[0]
+    if r["lo"] is None:
+        return (None, None), ms
+    return (float(r["lo"]), float(r["hi"])), ms
+
+
+def product_reviews(conn, product_id, limit=20):
+    return _run(conn, """
+        SELECT r.rating, r.body, r.created_at, c.full_name AS reviewer
+        FROM reviews r JOIN customers c USING (customer_id)
+        WHERE r.product_id = %s
+        ORDER BY r.created_at DESC, r.review_id DESC
+        LIMIT %s""", (product_id, limit))
+
+
+def sample_customers(conn, n=50):
+    return _run(conn, """
+        SELECT customer_id, full_name, email FROM customers
+        ORDER BY customer_id LIMIT %s""", (n,))
+
+
+def table_counts(conn):
+    """Exact row counts per table: ({table: count}, elapsed_ms)."""
+    tables = ["customers", "sellers", "categories", "products",
+              "orders", "order_items", "reviews"]
+    counts = {}
+    start = time.perf_counter()
+    with conn.transaction():
+        with conn.cursor() as cur:
+            for t in tables:  # fixed identifiers, no user input
+                cur.execute(f"SELECT count(*) FROM {t}")
+                counts[t] = cur.fetchone()[0]
+    return counts, (time.perf_counter() - start) * 1000
+
+
+def place_order(conn, customer_id, items):
+    """Returns (order_id | None, error | None, elapsed_ms)."""
+    start = time.perf_counter()
+    try:
+        with conn.transaction():
+            with conn.cursor() as cur:
+                cur.execute("SELECT place_order(%s, %s::jsonb)",
+                            (customer_id, psycopg.types.json.Jsonb(items)))
+                order_id = cur.fetchone()[0]
+        return order_id, None, (time.perf_counter() - start) * 1000
+    except psycopg.Error as e:
+        msg = (e.diag.message_primary if e.diag and e.diag.message_primary
+               else str(e))
+        return None, msg, (time.perf_counter() - start) * 1000
