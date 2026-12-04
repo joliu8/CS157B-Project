@@ -112,3 +112,19 @@ def test_seller_sales_excludes_cancelled(conn, world):
         "SELECT order_count, units_sold, revenue FROM v_seller_sales WHERE seller_id=%s",
         (world["seller"],)).fetchone()
     assert row == (1, 2, Decimal("21.00"))
+
+
+def test_seller_sales_all_cancelled_shows_zeros(conn, world):
+    s2 = conn.execute(
+        "INSERT INTO sellers(name, email) VALUES ('S2','s2@x.com') RETURNING seller_id"
+    ).fetchone()[0]
+    cat = conn.execute("SELECT category_id FROM categories").fetchone()[0]
+    p2 = conn.execute(
+        "INSERT INTO products(seller_id, category_id, name, price, stock) "
+        "VALUES (%s,%s,'P2',4.00,5) RETURNING product_id", (s2, cat)).fetchone()[0]
+    oid = _place(conn, world["cust"], [{"product_id": p2, "quantity": 2}])
+    conn.execute("UPDATE orders SET status='cancelled' WHERE order_id=%s", (oid,))
+    row = conn.execute(
+        "SELECT order_count, units_sold, revenue FROM v_seller_sales WHERE seller_id=%s",
+        (s2,)).fetchone()
+    assert row == (0, 0, Decimal("0"))

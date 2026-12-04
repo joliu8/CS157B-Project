@@ -20,16 +20,22 @@ LEFT JOIN (
     GROUP BY product_id
 ) r ON r.product_id = p.product_id;
 
--- Per-seller sales, cancelled orders excluded; sellers with no sales show zeros.
+-- Per-seller sales, cancelled orders excluded; sellers with no (non-cancelled)
+-- sales show zeros.
 CREATE OR REPLACE VIEW v_seller_sales AS
 SELECT s.seller_id,
        s.name AS seller_name,
-       COUNT(DISTINCT o.order_id)::INT AS order_count,
-       COALESCE(SUM(oi.quantity), 0)::BIGINT AS units_sold,
-       COALESCE(SUM(oi.quantity * oi.unit_price), 0)::NUMERIC(14,2) AS revenue
+       COALESCE(a.order_count, 0)::INT AS order_count,
+       COALESCE(a.units_sold, 0)::BIGINT AS units_sold,
+       COALESCE(a.revenue, 0)::NUMERIC(14,2) AS revenue
 FROM sellers s
-LEFT JOIN products p ON p.seller_id = s.seller_id
-LEFT JOIN order_items oi ON oi.product_id = p.product_id
-LEFT JOIN orders o ON o.order_id = oi.order_id AND o.status <> 'cancelled'
-WHERE oi.order_id IS NULL OR o.order_id IS NOT NULL
-GROUP BY s.seller_id, s.name;
+LEFT JOIN (
+    SELECT p.seller_id,
+           COUNT(DISTINCT oi.order_id) AS order_count,
+           SUM(oi.quantity) AS units_sold,
+           SUM(oi.quantity * oi.unit_price) AS revenue
+    FROM order_items oi
+    JOIN orders o ON o.order_id = oi.order_id AND o.status <> 'cancelled'
+    JOIN products p ON p.product_id = oi.product_id
+    GROUP BY p.seller_id
+) a ON a.seller_id = s.seller_id;
