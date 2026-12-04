@@ -1,3 +1,3 @@
 indexes,rows_inserted,total_ms,ms_per_1k_rows
-baseline,20000,369.798,18.49
-demo,20000,469.83,23.492
+baseline,20000,507.677,25.384
+demo,20000,467.215,23.361

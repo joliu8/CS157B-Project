@@ -1,7 +1,7 @@
 -- params: ('delivered',)
-Seq Scan on orders  (cost=0.00..6254.01 rows=239481 width=33) (actual time=0.003..21.235 rows=239820 loops=1)
+Seq Scan on orders  (cost=0.00..6254.00 rows=239630 width=33) (actual time=0.003..21.582 rows=239820 loops=1)
   Filter: (status = 'delivered'::text)
-  Rows Removed by Filter: 60181
+  Rows Removed by Filter: 60180
   Buffers: shared hit=2504
-Planning Time: 0.025 ms
-Execution Time: 27.500 ms
+Planning Time: 0.030 ms
+Execution Time: 27.852 ms

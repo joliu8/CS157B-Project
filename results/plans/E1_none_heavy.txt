@@ -1,9 +1,9 @@
 -- params: (8817,)
-Limit  (cost=0.42..1235.84 rows=50 width=25) (actual time=0.034..1.776 rows=50 loops=1)
+Limit  (cost=0.42..1373.85 rows=50 width=25) (actual time=0.033..1.765 rows=50 loops=1)
   Buffers: shared hit=524
-  ->  Index Scan Backward using idx_orders_date_cov on orders  (cost=0.42..14825.44 rows=600 width=25) (actual time=0.034..1.773 rows=50 loops=1)
+  ->  Index Scan Backward using idx_orders_date_cov on orders  (cost=0.42..14833.42 rows=540 width=25) (actual time=0.033..1.763 rows=50 loops=1)
         Filter: (customer_id = '8817'::smallint)
-        Rows Removed by Filter: 26026
+        Rows Removed by Filter: 26025
         Buffers: shared hit=524
-Planning Time: 0.038 ms
-Execution Time: 1.781 ms
+Planning Time: 0.034 ms
+Execution Time: 1.770 ms

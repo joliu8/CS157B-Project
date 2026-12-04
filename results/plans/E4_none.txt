@@ -1,7 +1,7 @@
 -- params: ('sarahcobb.539@mail.example.com',)
-Seq Scan on customers_email_test  (cost=0.00..442.00 rows=1 width=43) (actual time=0.026..0.913 rows=1 loops=1)
+Seq Scan on customers_email_test  (cost=0.00..442.00 rows=1 width=43) (actual time=0.029..1.009 rows=1 loops=1)
   Filter: (email = 'sarahcobb.539@mail.example.com'::text)
   Rows Removed by Filter: 19999
   Buffers: shared hit=192
-Planning Time: 0.005 ms
-Execution Time: 0.915 ms
+Planning Time: 0.006 ms
+Execution Time: 1.010 ms

@@ -1,0 +1,13 @@
+experiment,variant,param_class,mean_ms,median_ms
+E1,none,heavy,5.926,3.744
+E1,none,typical,23.419,23.469
+E1,btree_customer,heavy,1.924,1.957
+E1,btree_customer,typical,0.075,0.061
+E1,btree_customer_date,heavy,0.064,0.036
+E1,btree_customer_date,typical,0.031,0.028
+E2,none,range,11.054,11.136
+E2,cat_price,range,0.956,0.994
+E2,price_cat,range,3.885,3.818
+E3,none,all,43.122,28.686
+E3,btree_name,all,46.083,28.341
+E3,trgm_gin,all,2.32,1.999

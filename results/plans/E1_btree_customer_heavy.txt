@@ -1,16 +1,9 @@
 -- params: (8817,)
-Limit  (cost=1339.00..1339.12 rows=50 width=25) (actual time=0.298..0.302 rows=50 loops=1)
-  Buffers: shared hit=526
-  ->  Sort  (cost=1339.00..1340.35 rows=540 width=25) (actual time=0.298..0.299 rows=50 loops=1)
-        Sort Key: order_date DESC
-        Sort Method: top-N heapsort  Memory: 32kB
-        Buffers: shared hit=526
-        ->  Bitmap Heap Scan on orders  (cost=8.61..1321.06 rows=540 width=25) (actual time=0.077..0.235 rows=586 loops=1)
-              Recheck Cond: (customer_id = '8817'::smallint)
-              Heap Blocks: exact=522
-              Buffers: shared hit=526
-              ->  Bitmap Index Scan on idx_orders_customer  (cost=0.00..8.47 rows=540 width=0) (actual time=0.035..0.035 rows=586 loops=1)
-                    Index Cond: (customer_id = '8817'::smallint)
-                    Buffers: shared hit=4
+Limit  (cost=0.42..1107.36 rows=50 width=25) (actual time=0.030..1.743 rows=50 loops=1)
+  Buffers: shared hit=524
+  ->  Index Scan Backward using idx_orders_date_cov on orders  (cost=0.42..14833.42 rows=670 width=25) (actual time=0.030..1.740 rows=50 loops=1)
+        Filter: (customer_id = '8817'::smallint)
+        Rows Removed by Filter: 26025
+        Buffers: shared hit=524
 Planning Time: 0.015 ms
-Execution Time: 0.307 ms
+Execution Time: 1.747 ms

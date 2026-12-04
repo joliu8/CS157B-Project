@@ -1,7 +1,7 @@
 -- params: ('pending',)
-Seq Scan on orders  (cost=0.00..6254.01 rows=5480 width=33) (actual time=0.004..16.463 rows=5971 loops=1)
+Seq Scan on orders  (cost=0.00..6254.00 rows=5860 width=33) (actual time=0.003..16.629 rows=5970 loops=1)
   Filter: (status = 'pending'::text)
   Rows Removed by Filter: 294030
   Buffers: shared hit=2504
-Planning Time: 0.035 ms
-Execution Time: 16.623 ms
+Planning Time: 0.032 ms
+Execution Time: 16.785 ms

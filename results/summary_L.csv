@@ -1,0 +1,10 @@
+experiment,variant,mean_ms,median_ms,speedup_vs_baseline
+E1,none,15.256,22.988,1.0
+E1,btree_customer,0.938,0.165,16.27
+E1,btree_customer_date,0.046,0.034,329.26
+E2,none,11.054,11.136,1.0
+E2,cat_price,0.956,0.994,11.57
+E2,price_cat,3.885,3.818,2.85
+E3,none,43.122,28.686,1.0
+E3,btree_name,46.083,28.341,0.94
+E3,trgm_gin,2.32,1.999,18.59

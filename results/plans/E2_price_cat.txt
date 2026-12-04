@@ -1,10 +1,10 @@
 -- params: (29, Decimal('182.20'), Decimal('193.36'))
-Bitmap Heap Scan on products  (cost=13.04..46.89 rows=9 width=36) (actual time=0.034..0.044 rows=41 loops=1)
+Bitmap Heap Scan on products  (cost=13.08..46.93 rows=9 width=36) (actual time=0.034..0.045 rows=41 loops=1)
   Recheck Cond: ((price >= 182.20) AND (price <= 193.36) AND (category_id = '29'::smallint))
   Heap Blocks: exact=41
   Buffers: shared hit=44
-  ->  Bitmap Index Scan on idx_products_price_cat  (cost=0.00..13.04 rows=9 width=0) (actual time=0.031..0.031 rows=41 loops=1)
+  ->  Bitmap Index Scan on idx_products_price_cat  (cost=0.00..13.08 rows=9 width=0) (actual time=0.031..0.031 rows=41 loops=1)
         Index Cond: ((price >= 182.20) AND (price <= 193.36) AND (category_id = '29'::smallint))
         Buffers: shared hit=3
-Planning Time: 0.026 ms
-Execution Time: 0.048 ms
+Planning Time: 0.024 ms
+Execution Time: 0.049 ms
