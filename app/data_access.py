@@ -102,6 +102,48 @@ def sample_customers(conn, n=50):
         ORDER BY customer_id LIMIT %s""", (n,))
 
 
+def top_sellers(conn, n=100):
+    """Top n sellers by revenue (cancelled orders excluded, as in v_seller_sales)."""
+    return _run(conn, """
+        SELECT seller_id, seller_name, revenue FROM v_seller_sales
+        ORDER BY revenue DESC, seller_id LIMIT %s""", (n,))
+
+
+def seller_overview(conn, seller_id):
+    """One v_seller_sales row as a dict, or None for an unknown seller."""
+    rows, ms = _run(conn, "SELECT * FROM v_seller_sales WHERE seller_id = %s",
+                    (seller_id,))
+    return (rows[0] if rows else None), ms
+
+
+def seller_monthly_revenue(conn, seller_id):
+    """Revenue and units per month (first day of month), cancelled excluded."""
+    return _run(conn, """
+        SELECT date_trunc('month', o.order_date) AS month,
+               SUM(oi.quantity * oi.unit_price) AS revenue,
+               SUM(oi.quantity) AS units
+        FROM order_items oi
+        JOIN orders o ON o.order_id = oi.order_id AND o.status <> 'cancelled'
+        JOIN products p ON p.product_id = oi.product_id
+        WHERE p.seller_id = %s
+        GROUP BY 1 ORDER BY 1""", (seller_id,))
+
+
+def seller_top_products(conn, seller_id, limit=10):
+    """A seller's best products by revenue, cancelled orders excluded."""
+    return _run(conn, """
+        SELECT p.product_id, p.name,
+               SUM(oi.quantity) AS units,
+               SUM(oi.quantity * oi.unit_price) AS revenue
+        FROM order_items oi
+        JOIN orders o ON o.order_id = oi.order_id AND o.status <> 'cancelled'
+        JOIN products p ON p.product_id = oi.product_id
+        WHERE p.seller_id = %s
+        GROUP BY p.product_id, p.name
+        ORDER BY revenue DESC, p.product_id
+        LIMIT %s""", (seller_id, limit))
+
+
 def table_counts(conn):
     """Exact row counts per table: ({table: count}, elapsed_ms)."""
     tables = ["customers", "sellers", "categories", "products",

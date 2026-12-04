@@ -208,3 +208,72 @@ def test_queries_wait_for_run_live(conn, monkeypatch):
     t1.join(10)
     t2.join(10)
     assert done.is_set()
+
+
+def _sales_fixture(conn):
+    from datetime import datetime
+    with conn.cursor() as cur:
+        cur.execute("INSERT INTO sellers (name, email) VALUES ('Sales S', 'sales_s@x.com') RETURNING seller_id")
+        sid = cur.fetchone()[0]
+        cur.execute("INSERT INTO categories (name) VALUES ('sales_cat') RETURNING category_id")
+        cid = cur.fetchone()[0]
+        pids = []
+        for n, price in (("Alpha", 10), ("Beta", 4)):
+            cur.execute(
+                "INSERT INTO products (seller_id, category_id, name, price, stock) "
+                "VALUES (%s, %s, %s, %s, 100) RETURNING product_id", (sid, cid, n, price))
+            pids.append(cur.fetchone()[0])
+        cur.execute("INSERT INTO customers (email, full_name) VALUES ('sales_c@x.com', 'C') RETURNING customer_id")
+        cust = cur.fetchone()[0]
+        orders = [(datetime(2024, 1, 5), "delivered", [(pids[0], 2, 10), (pids[1], 1, 4)]),
+                  (datetime(2024, 1, 20), "paid", [(pids[0], 1, 10)]),
+                  (datetime(2024, 3, 2), "delivered", [(pids[1], 5, 4)]),
+                  (datetime(2024, 3, 9), "cancelled", [(pids[0], 50, 10)])]
+        for when, status, items in orders:
+            cur.execute("INSERT INTO orders (customer_id, order_date, status) "
+                        "VALUES (%s, %s, %s) RETURNING order_id", (cust, when, status))
+            oid = cur.fetchone()[0]
+            for pid, qty, price in items:
+                cur.execute("INSERT INTO order_items (order_id, product_id, quantity, unit_price) "
+                            "VALUES (%s, %s, %s, %s)", (oid, pid, qty, price))
+    return sid, pids
+
+
+def test_seller_overview_matches_view(conn):
+    sid, _ = _sales_fixture(conn)
+    with conn.cursor() as cur:
+        cur.execute("SELECT seller_id, seller_name, order_count, units_sold, revenue "
+                    "FROM v_seller_sales WHERE seller_id = %s", (sid,))
+        v = cur.fetchone()
+    ov, ms = da.seller_overview(conn, sid)
+    assert (ov["seller_id"], ov["seller_name"], ov["order_count"],
+            ov["units_sold"], ov["revenue"]) == v
+    assert ov["order_count"] == 3 and ov["units_sold"] == 9 and ov["revenue"] == 54
+    assert ms >= 0
+    assert da.seller_overview(conn, -1)[0] is None
+
+
+def test_seller_monthly_revenue_matches_overview_and_skips_cancelled(conn):
+    from datetime import datetime
+    sid, _ = _sales_fixture(conn)
+    ov, _ = da.seller_overview(conn, sid)
+    months, _ = da.seller_monthly_revenue(conn, sid)
+    assert [m["month"] for m in months] == [datetime(2024, 1, 1), datetime(2024, 3, 1)]
+    assert [m["revenue"] for m in months] == [34, 20]
+    assert [m["units"] for m in months] == [4, 5]
+    assert sum(m["revenue"] for m in months) == ov["revenue"]
+
+
+def test_seller_top_products_skips_cancelled(conn):
+    sid, pids = _sales_fixture(conn)
+    top, _ = da.seller_top_products(conn, sid)
+    assert [(t["product_id"], t["name"], t["units"], t["revenue"]) for t in top] == [
+        (pids[0], "Alpha", 3, 30), (pids[1], "Beta", 6, 24)]
+    assert da.seller_top_products(conn, sid, limit=1)[0][0]["name"] == "Alpha"
+
+
+def test_top_sellers_ranks_by_revenue(conn):
+    sid, _ = _sales_fixture(conn)
+    rows, ms = da.top_sellers(conn, n=5)
+    assert rows[0]["seller_id"] == sid and rows[0]["revenue"] == 54
+    assert set(rows[0]) == {"seller_id", "seller_name", "revenue"}
