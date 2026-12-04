@@ -74,3 +74,26 @@ def test_place_order_unknown_product_returns_error(conn):
     cust = _customer(conn)
     order_id, err, _ = da.place_order(conn, cust, [{"product_id": -1, "quantity": 1}])
     assert order_id is None and err
+
+
+def test_price_range_uses_cat_price_index(conn):
+    from decimal import Decimal
+    _seed(conn, ["Widget"])
+    with conn.cursor() as cur:
+        cur.execute("CREATE INDEX idx_products_cat_price ON products (category_id, price)")
+        cur.execute("SELECT category_id FROM categories WHERE name = 'da_cat'")
+        cid = cur.fetchone()[0]
+        cur.execute(
+            "INSERT INTO products (seller_id, category_id, name, price, stock) "
+            "SELECT seller_id, category_id, 'bulk ' || g, 1 + (g % 500), 1 "
+            "FROM products, generate_series(1, 5000) g WHERE name = 'Widget'")
+        cur.execute("INSERT INTO categories (name) SELECT 'da_other' || g FROM generate_series(1, 20) g")
+        cur.execute("ANALYZE products")
+        cur.execute("SET LOCAL enable_seqscan = off")
+        sql, params = da.build_search(None, cid, 5.5, 20.25)
+        assert all(isinstance(p, Decimal) for p in params if not isinstance(p, int))
+        cur.execute("EXPLAIN " + sql, params)
+        plan = "\n".join(r[0] for r in cur.fetchall())
+    assert "double precision" not in plan
+    assert "idx_products_cat_price" in plan, plan
+    assert "price >=" in plan and "price <=" in plan.split("Filter")[0]

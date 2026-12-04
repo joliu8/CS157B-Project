@@ -6,6 +6,7 @@ connection that commits or rolls back, and inside an already-open
 transaction it becomes a savepoint.
 """
 import time
+from decimal import Decimal
 
 import psycopg
 from psycopg.rows import dict_row
@@ -28,8 +29,9 @@ def _run(conn, sql, params=None, one=False):
     return rows, elapsed
 
 
-def search_products(conn, keyword=None, category_id=None, min_price=None,
-                    max_price=None, limit=50):
+def build_search(keyword=None, category_id=None, min_price=None,
+                 max_price=None, limit=50):
+    """Return (sql, params) for the product search.  Prices bind as numeric."""
     where, params = [], []
     if keyword and keyword.strip():
         where.append("name ILIKE %s")
@@ -38,16 +40,22 @@ def search_products(conn, keyword=None, category_id=None, min_price=None,
         where.append("category_id = %s")
         params.append(category_id)
     if min_price is not None:
-        where.append("price >= %s")
-        params.append(min_price)
+        where.append("price >= %s::numeric")
+        params.append(Decimal(str(min_price)))
     if max_price is not None:
-        where.append("price <= %s")
-        params.append(max_price)
+        where.append("price <= %s::numeric")
+        params.append(Decimal(str(max_price)))
     sql = "SELECT * FROM v_product_catalog"
     if where:
         sql += " WHERE " + " AND ".join(where)
     sql += " ORDER BY name, product_id LIMIT %s"
     params.append(limit)
+    return sql, params
+
+
+def search_products(conn, keyword=None, category_id=None, min_price=None,
+                    max_price=None, limit=50):
+    sql, params = build_search(keyword, category_id, min_price, max_price, limit)
     return _run(conn, sql, params)
 
 
@@ -66,7 +74,7 @@ def price_bounds(conn):
     r = rows[0]
     if r["lo"] is None:
         return (None, None), ms
-    return (float(r["lo"]), float(r["hi"])), ms
+    return (r["lo"], r["hi"]), ms
 
 
 def product_reviews(conn, product_id, limit=20):

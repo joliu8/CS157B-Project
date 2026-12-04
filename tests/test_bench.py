@@ -77,7 +77,7 @@ def test_index_changes_plan(bconn):
     rb.apply_variant(bconn, exp, exp.best)
 
 
-def test_restores_best_on_error(bench_db, monkeypatch):
+def test_restores_best_on_error(bench_db, monkeypatch, tmp_path):
     exp = EXPERIMENTS["E1"]
     best_idx = "idx_orders_customer_date"
     calls = {"n": 0}
@@ -90,7 +90,7 @@ def test_restores_best_on_error(bench_db, monkeypatch):
     c = get_conn(bench_db)
     try:
         with pytest.raises(RuntimeError):
-            rb.run_experiment(c, exp, runs=2, warmups=1)
+            rb.run_experiment(c, exp, runs=2, warmups=1, plans_dir=tmp_path)
     finally:
         c.close()
     with get_conn(bench_db) as c2:
@@ -237,7 +237,7 @@ def test_e6_delivered_prefers_seqscan(e6_db):
         c.close()
 
 
-def test_baseline_is_pk_only_and_demo_restored(bench_db, monkeypatch):
+def test_baseline_is_pk_only_and_demo_restored(bench_db, monkeypatch, tmp_path):
     exp = EXPERIMENTS["E1"]
     seen = {}
     real = rb.explain
@@ -255,7 +255,7 @@ def test_baseline_is_pk_only_and_demo_restored(bench_db, monkeypatch):
         c.autocommit = True
         rb.restore_demo(c)
         monkeypatch.setattr(rb, "explain", spy)
-        rb.run_experiment(c, exp, runs=2, warmups=1, plans_dir=None)
+        rb.run_experiment(c, exp, runs=2, warmups=1, plans_dir=tmp_path)
         monkeypatch.setattr(rb, "explain", real)
         names = index_names(c)
     finally:
