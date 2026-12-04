@@ -3,6 +3,7 @@ import argparse
 import csv
 import json
 import random
+import re
 import statistics
 from pathlib import Path
 
@@ -14,6 +15,7 @@ from db import get_conn
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 RUN_FIELDS = ["experiment", "variant", "run", "execution_ms", "top_node", "param_class", "params"]
 CLASS_FIELDS = ["experiment", "variant", "param_class", "mean_ms", "median_ms"]
+SIZE_FIELDS = ["experiment", "variant", "index_name", "size_bytes"]
 SUMMARY_FIELDS = ["experiment", "variant", "mean_ms", "median_ms", "speedup_vs_baseline"]
 
 
@@ -71,6 +73,8 @@ def _tables(exp: Experiment) -> set[str]:
 def apply_variant(conn: psycopg.Connection, exp: Experiment, name: str) -> None:
     """Drop every variant's indexes, create the named one, then ANALYZE."""
     target = next(v for v in exp.variants if v.name == name)
+    for stmt in exp.setup:
+        conn.execute(stmt)
     for v in exp.variants:
         for stmt in v.drop:
             conn.execute(stmt)
@@ -80,9 +84,21 @@ def apply_variant(conn: psycopg.Connection, exp: Experiment, name: str) -> None:
         conn.execute(f"ANALYZE {table}")
 
 
+def index_sizes(conn: psycopg.Connection, exp: Experiment, name: str) -> list[dict]:
+    """Size in bytes of each index the named variant creates."""
+    target = next(v for v in exp.variants if v.name == name)
+    out = []
+    for stmt in target.create:
+        idx = re.search(r"CREATE INDEX (\w+)", stmt).group(1)
+        size = conn.execute("select pg_relation_size(%s::regclass)", (idx,)).fetchone()[0]
+        out.append({"experiment": exp.id, "variant": name, "index_name": idx, "size_bytes": size})
+    return out
+
+
 def run_experiment(conn: psycopg.Connection, exp: Experiment, runs: int = 30,
                    warmups: int = 3, seed: int = 157,
-                   plans_dir: Path | None = None) -> list[dict]:
+                   plans_dir: Path | None = None,
+                   sizes: list[dict] | None = None) -> list[dict]:
     """Measure every variant of exp; the best variant is restored afterwards."""
     plans_dir = Path(plans_dir) if plans_dir else RESULTS_DIR / "plans"
     plans_dir.mkdir(parents=True, exist_ok=True)
@@ -93,12 +109,16 @@ def run_experiment(conn: psycopg.Connection, exp: Experiment, runs: int = 30,
     try:
         conn.execute("SET jit = off")
         rng = random.Random(seed)
+        for stmt in exp.setup:
+            conn.execute(stmt)
         classed = exp.classed_params or (lambda c, r: (exp.params(c, r), "all"))
         # same parameter sequence for every variant so they are comparable
         draws = [classed(conn, rng) for _ in range(warmups + runs)]
         classes = {cls for _, cls in draws[warmups:]}
         for variant in exp.variants:
             apply_variant(conn, exp, variant.name)
+            if sizes is not None:
+                sizes.extend(index_sizes(conn, exp, variant.name))
             for p, _ in draws[:warmups]:
                 explain(conn, exp.sql, p)
             sample: dict[str, tuple] = {}
@@ -157,7 +177,12 @@ def summarize_by_class(rows: list[dict]) -> list[dict]:
             for (e, v, c), t in groups.items()]
 
 
-def _write_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
+def _write_csv(path: Path, fields: list[str], rows: list[dict], ran: list[str] | None = None) -> None:
+    """Write rows; with `ran`, keep existing rows of experiments not in `ran`."""
+    if ran is not None and path.exists():
+        with open(path, newline="") as f:
+            kept = [r for r in csv.DictReader(f) if r["experiment"] not in ran]
+        rows = sorted(kept + rows, key=lambda r: r["experiment"])
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -182,15 +207,18 @@ def main(argv: list[str] | None = None) -> None:
     results = Path(args.results_dir)
     results.mkdir(parents=True, exist_ok=True)
     rows: list[dict] = []
+    sizes: list[dict] = []
     with get_conn(args.db) as conn:
         for i in ids:
             print(f"Running {i}: {EXPERIMENTS[i].title}")
             rows += run_experiment(conn, EXPERIMENTS[i], runs=args.runs,
-                                   warmups=args.warmups, plans_dir=results / "plans")
+                                   warmups=args.warmups, plans_dir=results / "plans", sizes=sizes)
     summary = summarize(rows)
-    _write_csv(results / f"runs_{args.scale_label}.csv", RUN_FIELDS, rows)
-    _write_csv(results / f"summary_{args.scale_label}.csv", SUMMARY_FIELDS, summary)
-    _write_csv(results / f"summary_by_class_{args.scale_label}.csv", CLASS_FIELDS, summarize_by_class(rows))
+    _write_csv(results / f"runs_{args.scale_label}.csv", RUN_FIELDS, rows, ids)
+    _write_csv(results / f"summary_{args.scale_label}.csv", SUMMARY_FIELDS, summary, ids)
+    _write_csv(results / f"summary_by_class_{args.scale_label}.csv", CLASS_FIELDS,
+               summarize_by_class(rows), ids)
+    _write_csv(results / "index_sizes.csv", SIZE_FIELDS, sizes, ids)
     for s in summary:
         print(s)
 

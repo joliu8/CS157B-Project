@@ -1,0 +1,5 @@
+experiment,variant,index_name,size_bytes
+E3,btree_name,idx_products_name,1777664
+E3,trgm_gin,idx_products_name_trgm,3072000
+E4,btree_email,idx_cet_email_btree,1196032
+E4,hash_email,idx_cet_email_hash,1064960

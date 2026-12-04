@@ -1,0 +1,12 @@
+-- params: ('%Clip%',)
+Bitmap Heap Scan on products  (cost=24.13..974.78 rows=506 width=36) (actual time=0.096..0.419 rows=573 loops=1)
+  Recheck Cond: (name ~~* '%Clip%'::text)
+  Heap Blocks: exact=469
+  Buffers: shared hit=474
+  ->  Bitmap Index Scan on idx_products_name_trgm  (cost=0.00..24.01 rows=506 width=0) (actual time=0.057..0.057 rows=573 loops=1)
+        Index Cond: (name ~~* '%Clip%'::text)
+        Buffers: shared hit=5
+Planning:
+  Buffers: shared hit=1
+Planning Time: 0.088 ms
+Execution Time: 0.437 ms

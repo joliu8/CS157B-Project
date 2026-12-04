@@ -8,3 +8,9 @@ E1,btree_customer_date,typical,0.024,0.021
 E2,none,range,4.815,4.923
 E2,cat_price,range,0.206,0.233
 E2,price_cat,range,0.842,0.695
+E3,none,all,20.623,19.364
+E3,btree_name,all,19.373,19.291
+E3,trgm_gin,all,0.652,0.575
+E4,none,all,1.036,1.042
+E4,btree_email,all,0.015,0.015
+E4,hash_email,all,0.003,0.003

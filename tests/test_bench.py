@@ -136,3 +136,54 @@ def test_plans_runs_and_classes(bench_db, tmp_path):
     assert {r["param_class"] for r in runs if r["experiment"] == "E2"} == {"range"}
     assert all(r["params"] for r in runs)
     assert all("Scan" in r["top_node"] for r in runs)
+
+
+def _plan_for(conn, exp_id, variant, seqscan_off=True):
+    exp = EXPERIMENTS[exp_id]
+    params = exp.params(conn, random.Random(157))
+    conn.rollback()
+    conn.autocommit = True
+    conn.execute("SET jit = off")
+    rb.apply_variant(conn, exp, variant)
+    if seqscan_off:
+        conn.execute("SET enable_seqscan = off")
+    try:
+        return rb.explain_text(conn, exp.sql, params), rb.explain(conn, exp.sql, params)["node_types"]
+    finally:
+        conn.execute("RESET enable_seqscan")
+        rb.apply_variant(conn, exp, exp.best)
+
+
+def test_btree_unused_for_infix(bconn):
+    text, types = _plan_for(bconn, "E3", "btree_name")
+    assert "Seq Scan" in types
+    assert "idx_products_name" not in text
+
+
+def test_trgm_used(bconn):
+    text, types = _plan_for(bconn, "E3", "trgm_gin")
+    assert "Bitmap Index Scan" in types
+    assert "idx_products_name_trgm" in text
+
+
+def test_hash_index_used(bconn):
+    text, types = _plan_for(bconn, "E4", "hash_email")
+    assert "Index Scan" in types
+    assert "idx_cet_email_hash" in text
+
+
+def test_index_sizes_and_merge(bench_db, tmp_path):
+    args = ["--runs", "2", "--warmups", "1", "--db", bench_db,
+            "--results-dir", str(tmp_path), "--scale-label", "T"]
+    rb.main(["--only", "E1"] + args)
+    rb.main(["--only", "E3,E4"] + args)
+    with open(tmp_path / "summary_T.csv", newline="") as f:
+        exps = {r["experiment"] for r in csv.DictReader(f)}
+    assert exps == {"E1", "E3", "E4"}
+    with open(tmp_path / "index_sizes.csv", newline="") as f:
+        reader = csv.DictReader(f)
+        assert reader.fieldnames == ["experiment", "variant", "index_name", "size_bytes"]
+        sizes = {(r["experiment"], r["variant"]): int(r["size_bytes"]) for r in reader}
+    assert sizes[("E3", "trgm_gin")] > 0
+    assert sizes[("E4", "hash_email")] > 0
+    assert ("E1", "btree_customer") in sizes

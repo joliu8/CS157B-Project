@@ -1,6 +1,8 @@
 -- Baseline marketplace schema (3NF). Only PK/UNIQUE indexes; experiment
 -- indexes live in a separate file.
 
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+
 CREATE TABLE customers (
     customer_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     email       TEXT NOT NULL UNIQUE,

@@ -1,0 +1,6 @@
+-- params: ('sarahcobb.539@mail.example.com',)
+Index Scan using idx_cet_email_hash on customers_email_test  (cost=0.00..8.02 rows=1 width=43) (actual time=0.001..0.001 rows=1 loops=1)
+  Index Cond: (email = 'sarahcobb.539@mail.example.com'::text)
+  Buffers: shared hit=2
+Planning Time: 0.006 ms
+Execution Time: 0.003 ms
