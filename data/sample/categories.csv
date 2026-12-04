@@ -1,0 +1,51 @@
+category_id,name,parent_id
+1,Home & Living,
+2,Kitchen,
+3,Electronics,
+4,Sports & Outdoors,
+5,Fashion,
+6,Books & Media,
+7,Beauty & Health,
+8,Garden & Tools,
+9,Lamp,1
+10,Sofa,1
+11,Rug,1
+12,Curtain,1
+13,Mirror,1
+14,Blender,2
+15,Cookware,2
+16,Knife Set,2
+17,Kettle,2
+18,Toaster,2
+19,Headphones,3
+20,Speaker,3
+21,Charger,3
+22,Monitor,3
+23,Keyboard,3
+24,Backpack,4
+25,Tent,4
+26,Yoga Mat,4
+27,Bicycle Helmet,4
+28,Water Bottle,4
+29,Jacket,5
+30,Sneakers,5
+31,Watch,5
+32,Sunglasses,5
+33,Scarf,5
+34,Notebook,6
+35,Planner,6
+36,Board Game,6
+37,Puzzle,6
+38,Poster,6
+39,Moisturizer,7
+40,Shampoo,7
+41,Toothbrush,7
+42,Candle,7
+43,Diffuser,7
+44,Massager,7
+45,Drill,8
+46,Toolbox,8
+47,Planter,8
+48,Hose,8
+49,Lantern,8
+50,Gloves,8

@@ -48,6 +48,6 @@ for f in sql/0*.sql; do
   psql -q -v ON_ERROR_STOP=1 -d "$DB" -f "$f"
 done
 
-# TODO(Task 4): generate and load data here, using $SCALE.
+PGDATABASE="$DB" .venv/bin/python -m data.generate --scale "$SCALE" --seed 157 --load
 
 echo "Database '$DB' ready (scale=$SCALE)."
