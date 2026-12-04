@@ -19,8 +19,8 @@ try:
     conn = get_app_conn()
     cats, _ = list_categories(conn)
     (lo, hi), _ = price_bounds(conn)
-if lo is not None:  # slider works in floats; the query binds numeric
-    lo, hi = float(lo), float(hi)
+    if lo is not None:  # slider works in floats; the query binds numeric
+        lo, hi = float(lo), float(hi)
     customers, _ = sample_customers(conn)
 except Exception as e:
     st.error(f"Database error: {e}")

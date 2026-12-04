@@ -34,5 +34,9 @@ def test_pages_run_without_exception(test_db, monkeypatch, request, page, seeded
     if seeded:
         request.getfixturevalue("scratch_rows")
     at = AppTest.from_file(os.path.join(ROOT, page), default_timeout=30).run()
-    assert not at.exception
-    assert not at.error
+    assert not at.exception, [e.value for e in at.exception]
+    assert not at.error, [e.value for e in at.error]
+    expected = "Marketplace" if page == "app/app.py" else "Shop"
+    assert expected in at.title[0].value
+    if seeded:  # row counts / search results must have rendered
+        assert len(at.dataframe) >= 1
