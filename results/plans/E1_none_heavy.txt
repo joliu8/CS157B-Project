@@ -1,0 +1,18 @@
+-- params: (8817,)
+Limit  (cost=5722.02..5727.77 rows=50 width=25) (actual time=7.737..8.496 rows=50 loops=1)
+  Buffers: shared hit=2540
+  ->  Gather Merge  (cost=5722.02..5764.00 rows=365 width=25) (actual time=7.737..8.493 rows=50 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=2540
+        ->  Sort  (cost=4722.01..4722.93 rows=365 width=25) (actual time=6.719..6.721 rows=38 loops=2)
+              Sort Key: order_date DESC
+              Sort Method: top-N heapsort  Memory: 32kB
+              Buffers: shared hit=2540
+              Worker 0:  Sort Method: top-N heapsort  Memory: 32kB
+              ->  Parallel Seq Scan on orders  (cost=0.00..4709.89 rows=365 width=25) (actual time=0.025..6.663 rows=293 loops=2)
+                    Filter: (customer_id = '8817'::smallint)
+                    Rows Removed by Filter: 149708
+                    Buffers: shared hit=2504
+Planning Time: 0.027 ms
+Execution Time: 8.503 ms

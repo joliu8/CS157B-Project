@@ -1,5 +1,0 @@
-Limit  (actual time=0.015 rows=13)
-  -> Sort  (actual time=0.014 rows=13)
-    -> Bitmap Heap Scan on orders  (actual time=0.012 rows=13)
-      -> Bitmap Index Scan using idx_orders_customer_date  (actual time=0.005 rows=13)
-Execution Time: 0.018 ms

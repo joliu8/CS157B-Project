@@ -1,7 +1,7 @@
 experiment,variant,mean_ms,median_ms,speedup_vs_baseline
-E1,none,8.601,8.53,1.0
-E1,btree_customer,0.114,0.035,75.56
-E1,btree_customer_date,0.027,0.028,320.15
-E2,none,4.817,4.924,1.0
-E2,cat_price,0.206,0.235,23.37
-E2,price_cat,0.845,0.702,5.7
+E1,none,8.653,8.543,1.0
+E1,btree_customer,0.115,0.035,75.55
+E1,btree_customer_date,0.032,0.025,272.68
+E2,none,4.815,4.923,1.0
+E2,cat_price,0.206,0.233,23.42
+E2,price_cat,0.842,0.695,5.72

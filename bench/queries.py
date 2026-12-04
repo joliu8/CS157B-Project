@@ -21,6 +21,8 @@ class Experiment:
     params: Callable[[psycopg.Connection, random.Random], tuple]
     variants: list[Variant]
     best: str
+    # optional: like params but also returns a label for the kind of draw
+    classed_params: Callable[[psycopg.Connection, random.Random], tuple[tuple, str]] | None = None
 
 
 # E1: order history
@@ -36,7 +38,7 @@ limit 50
 HEAVY_BUYERS = 50
 
 
-def e1_params(conn: psycopg.Connection, rng: random.Random) -> tuple:
+def e1_classed_params(conn: psycopg.Connection, rng: random.Random) -> tuple[tuple, str]:
     """Customer id drawn half from the heaviest buyers, half from typical ones."""
     counts = conn.execute(
         "select customer_id, count(*) n from orders "
@@ -44,8 +46,13 @@ def e1_params(conn: psycopg.Connection, rng: random.Random) -> tuple:
     ).fetchall()
     heavy = [c for c, _ in counts[:HEAVY_BUYERS]]
     typical = [c for c, _ in counts[HEAVY_BUYERS:]] or heavy
-    pool = heavy if rng.random() < 0.5 else typical
-    return (rng.choice(pool),)
+    is_heavy = rng.random() < 0.5
+    pool = heavy if is_heavy else typical
+    return (rng.choice(pool),), "heavy" if is_heavy else "typical"
+
+
+def e1_params(conn: psycopg.Connection, rng: random.Random) -> tuple:
+    return e1_classed_params(conn, rng)[0]
 
 
 # E2: composite index column order
@@ -55,6 +62,10 @@ select product_id, name, price
 from products
 where category_id = %s and price between %s and %s
 """
+
+
+def e2_classed_params(conn: psycopg.Connection, rng: random.Random) -> tuple[tuple, str]:
+    return e2_params(conn, rng), "range"
 
 
 def e2_params(conn: psycopg.Connection, rng: random.Random) -> tuple:
@@ -92,6 +103,7 @@ EXPERIMENTS: dict[str, Experiment] = {
                     ["DROP INDEX IF EXISTS idx_orders_customer_date"]),
         ],
         best="btree_customer_date",
+        classed_params=e1_classed_params,
     ),
     "E2": Experiment(
         id="E2",
@@ -111,5 +123,6 @@ EXPERIMENTS: dict[str, Experiment] = {
                     ["DROP INDEX IF EXISTS idx_products_price_cat"]),
         ],
         best="cat_price",
+        classed_params=e2_classed_params,
     ),
 }

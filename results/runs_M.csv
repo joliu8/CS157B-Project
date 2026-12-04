@@ -1,181 +1,181 @@
-experiment,variant,run,execution_ms,top_node
-E1,none,1,8.624,Limit
-E1,none,2,8.567,Limit
-E1,none,3,9.283,Limit
-E1,none,4,9.401,Limit
-E1,none,5,9.03,Limit
-E1,none,6,8.711,Limit
-E1,none,7,8.607,Limit
-E1,none,8,8.587,Limit
-E1,none,9,8.532,Limit
-E1,none,10,8.536,Limit
-E1,none,11,8.54,Limit
-E1,none,12,8.529,Limit
-E1,none,13,8.502,Limit
-E1,none,14,8.578,Limit
-E1,none,15,8.43,Limit
-E1,none,16,8.513,Limit
-E1,none,17,8.454,Limit
-E1,none,18,8.445,Limit
-E1,none,19,8.424,Limit
-E1,none,20,8.518,Limit
-E1,none,21,8.591,Limit
-E1,none,22,8.483,Limit
-E1,none,23,8.447,Limit
-E1,none,24,8.475,Limit
-E1,none,25,8.488,Limit
-E1,none,26,8.433,Limit
-E1,none,27,8.508,Limit
-E1,none,28,8.526,Limit
-E1,none,29,8.573,Limit
-E1,none,30,8.706,Limit
-E1,btree_customer,1,0.344,Limit
-E1,btree_customer,2,0.218,Limit
-E1,btree_customer,3,0.044,Limit
-E1,btree_customer,4,0.154,Limit
-E1,btree_customer,5,0.019,Limit
-E1,btree_customer,6,0.222,Limit
-E1,btree_customer,7,0.019,Limit
-E1,btree_customer,8,0.181,Limit
-E1,btree_customer,9,0.038,Limit
-E1,btree_customer,10,0.02,Limit
-E1,btree_customer,11,0.209,Limit
-E1,btree_customer,12,0.192,Limit
-E1,btree_customer,13,0.261,Limit
-E1,btree_customer,14,0.443,Limit
-E1,btree_customer,15,0.022,Limit
-E1,btree_customer,16,0.345,Limit
-E1,btree_customer,17,0.018,Limit
-E1,btree_customer,18,0.019,Limit
-E1,btree_customer,19,0.022,Limit
-E1,btree_customer,20,0.162,Limit
-E1,btree_customer,21,0.017,Limit
-E1,btree_customer,22,0.015,Limit
-E1,btree_customer,23,0.025,Limit
-E1,btree_customer,24,0.136,Limit
-E1,btree_customer,25,0.023,Limit
-E1,btree_customer,26,0.03,Limit
-E1,btree_customer,27,0.154,Limit
-E1,btree_customer,28,0.012,Limit
-E1,btree_customer,29,0.031,Limit
-E1,btree_customer,30,0.02,Limit
-E1,btree_customer_date,1,0.033,Limit
-E1,btree_customer_date,2,0.02,Limit
-E1,btree_customer_date,3,0.054,Limit
-E1,btree_customer_date,4,0.033,Limit
-E1,btree_customer_date,5,0.019,Limit
-E1,btree_customer_date,6,0.034,Limit
-E1,btree_customer_date,7,0.016,Limit
-E1,btree_customer_date,8,0.028,Limit
-E1,btree_customer_date,9,0.04,Limit
-E1,btree_customer_date,10,0.026,Limit
-E1,btree_customer_date,11,0.029,Limit
-E1,btree_customer_date,12,0.029,Limit
-E1,btree_customer_date,13,0.033,Limit
-E1,btree_customer_date,14,0.027,Limit
-E1,btree_customer_date,15,0.022,Limit
-E1,btree_customer_date,16,0.018,Limit
-E1,btree_customer_date,17,0.016,Limit
-E1,btree_customer_date,18,0.023,Limit
-E1,btree_customer_date,19,0.029,Limit
-E1,btree_customer_date,20,0.029,Limit
-E1,btree_customer_date,21,0.017,Limit
-E1,btree_customer_date,22,0.015,Limit
-E1,btree_customer_date,23,0.022,Limit
-E1,btree_customer_date,24,0.036,Limit
-E1,btree_customer_date,25,0.019,Limit
-E1,btree_customer_date,26,0.04,Limit
-E1,btree_customer_date,27,0.035,Limit
-E1,btree_customer_date,28,0.015,Limit
-E1,btree_customer_date,29,0.031,Limit
-E1,btree_customer_date,30,0.018,Limit
-E2,none,1,3.928,Seq Scan
-E2,none,2,4.442,Seq Scan
-E2,none,3,5.307,Seq Scan
-E2,none,4,5.173,Seq Scan
-E2,none,5,4.759,Seq Scan
-E2,none,6,4.122,Seq Scan
-E2,none,7,4.051,Seq Scan
-E2,none,8,4.852,Seq Scan
-E2,none,9,4.545,Seq Scan
-E2,none,10,4.991,Seq Scan
-E2,none,11,4.936,Seq Scan
-E2,none,12,5.515,Seq Scan
-E2,none,13,4.926,Seq Scan
-E2,none,14,4.921,Seq Scan
-E2,none,15,5.282,Seq Scan
-E2,none,16,4.93,Seq Scan
-E2,none,17,4.394,Seq Scan
-E2,none,18,5.085,Seq Scan
-E2,none,19,4.067,Seq Scan
-E2,none,20,5.367,Seq Scan
-E2,none,21,5.216,Seq Scan
-E2,none,22,4.739,Seq Scan
-E2,none,23,4.852,Seq Scan
-E2,none,24,4.162,Seq Scan
-E2,none,25,5.239,Seq Scan
-E2,none,26,4.167,Seq Scan
-E2,none,27,5.434,Seq Scan
-E2,none,28,5.199,Seq Scan
-E2,none,29,5.335,Seq Scan
-E2,none,30,4.565,Seq Scan
-E2,cat_price,1,0.04,Bitmap Heap Scan
-E2,cat_price,2,0.175,Bitmap Heap Scan
-E2,cat_price,3,0.375,Bitmap Heap Scan
-E2,cat_price,4,0.291,Bitmap Heap Scan
-E2,cat_price,5,0.247,Bitmap Heap Scan
-E2,cat_price,6,0.242,Bitmap Heap Scan
-E2,cat_price,7,0.032,Bitmap Heap Scan
-E2,cat_price,8,0.042,Bitmap Heap Scan
-E2,cat_price,9,0.26,Bitmap Heap Scan
-E2,cat_price,10,0.413,Bitmap Heap Scan
-E2,cat_price,11,0.043,Bitmap Heap Scan
-E2,cat_price,12,0.501,Bitmap Heap Scan
-E2,cat_price,13,0.063,Bitmap Heap Scan
-E2,cat_price,14,0.101,Bitmap Heap Scan
-E2,cat_price,15,0.427,Bitmap Heap Scan
-E2,cat_price,16,0.033,Bitmap Heap Scan
-E2,cat_price,17,0.094,Bitmap Heap Scan
-E2,cat_price,18,0.091,Bitmap Heap Scan
-E2,cat_price,19,0.014,Bitmap Heap Scan
-E2,cat_price,20,0.445,Bitmap Heap Scan
-E2,cat_price,21,0.268,Bitmap Heap Scan
-E2,cat_price,22,0.007,Index Scan
-E2,cat_price,23,0.04,Bitmap Heap Scan
-E2,cat_price,24,0.255,Bitmap Heap Scan
-E2,cat_price,25,0.248,Bitmap Heap Scan
-E2,cat_price,26,0.228,Bitmap Heap Scan
-E2,cat_price,27,0.376,Bitmap Heap Scan
-E2,cat_price,28,0.202,Bitmap Heap Scan
-E2,cat_price,29,0.369,Bitmap Heap Scan
-E2,cat_price,30,0.261,Bitmap Heap Scan
-E2,price_cat,1,0.071,Bitmap Heap Scan
-E2,price_cat,2,0.611,Bitmap Heap Scan
-E2,price_cat,3,1.729,Bitmap Heap Scan
-E2,price_cat,4,2.265,Bitmap Heap Scan
-E2,price_cat,5,1.215,Bitmap Heap Scan
-E2,price_cat,6,0.661,Bitmap Heap Scan
-E2,price_cat,7,0.125,Bitmap Heap Scan
-E2,price_cat,8,0.328,Bitmap Heap Scan
-E2,price_cat,9,0.86,Bitmap Heap Scan
-E2,price_cat,10,1.723,Bitmap Heap Scan
-E2,price_cat,11,0.126,Bitmap Heap Scan
-E2,price_cat,12,2.315,Bitmap Heap Scan
-E2,price_cat,13,0.253,Bitmap Heap Scan
-E2,price_cat,14,0.971,Bitmap Heap Scan
-E2,price_cat,15,1.877,Bitmap Heap Scan
-E2,price_cat,16,0.118,Bitmap Heap Scan
-E2,price_cat,17,0.315,Bitmap Heap Scan
-E2,price_cat,18,0.207,Bitmap Heap Scan
-E2,price_cat,19,0.045,Bitmap Heap Scan
-E2,price_cat,20,1.559,Bitmap Heap Scan
-E2,price_cat,21,0.925,Bitmap Heap Scan
-E2,price_cat,22,0.009,Index Scan
-E2,price_cat,23,0.148,Bitmap Heap Scan
-E2,price_cat,24,0.62,Bitmap Heap Scan
-E2,price_cat,25,0.866,Bitmap Heap Scan
-E2,price_cat,26,0.573,Bitmap Heap Scan
-E2,price_cat,27,1.7,Bitmap Heap Scan
-E2,price_cat,28,0.742,Bitmap Heap Scan
-E2,price_cat,29,1.573,Bitmap Heap Scan
-E2,price_cat,30,0.834,Bitmap Heap Scan
+experiment,variant,run,execution_ms,top_node,param_class,params
+E1,none,1,8.653,Seq Scan,heavy,"(8817,)"
+E1,none,2,8.631,Seq Scan,heavy,"(18043,)"
+E1,none,3,8.817,Seq Scan,typical,"(744,)"
+E1,none,4,8.702,Seq Scan,heavy,"(16211,)"
+E1,none,5,8.545,Seq Scan,typical,"(10136,)"
+E1,none,6,8.572,Seq Scan,heavy,"(10113,)"
+E1,none,7,8.487,Seq Scan,typical,"(2985,)"
+E1,none,8,8.787,Seq Scan,heavy,"(11811,)"
+E1,none,9,8.541,Seq Scan,typical,"(1863,)"
+E1,none,10,9.599,Seq Scan,typical,"(903,)"
+E1,none,11,9.564,Seq Scan,heavy,"(8802,)"
+E1,none,12,9.026,Seq Scan,heavy,"(16981,)"
+E1,none,13,8.719,Seq Scan,heavy,"(1068,)"
+E1,none,14,8.659,Seq Scan,heavy,"(2773,)"
+E1,none,15,8.583,Seq Scan,typical,"(11291,)"
+E1,none,16,8.726,Seq Scan,heavy,"(2773,)"
+E1,none,17,8.492,Seq Scan,typical,"(16819,)"
+E1,none,18,8.492,Seq Scan,typical,"(1395,)"
+E1,none,19,8.467,Seq Scan,typical,"(4033,)"
+E1,none,20,8.53,Seq Scan,heavy,"(7956,)"
+E1,none,21,8.481,Seq Scan,typical,"(8313,)"
+E1,none,22,8.488,Seq Scan,typical,"(1299,)"
+E1,none,23,8.47,Seq Scan,typical,"(3799,)"
+E1,none,24,8.487,Seq Scan,heavy,"(17110,)"
+E1,none,25,8.493,Seq Scan,typical,"(7648,)"
+E1,none,26,8.46,Seq Scan,typical,"(9248,)"
+E1,none,27,8.593,Seq Scan,heavy,"(18351,)"
+E1,none,28,8.495,Seq Scan,typical,"(1510,)"
+E1,none,29,8.51,Seq Scan,typical,"(1622,)"
+E1,none,30,8.522,Seq Scan,typical,"(17762,)"
+E1,btree_customer,1,0.344,Bitmap Heap Scan,heavy,"(8817,)"
+E1,btree_customer,2,0.217,Bitmap Heap Scan,heavy,"(18043,)"
+E1,btree_customer,3,0.044,Bitmap Heap Scan,typical,"(744,)"
+E1,btree_customer,4,0.154,Bitmap Heap Scan,heavy,"(16211,)"
+E1,btree_customer,5,0.022,Bitmap Heap Scan,typical,"(10136,)"
+E1,btree_customer,6,0.226,Bitmap Heap Scan,heavy,"(10113,)"
+E1,btree_customer,7,0.012,Bitmap Heap Scan,typical,"(2985,)"
+E1,btree_customer,8,0.184,Bitmap Heap Scan,heavy,"(11811,)"
+E1,btree_customer,9,0.037,Bitmap Heap Scan,typical,"(1863,)"
+E1,btree_customer,10,0.028,Bitmap Heap Scan,typical,"(903,)"
+E1,btree_customer,11,0.215,Bitmap Heap Scan,heavy,"(8802,)"
+E1,btree_customer,12,0.171,Bitmap Heap Scan,heavy,"(16981,)"
+E1,btree_customer,13,0.272,Bitmap Heap Scan,heavy,"(1068,)"
+E1,btree_customer,14,0.458,Bitmap Heap Scan,heavy,"(2773,)"
+E1,btree_customer,15,0.019,Bitmap Heap Scan,typical,"(11291,)"
+E1,btree_customer,16,0.348,Bitmap Heap Scan,heavy,"(2773,)"
+E1,btree_customer,17,0.015,Bitmap Heap Scan,typical,"(16819,)"
+E1,btree_customer,18,0.019,Bitmap Heap Scan,typical,"(1395,)"
+E1,btree_customer,19,0.02,Bitmap Heap Scan,typical,"(4033,)"
+E1,btree_customer,20,0.169,Bitmap Heap Scan,heavy,"(7956,)"
+E1,btree_customer,21,0.018,Bitmap Heap Scan,typical,"(8313,)"
+E1,btree_customer,22,0.013,Bitmap Heap Scan,typical,"(1299,)"
+E1,btree_customer,23,0.02,Bitmap Heap Scan,typical,"(3799,)"
+E1,btree_customer,24,0.137,Bitmap Heap Scan,heavy,"(17110,)"
+E1,btree_customer,25,0.021,Bitmap Heap Scan,typical,"(7648,)"
+E1,btree_customer,26,0.031,Bitmap Heap Scan,typical,"(9248,)"
+E1,btree_customer,27,0.155,Bitmap Heap Scan,heavy,"(18351,)"
+E1,btree_customer,28,0.015,Bitmap Heap Scan,typical,"(1510,)"
+E1,btree_customer,29,0.032,Bitmap Heap Scan,typical,"(1622,)"
+E1,btree_customer,30,0.02,Bitmap Heap Scan,typical,"(17762,)"
+E1,btree_customer_date,1,0.029,Index Scan,heavy,"(8817,)"
+E1,btree_customer_date,2,0.02,Index Scan,heavy,"(18043,)"
+E1,btree_customer_date,3,0.052,Bitmap Heap Scan,typical,"(744,)"
+E1,btree_customer_date,4,0.198,Bitmap Heap Scan,heavy,"(16211,)"
+E1,btree_customer_date,5,0.016,Bitmap Heap Scan,typical,"(10136,)"
+E1,btree_customer_date,6,0.035,Index Scan,heavy,"(10113,)"
+E1,btree_customer_date,7,0.016,Bitmap Heap Scan,typical,"(2985,)"
+E1,btree_customer_date,8,0.025,Index Scan,heavy,"(11811,)"
+E1,btree_customer_date,9,0.041,Bitmap Heap Scan,typical,"(1863,)"
+E1,btree_customer_date,10,0.025,Bitmap Heap Scan,typical,"(903,)"
+E1,btree_customer_date,11,0.026,Index Scan,heavy,"(8802,)"
+E1,btree_customer_date,12,0.029,Index Scan,heavy,"(16981,)"
+E1,btree_customer_date,13,0.034,Index Scan,heavy,"(1068,)"
+E1,btree_customer_date,14,0.023,Index Scan,heavy,"(2773,)"
+E1,btree_customer_date,15,0.021,Bitmap Heap Scan,typical,"(11291,)"
+E1,btree_customer_date,16,0.018,Index Scan,heavy,"(2773,)"
+E1,btree_customer_date,17,0.014,Bitmap Heap Scan,typical,"(16819,)"
+E1,btree_customer_date,18,0.021,Bitmap Heap Scan,typical,"(1395,)"
+E1,btree_customer_date,19,0.022,Bitmap Heap Scan,typical,"(4033,)"
+E1,btree_customer_date,20,0.03,Index Scan,heavy,"(7956,)"
+E1,btree_customer_date,21,0.013,Bitmap Heap Scan,typical,"(8313,)"
+E1,btree_customer_date,22,0.017,Bitmap Heap Scan,typical,"(1299,)"
+E1,btree_customer_date,23,0.02,Bitmap Heap Scan,typical,"(3799,)"
+E1,btree_customer_date,24,0.034,Index Scan,heavy,"(17110,)"
+E1,btree_customer_date,25,0.028,Bitmap Heap Scan,typical,"(7648,)"
+E1,btree_customer_date,26,0.041,Bitmap Heap Scan,typical,"(9248,)"
+E1,btree_customer_date,27,0.037,Index Scan,heavy,"(18351,)"
+E1,btree_customer_date,28,0.018,Bitmap Heap Scan,typical,"(1510,)"
+E1,btree_customer_date,29,0.028,Bitmap Heap Scan,typical,"(1622,)"
+E1,btree_customer_date,30,0.021,Bitmap Heap Scan,typical,"(17762,)"
+E2,none,1,3.941,Seq Scan,range,"(29, Decimal('182.20'), Decimal('193.36'))"
+E2,none,2,4.444,Seq Scan,range,"(20, Decimal('70.42'), Decimal('107.22'))"
+E2,none,3,5.312,Seq Scan,range,"(10, Decimal('12.13'), Decimal('36.25'))"
+E2,none,4,5.17,Seq Scan,range,"(35, Decimal('18.36'), Decimal('102.09'))"
+E2,none,5,4.768,Seq Scan,range,"(44, Decimal('47.25'), Decimal('122.07'))"
+E2,none,6,4.132,Seq Scan,range,"(39, Decimal('122.68'), Decimal('260.69'))"
+E2,none,7,4.069,Seq Scan,range,"(50, Decimal('129.85'), Decimal('148.85'))"
+E2,none,8,4.859,Seq Scan,range,"(30, Decimal('31.99'), Decimal('41.29'))"
+E2,none,9,4.526,Seq Scan,range,"(32, Decimal('65.02'), Decimal('124.95'))"
+E2,none,10,4.983,Seq Scan,range,"(14, Decimal('33.85'), Decimal('120.96'))"
+E2,none,11,4.947,Seq Scan,range,"(11, Decimal('14.26'), Decimal('15.48'))"
+E2,none,12,5.505,Seq Scan,range,"(13, Decimal('5.21'), Decimal('36.12'))"
+E2,none,13,4.949,Seq Scan,range,"(17, Decimal('17.62'), Decimal('20.77'))"
+E2,none,14,4.909,Seq Scan,range,"(49, Decimal('36.81'), Decimal('80.70'))"
+E2,none,15,5.302,Seq Scan,range,"(17, Decimal('15.59'), Decimal('56.73'))"
+E2,none,16,4.937,Seq Scan,range,"(19, Decimal('14.04'), Decimal('15.15'))"
+E2,none,17,4.384,Seq Scan,range,"(50, Decimal('71.27'), Decimal('89.74'))"
+E2,none,18,5.081,Seq Scan,range,"(11, Decimal('5.03'), Decimal('7.21'))"
+E2,none,19,4.06,Seq Scan,range,"(40, Decimal('121.54'), Decimal('127.53'))"
+E2,none,20,5.38,Seq Scan,range,"(30, Decimal('6.22'), Decimal('22.88'))"
+E2,none,21,5.194,Seq Scan,range,"(41, Decimal('8.06'), Decimal('16.95'))"
+E2,none,22,4.757,Seq Scan,range,"(17, Decimal('33.93'), Decimal('33.99'))"
+E2,none,23,4.877,Seq Scan,range,"(40, Decimal('20.80'), Decimal('22.88'))"
+E2,none,24,4.144,Seq Scan,range,"(44, Decimal('116.77'), Decimal('224.37'))"
+E2,none,25,5.214,Seq Scan,range,"(13, Decimal('5.35'), Decimal('13.61'))"
+E2,none,26,4.141,Seq Scan,range,"(25, Decimal('117.70'), Decimal('217.25'))"
+E2,none,27,5.377,Seq Scan,range,"(41, Decimal('9.43'), Decimal('31.54'))"
+E2,none,28,5.192,Seq Scan,range,"(47, Decimal('5.93'), Decimal('13.19'))"
+E2,none,29,5.298,Seq Scan,range,"(38, Decimal('12.85'), Decimal('37.58'))"
+E2,none,30,4.585,Seq Scan,range,"(18, Decimal('61.19'), Decimal('113.67'))"
+E2,cat_price,1,0.04,Bitmap Heap Scan,range,"(29, Decimal('182.20'), Decimal('193.36'))"
+E2,cat_price,2,0.18,Bitmap Heap Scan,range,"(20, Decimal('70.42'), Decimal('107.22'))"
+E2,cat_price,3,0.368,Bitmap Heap Scan,range,"(10, Decimal('12.13'), Decimal('36.25'))"
+E2,cat_price,4,0.286,Bitmap Heap Scan,range,"(35, Decimal('18.36'), Decimal('102.09'))"
+E2,cat_price,5,0.255,Bitmap Heap Scan,range,"(44, Decimal('47.25'), Decimal('122.07'))"
+E2,cat_price,6,0.245,Bitmap Heap Scan,range,"(39, Decimal('122.68'), Decimal('260.69'))"
+E2,cat_price,7,0.034,Bitmap Heap Scan,range,"(50, Decimal('129.85'), Decimal('148.85'))"
+E2,cat_price,8,0.042,Bitmap Heap Scan,range,"(30, Decimal('31.99'), Decimal('41.29'))"
+E2,cat_price,9,0.259,Bitmap Heap Scan,range,"(32, Decimal('65.02'), Decimal('124.95'))"
+E2,cat_price,10,0.414,Bitmap Heap Scan,range,"(14, Decimal('33.85'), Decimal('120.96'))"
+E2,cat_price,11,0.042,Bitmap Heap Scan,range,"(11, Decimal('14.26'), Decimal('15.48'))"
+E2,cat_price,12,0.505,Bitmap Heap Scan,range,"(13, Decimal('5.21'), Decimal('36.12'))"
+E2,cat_price,13,0.062,Bitmap Heap Scan,range,"(17, Decimal('17.62'), Decimal('20.77'))"
+E2,cat_price,14,0.09,Bitmap Heap Scan,range,"(49, Decimal('36.81'), Decimal('80.70'))"
+E2,cat_price,15,0.418,Bitmap Heap Scan,range,"(17, Decimal('15.59'), Decimal('56.73'))"
+E2,cat_price,16,0.038,Bitmap Heap Scan,range,"(19, Decimal('14.04'), Decimal('15.15'))"
+E2,cat_price,17,0.097,Bitmap Heap Scan,range,"(50, Decimal('71.27'), Decimal('89.74'))"
+E2,cat_price,18,0.09,Bitmap Heap Scan,range,"(11, Decimal('5.03'), Decimal('7.21'))"
+E2,cat_price,19,0.012,Bitmap Heap Scan,range,"(40, Decimal('121.54'), Decimal('127.53'))"
+E2,cat_price,20,0.436,Bitmap Heap Scan,range,"(30, Decimal('6.22'), Decimal('22.88'))"
+E2,cat_price,21,0.267,Bitmap Heap Scan,range,"(41, Decimal('8.06'), Decimal('16.95'))"
+E2,cat_price,22,0.007,Index Scan,range,"(17, Decimal('33.93'), Decimal('33.99'))"
+E2,cat_price,23,0.044,Bitmap Heap Scan,range,"(40, Decimal('20.80'), Decimal('22.88'))"
+E2,cat_price,24,0.252,Bitmap Heap Scan,range,"(44, Decimal('116.77'), Decimal('224.37'))"
+E2,cat_price,25,0.266,Bitmap Heap Scan,range,"(13, Decimal('5.35'), Decimal('13.61'))"
+E2,cat_price,26,0.226,Bitmap Heap Scan,range,"(25, Decimal('117.70'), Decimal('217.25'))"
+E2,cat_price,27,0.377,Bitmap Heap Scan,range,"(41, Decimal('9.43'), Decimal('31.54'))"
+E2,cat_price,28,0.206,Bitmap Heap Scan,range,"(47, Decimal('5.93'), Decimal('13.19'))"
+E2,cat_price,29,0.369,Bitmap Heap Scan,range,"(38, Decimal('12.85'), Decimal('37.58'))"
+E2,cat_price,30,0.24,Bitmap Heap Scan,range,"(18, Decimal('61.19'), Decimal('113.67'))"
+E2,price_cat,1,0.063,Bitmap Heap Scan,range,"(29, Decimal('182.20'), Decimal('193.36'))"
+E2,price_cat,2,0.598,Bitmap Heap Scan,range,"(20, Decimal('70.42'), Decimal('107.22'))"
+E2,price_cat,3,1.761,Bitmap Heap Scan,range,"(10, Decimal('12.13'), Decimal('36.25'))"
+E2,price_cat,4,2.271,Bitmap Heap Scan,range,"(35, Decimal('18.36'), Decimal('102.09'))"
+E2,price_cat,5,1.228,Bitmap Heap Scan,range,"(44, Decimal('47.25'), Decimal('122.07'))"
+E2,price_cat,6,0.656,Bitmap Heap Scan,range,"(39, Decimal('122.68'), Decimal('260.69'))"
+E2,price_cat,7,0.124,Bitmap Heap Scan,range,"(50, Decimal('129.85'), Decimal('148.85'))"
+E2,price_cat,8,0.327,Bitmap Heap Scan,range,"(30, Decimal('31.99'), Decimal('41.29'))"
+E2,price_cat,9,0.859,Bitmap Heap Scan,range,"(32, Decimal('65.02'), Decimal('124.95'))"
+E2,price_cat,10,1.724,Bitmap Heap Scan,range,"(14, Decimal('33.85'), Decimal('120.96'))"
+E2,price_cat,11,0.126,Bitmap Heap Scan,range,"(11, Decimal('14.26'), Decimal('15.48'))"
+E2,price_cat,12,2.32,Bitmap Heap Scan,range,"(13, Decimal('5.21'), Decimal('36.12'))"
+E2,price_cat,13,0.253,Bitmap Heap Scan,range,"(17, Decimal('17.62'), Decimal('20.77'))"
+E2,price_cat,14,0.982,Bitmap Heap Scan,range,"(49, Decimal('36.81'), Decimal('80.70'))"
+E2,price_cat,15,1.876,Bitmap Heap Scan,range,"(17, Decimal('15.59'), Decimal('56.73'))"
+E2,price_cat,16,0.117,Bitmap Heap Scan,range,"(19, Decimal('14.04'), Decimal('15.15'))"
+E2,price_cat,17,0.315,Bitmap Heap Scan,range,"(50, Decimal('71.27'), Decimal('89.74'))"
+E2,price_cat,18,0.207,Bitmap Heap Scan,range,"(11, Decimal('5.03'), Decimal('7.21'))"
+E2,price_cat,19,0.046,Bitmap Heap Scan,range,"(40, Decimal('121.54'), Decimal('127.53'))"
+E2,price_cat,20,1.561,Bitmap Heap Scan,range,"(30, Decimal('6.22'), Decimal('22.88'))"
+E2,price_cat,21,0.926,Bitmap Heap Scan,range,"(41, Decimal('8.06'), Decimal('16.95'))"
+E2,price_cat,22,0.01,Index Scan,range,"(17, Decimal('33.93'), Decimal('33.99'))"
+E2,price_cat,23,0.149,Bitmap Heap Scan,range,"(40, Decimal('20.80'), Decimal('22.88'))"
+E2,price_cat,24,0.601,Bitmap Heap Scan,range,"(44, Decimal('116.77'), Decimal('224.37'))"
+E2,price_cat,25,0.844,Bitmap Heap Scan,range,"(13, Decimal('5.35'), Decimal('13.61'))"
+E2,price_cat,26,0.556,Bitmap Heap Scan,range,"(25, Decimal('117.70'), Decimal('217.25'))"
+E2,price_cat,27,1.647,Bitmap Heap Scan,range,"(41, Decimal('9.43'), Decimal('31.54'))"
+E2,price_cat,28,0.733,Bitmap Heap Scan,range,"(47, Decimal('5.93'), Decimal('13.19'))"
+E2,price_cat,29,1.559,Bitmap Heap Scan,range,"(38, Decimal('12.85'), Decimal('37.58'))"
+E2,price_cat,30,0.827,Bitmap Heap Scan,range,"(18, Decimal('61.19'), Decimal('113.67'))"

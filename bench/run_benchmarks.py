@@ -12,7 +12,8 @@ from bench.queries import EXPERIMENTS, Experiment
 from db import get_conn
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
-RUN_FIELDS = ["experiment", "variant", "run", "execution_ms", "top_node"]
+RUN_FIELDS = ["experiment", "variant", "run", "execution_ms", "top_node", "param_class", "params"]
+CLASS_FIELDS = ["experiment", "variant", "param_class", "mean_ms", "median_ms"]
 SUMMARY_FIELDS = ["experiment", "variant", "mean_ms", "median_ms", "speedup_vs_baseline"]
 
 
@@ -45,6 +46,17 @@ def explain(conn: psycopg.Connection, sql: str, params: tuple) -> dict:
         "shared_hit": plan.get("Shared Hit Blocks", 0),
         "shared_read": plan.get("Shared Read Blocks", 0),
     }
+
+
+def explain_text(conn: psycopg.Connection, sql: str, params: tuple) -> str:
+    """Standard EXPLAIN (ANALYZE, BUFFERS) text output."""
+    rows = conn.execute("EXPLAIN (ANALYZE, BUFFERS) " + sql, params).fetchall()
+    return "\n".join(r[0] for r in rows)
+
+
+def _scan_node(node_types: list[str]) -> str:
+    """First scan node in the plan (Seq Scan, Index Scan, Bitmap Heap Scan, ...)."""
+    return next((n for n in node_types if "Scan" in n), node_types[0])
 
 
 def _tables(exp: Experiment) -> set[str]:
@@ -81,24 +93,31 @@ def run_experiment(conn: psycopg.Connection, exp: Experiment, runs: int = 30,
     try:
         conn.execute("SET jit = off")
         rng = random.Random(seed)
+        classed = exp.classed_params or (lambda c, r: (exp.params(c, r), "all"))
         # same parameter sequence for every variant so they are comparable
-        all_params = [exp.params(conn, rng) for _ in range(warmups + runs)]
+        draws = [classed(conn, rng) for _ in range(warmups + runs)]
+        classes = {cls for _, cls in draws[warmups:]}
         for variant in exp.variants:
             apply_variant(conn, exp, variant.name)
-            for p in all_params[:warmups]:
+            for p, _ in draws[:warmups]:
                 explain(conn, exp.sql, p)
-            last = None
-            for i, p in enumerate(all_params[warmups:], start=1):
-                last = explain(conn, exp.sql, p)
+            sample: dict[str, tuple] = {}
+            for i, (p, cls) in enumerate(draws[warmups:], start=1):
+                res = explain(conn, exp.sql, p)
+                sample.setdefault(cls, p)
                 rows.append({
                     "experiment": exp.id,
                     "variant": variant.name,
                     "run": i,
-                    "execution_ms": last["execution_ms"],
-                    "top_node": last["node_types"][0],
+                    "execution_ms": res["execution_ms"],
+                    "top_node": _scan_node(res["node_types"]),
+                    "param_class": cls,
+                    "params": str(p),
                 })
-            if last is not None:
-                (plans_dir / f"{exp.id}_{variant.name}.txt").write_text(last["plan_text"] + "\n")
+            for cls, p in sample.items():
+                suffix = f"_{cls}" if len(classes) > 1 else ""
+                (plans_dir / f"{exp.id}_{variant.name}{suffix}.txt").write_text(
+                    f"-- params: {p}\n" + explain_text(conn, exp.sql, p) + "\n")
     finally:
         try:
             conn.rollback()
@@ -127,6 +146,15 @@ def summarize(rows: list[dict]) -> list[dict]:
                 "speedup_vs_baseline": round(base / mean, 2) if base else "",
             })
     return out
+
+
+def summarize_by_class(rows: list[dict]) -> list[dict]:
+    groups: dict[tuple, list[float]] = {}
+    for r in rows:
+        groups.setdefault((r["experiment"], r["variant"], r["param_class"]), []).append(r["execution_ms"])
+    return [{"experiment": e, "variant": v, "param_class": c,
+             "mean_ms": round(statistics.mean(t), 3), "median_ms": round(statistics.median(t), 3)}
+            for (e, v, c), t in groups.items()]
 
 
 def _write_csv(path: Path, fields: list[str], rows: list[dict]) -> None:
@@ -162,6 +190,7 @@ def main(argv: list[str] | None = None) -> None:
     summary = summarize(rows)
     _write_csv(results / f"runs_{args.scale_label}.csv", RUN_FIELDS, rows)
     _write_csv(results / f"summary_{args.scale_label}.csv", SUMMARY_FIELDS, summary)
+    _write_csv(results / f"summary_by_class_{args.scale_label}.csv", CLASS_FIELDS, summarize_by_class(rows))
     for s in summary:
         print(s)
 

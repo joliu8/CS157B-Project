@@ -1,2 +1,7 @@
-Seq Scan on products  (actual time=4.55 rows=452)
-Execution Time: 4.565 ms
+-- params: (29, Decimal('182.20'), Decimal('193.36'))
+Seq Scan on products  (cost=0.00..2107.00 rows=9 width=36) (actual time=0.004..3.911 rows=41 loops=1)
+  Filter: ((price >= 182.20) AND (price <= 193.36) AND (category_id = '29'::smallint))
+  Rows Removed by Filter: 49959
+  Buffers: shared hit=1232
+Planning Time: 0.027 ms
+Execution Time: 3.915 ms

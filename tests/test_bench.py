@@ -118,5 +118,21 @@ def test_summary_columns(bench_db, tmp_path):
         rows = list(reader)
     assert {(r["experiment"], r["variant"]) for r in rows} >= {("E1", "none"), ("E2", "cat_price")}
     with open(tmp_path / "runs_T.csv", newline="") as f:
-        assert csv.DictReader(f).fieldnames == ["experiment", "variant", "run", "execution_ms", "top_node"]
-    assert (tmp_path / "plans" / "E1_btree_customer_date.txt").exists()
+        assert csv.DictReader(f).fieldnames == ["experiment", "variant", "run", "execution_ms", "top_node", "param_class", "params"]
+    assert (tmp_path / "summary_by_class_T.csv").exists()
+
+
+def test_plans_runs_and_classes(bench_db, tmp_path):
+    rb.main(["--only", "E1,E2", "--runs", "12", "--warmups", "1",
+             "--db", bench_db, "--results-dir", str(tmp_path), "--scale-label", "T"])
+    plans = tmp_path / "plans"
+    e1 = (plans / "E1_btree_customer_date_heavy.txt").read_text()
+    assert "Index Cond" in e1
+    assert (plans / "E1_none_typical.txt").exists()
+    assert "Index Cond" in (plans / "E2_cat_price.txt").read_text()
+    with open(tmp_path / "runs_T.csv", newline="") as f:
+        runs = list(csv.DictReader(f))
+    assert {r["param_class"] for r in runs if r["experiment"] == "E1"} == {"heavy", "typical"}
+    assert {r["param_class"] for r in runs if r["experiment"] == "E2"} == {"range"}
+    assert all(r["params"] for r in runs)
+    assert all("Scan" in r["top_node"] for r in runs)
