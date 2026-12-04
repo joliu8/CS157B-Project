@@ -56,7 +56,7 @@ def test_popularity_skewed(gen):
 def test_keyword_hits(gen):
     out, counts = gen
     hits = sum("lamp" in r["name"].lower() for r in rows(out, "products"))
-    assert hits / counts["products"] >= 0.002
+    assert 0.002 <= hits / counts["products"] <= 0.02
 
 
 def test_unique_review_pairs(gen):
@@ -105,3 +105,10 @@ def test_default_id_insert_after_load(loaded):
         oid = c.execute("select place_order(%s, %s::jsonb)", (cust, f'[{{"product_id": {pid}, "quantity": 1}}]')).fetchone()[0]
         assert oid
         c.rollback()
+
+
+def test_nouns_selective(gen):
+    from data.generate import NOUNS
+    names = [r["name"].lower() for r in rows(gen[0], "products")]
+    for noun in NOUNS:
+        assert sum(noun.lower() in n for n in names) / len(names) < 0.05, noun

@@ -33,7 +33,7 @@ SERIAL = {"customers": "customer_id", "sellers": "seller_id", "categories": "cat
 
 # 8 parents, 42 leaves (+8 = 50 categories). Leaf name doubles as the product "category word".
 CATEGORIES = {
-    "Home & Living": ["Lamp", "Sofa", "Rug", "Curtain", "Mirror"],
+    "Home & Living": ["Chandelier", "Sofa", "Rug", "Curtain", "Mirror"],
     "Kitchen": ["Blender", "Cookware", "Knife Set", "Kettle", "Toaster"],
     "Electronics": ["Headphones", "Speaker", "Charger", "Monitor", "Keyboard"],
     "Sports & Outdoors": ["Backpack", "Tent", "Yoga Mat", "Bicycle Helmet", "Water Bottle"],
@@ -45,9 +45,17 @@ CATEGORIES = {
 ADJECTIVES = ["Compact", "Deluxe", "Classic", "Modern", "Rustic", "Portable", "Premium",
               "Ergonomic", "Vintage", "Eco", "Smart", "Foldable", "Sleek", "Heavy-Duty",
               "Minimal", "Wireless", "Handmade", "Ultra", "Pro", "Cozy"]
-NOUNS = ["Lamp", "Set", "Kit", "Pack", "Bundle", "Edition", "Series", "Collection",
-         "Station", "Organizer", "Holder", "Stand", "Case", "Cover", "Light", "Tray",
-         "Basket", "Rack", "Panel", "Frame", "Mount", "Dock", "Pad", "Box"]
+NOUNS = ["Kit", "Pack", "Bundle", "Edition", "Series", "Collection", "Station", "Organizer",
+         "Holder", "Stand", "Case", "Cover", "Tray", "Basket", "Rack", "Panel", "Frame",
+         "Mount", "Dock", "Pad", "Box", "Cabinet", "Shelf", "Hanger", "Cushion", "Pillow",
+         "Blanket", "Drawer", "Crate", "Bin", "Pouch", "Wallet", "Sleeve", "Strap", "Clip",
+         "Hook", "Bracket", "Adapter", "Cable", "Stylus", "Cradle", "Canopy", "Awning",
+         "Trolley", "Cart", "Caddy", "Dispenser", "Sprayer", "Filter", "Cartridge", "Mat",
+         "Liner", "Wrap", "Tote", "Satchel", "Pendant", "Bookend", "Coaster", "Trivet",
+         "Ladle", "Whisk", "Colander", "Grater", "Canister", "Pitcher", "Tumbler", "Carafe",
+         "Hammock", "Lounger", "Stool", "Bench", "Ottoman", "Hamper", "Easel", "Tripod",
+         "Gimbal", "Remote", "Beacon", "Compass", "Pedometer", "Thermos"]
+LAMP_RATE = 0.01  # "Lamp" is a rare noun so the keyword matches a few hundred rows at M
 DESC_WORDS = ("durable lightweight versatile everyday reliable stylish practical sturdy "
               "efficient comfortable elegant compact easy quality design built finish "
               "perfect gift home office travel daily use").split()
@@ -134,7 +142,7 @@ def generate(scale: float, seed: int, out_dir: Path) -> dict[str, int]:
             price = min(9999.99, max(0.99, round(rng.lognormvariate(leaf_mu[cat], 0.6), 2)))
             prices[pid] = f"{price:.2f}"
             stock = rng.randint(51, 500) if rng.random() < 0.9 else rng.randint(0, 50)
-            name = f"{rng.choice(ADJECTIVES)} {rng.choice(NOUNS)} {word}"
+            name = f"{rng.choice(ADJECTIVES)} {"Lamp" if rng.random() < LAMP_RATE else rng.choice(NOUNS)} {word}"
             desc = " ".join(rng.choices(DESC_WORDS, k=rng.randint(8, 16))).capitalize() + "."
             yield [pid, rng.choices(seller_ids, cum_weights=seller_cum)[0], cat, name, desc,
                    prices[pid], stock, _ts(rand_date(SPAN_DAYS + 365))]

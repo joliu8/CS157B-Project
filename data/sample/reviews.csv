@@ -1,1001 +1,1001 @@
 review_id,product_id,customer_id,rating,body,created_at
-1,14422,8151,4,Solid product for the price.,2026-12-01 00:00:00
-2,37983,14199,2,Arrived late but fine.,2025-05-14 16:26:51
-3,35106,10069,4,Arrived late but fine.,2023-12-28 01:15:30
-4,2222,2001,5,Not what I expected.,2025-05-07 22:58:02
-5,14788,7292,4,"Great value, would buy again.",2026-07-15 09:06:12
-6,15889,17649,5,Not what I expected.,2025-03-14 10:51:07
-7,26957,18673,3,"Decent, nothing special.",2026-04-30 13:25:03
-8,49698,13230,5,Arrived late but fine.,2025-01-15 20:54:55
-9,5375,12135,3,Not what I expected.,2024-03-31 18:07:19
-10,46718,12317,5,Broke after a month.,2024-07-10 00:44:55
-11,20609,2862,3,Works as described.,2023-12-10 02:57:28
-12,15203,2282,3,Arrived late but fine.,2025-07-16 04:23:54
-13,27714,6707,3,Broke after a month.,2024-04-06 22:23:11
-14,33071,9569,1,Solid product for the price.,2024-09-06 18:15:06
-15,191,5636,4,Broke after a month.,2024-05-20 05:17:43
-16,30470,12483,5,Arrived late but fine.,2026-10-09 08:33:29
-17,14197,7520,1,Excellent quality!,2026-06-20 06:52:58
-18,26120,16370,5,Not what I expected.,2026-02-05 06:18:49
-19,42745,8969,5,Solid product for the price.,2026-06-16 08:45:48
-20,15782,5520,3,Works as described.,2025-02-28 19:21:40
-21,1825,4986,5,Works as described.,2026-05-28 11:23:07
-22,38751,2136,1,Works as described.,2025-04-23 02:26:12
-23,15203,19864,4,"Great value, would buy again.",2025-05-19 02:18:34
-24,46580,6098,5,"Great value, would buy again.",2024-03-05 17:48:17
-25,29681,14887,5,Broke after a month.,2026-12-01 00:00:00
-26,36946,4936,5,Arrived late but fine.,2026-06-03 02:57:24
-27,26147,14498,5,"Decent, nothing special.",2025-02-27 17:25:58
-28,10976,2825,5,Not what I expected.,2025-04-11 21:20:26
-29,26514,1678,5,"Great value, would buy again.",2024-05-25 02:47:17
-30,18851,2762,5,Packaging was damaged but product is OK.,2025-07-25 05:20:53
-31,6866,17014,5,Not what I expected.,2024-10-27 21:28:47
-32,1724,7009,4,Broke after a month.,2025-03-17 17:35:01
-33,22295,8298,4,Works as described.,2025-10-27 07:27:57
-34,15014,8546,2,Excellent quality!,2025-07-21 14:11:28
-35,47508,18038,2,"Great value, would buy again.",2024-08-03 22:05:43
-36,42531,19036,5,"Love it, highly recommend.",2024-11-21 14:02:23
-37,15203,1104,4,Excellent quality!,2025-11-02 20:04:46
-38,37481,14473,4,"Decent, nothing special.",2024-11-23 06:29:47
-39,32845,4541,5,Not what I expected.,2024-03-22 16:31:02
-40,5796,4489,4,Solid product for the price.,2025-03-06 16:11:07
-41,47463,16237,5,Excellent quality!,2025-07-01 14:30:01
-42,49776,4310,4,"Love it, highly recommend.",2024-06-30 21:20:50
-43,18959,711,4,"Great value, would buy again.",2024-05-15 10:51:06
-44,44951,7292,5,"Great value, would buy again.",2026-02-23 19:20:52
-45,13520,15978,4,Arrived late but fine.,2024-12-14 09:36:51
-46,13600,5221,4,Works as described.,2026-03-14 19:17:15
-47,25557,1614,5,"Love it, highly recommend.",2026-09-13 10:33:44
-48,36942,4830,3,Broke after a month.,2026-01-27 22:22:44
-49,20549,3555,5,Excellent quality!,2024-03-06 08:13:47
-50,14772,10511,4,Packaging was damaged but product is OK.,2025-06-06 10:58:45
-51,26034,12904,4,Broke after a month.,2024-07-27 22:00:14
-52,11988,11042,5,Arrived late but fine.,2025-02-15 17:32:22
-53,30965,1605,5,"Love it, highly recommend.",2025-05-09 03:12:41
-54,3300,262,2,Works as described.,2026-09-23 06:29:18
-55,2370,367,4,"Decent, nothing special.",2026-03-25 10:08:04
-56,15148,709,2,"Love it, highly recommend.",2023-12-24 08:05:28
-57,12995,6806,5,Works as described.,2024-10-23 00:08:02
-58,47685,18964,4,Solid product for the price.,2025-02-27 14:44:42
-59,32293,7297,4,Works as described.,2025-10-27 13:13:49
-60,48267,6313,5,Excellent quality!,2024-01-03 06:27:07
-61,26431,15263,5,Arrived late but fine.,2025-06-28 09:43:08
-62,9221,7924,4,"Love it, highly recommend.",2026-06-21 03:59:50
-63,14772,16450,5,Works as described.,2025-02-27 23:16:13
-64,44736,4793,3,Works as described.,2025-12-03 11:58:35
-65,7713,5103,4,Excellent quality!,2024-06-07 06:00:56
-66,633,12116,5,Works as described.,2025-03-31 01:51:31
-67,19881,8187,4,Solid product for the price.,2024-08-03 11:44:28
-68,12841,6431,4,Broke after a month.,2025-03-20 06:58:41
-69,22583,10640,4,Works as described.,2026-06-06 00:33:24
-70,37534,15401,1,"Love it, highly recommend.",2026-03-16 00:51:17
-71,33785,8376,4,Excellent quality!,2026-05-04 08:06:25
-72,22025,7057,2,Arrived late but fine.,2025-07-11 10:21:07
-73,46580,16492,3,"Great value, would buy again.",2024-01-04 22:34:37
-74,37874,11304,4,Broke after a month.,2024-09-24 17:17:46
-75,30982,6747,5,"Great value, would buy again.",2025-03-02 19:34:22
-76,15038,14874,4,Broke after a month.,2024-03-29 17:05:23
-77,26409,18885,5,Broke after a month.,2026-10-04 19:11:15
-78,30734,2662,5,"Decent, nothing special.",2024-07-31 07:10:47
-79,22068,7913,5,"Decent, nothing special.",2024-07-20 00:43:07
-80,33799,6400,4,Packaging was damaged but product is OK.,2024-04-11 04:11:34
-81,43343,7026,5,Not what I expected.,2025-08-18 22:25:33
-82,49862,16458,4,Broke after a month.,2025-06-24 15:01:03
-83,42350,5209,3,Not what I expected.,2024-09-28 10:44:44
-84,8381,8906,4,Arrived late but fine.,2026-12-01 00:00:00
-85,9436,7580,4,"Decent, nothing special.",2025-04-11 15:46:18
-86,14772,16953,3,Arrived late but fine.,2024-08-02 12:10:11
-87,10242,2093,4,Not what I expected.,2025-09-08 18:26:17
-88,34871,17300,4,Arrived late but fine.,2023-12-11 23:52:44
-89,11988,7013,5,Packaging was damaged but product is OK.,2025-10-21 17:05:14
-90,22854,18889,5,Arrived late but fine.,2025-06-12 00:30:58
-91,12529,16462,5,Packaging was damaged but product is OK.,2024-07-28 22:21:24
-92,45604,7536,5,"Decent, nothing special.",2024-12-16 06:02:20
-93,14772,10162,5,Broke after a month.,2024-02-02 21:16:41
-94,18,632,5,"Decent, nothing special.",2024-02-10 12:48:13
-95,42520,16397,2,Excellent quality!,2026-07-11 09:57:26
-96,33747,13302,5,Broke after a month.,2026-09-14 05:11:26
-97,32822,18986,4,"Love it, highly recommend.",2026-12-01 00:00:00
-98,45082,7251,4,"Great value, would buy again.",2026-02-10 23:42:07
-99,11383,19137,5,Broke after a month.,2026-07-21 14:21:39
-100,42923,7743,3,Arrived late but fine.,2025-08-05 09:30:57
-101,34289,6123,4,Excellent quality!,2026-03-16 22:28:35
-102,49193,11527,5,Works as described.,2025-07-03 17:51:44
-103,48978,4199,4,Broke after a month.,2024-02-23 02:13:48
-104,17109,5196,5,"Great value, would buy again.",2025-02-03 13:24:30
-105,29376,10506,3,"Love it, highly recommend.",2026-02-02 01:58:50
-106,15447,18940,3,Arrived late but fine.,2025-02-27 13:43:20
-107,38464,5651,5,"Decent, nothing special.",2026-10-16 12:55:13
-108,8669,6080,5,Solid product for the price.,2024-12-17 18:20:18
-109,36196,19889,5,Solid product for the price.,2024-01-27 00:42:30
-110,14944,16669,3,Packaging was damaged but product is OK.,2025-10-04 04:35:08
-111,42743,12836,5,Solid product for the price.,2025-04-04 22:29:18
-112,14931,8574,5,Packaging was damaged but product is OK.,2024-04-26 13:38:01
-113,5955,1340,4,Excellent quality!,2026-11-10 10:55:22
-114,49441,14433,1,"Great value, would buy again.",2026-01-23 01:53:01
-115,15203,14900,4,Broke after a month.,2026-03-22 20:50:04
-116,8020,18074,4,"Great value, would buy again.",2025-12-22 23:59:01
-117,9098,15897,5,"Love it, highly recommend.",2025-08-16 21:01:33
-118,2610,10002,4,Solid product for the price.,2026-08-10 05:49:14
-119,27319,14897,4,Arrived late but fine.,2026-09-03 04:07:03
-120,30267,1765,5,"Decent, nothing special.",2025-08-02 10:11:00
-121,32144,10352,5,Not what I expected.,2026-08-18 17:54:54
-122,6304,5491,4,Excellent quality!,2026-07-02 15:26:48
-123,25557,12233,4,Not what I expected.,2024-09-23 23:46:58
-124,6505,3294,5,"Great value, would buy again.",2024-01-10 10:39:14
-125,39032,14416,5,"Love it, highly recommend.",2024-10-04 06:55:09
-126,11552,4635,5,Arrived late but fine.,2026-04-02 13:56:43
-127,3038,4588,4,Solid product for the price.,2026-05-10 18:02:01
-128,39483,14560,5,"Great value, would buy again.",2025-09-20 20:11:02
-129,16782,16369,2,Not what I expected.,2025-11-20 10:45:46
-130,2817,1126,5,Arrived late but fine.,2026-02-12 19:06:00
-131,3072,8888,5,"Great value, would buy again.",2024-07-11 05:00:48
-132,6901,4862,4,Arrived late but fine.,2026-09-10 13:18:44
-133,29956,17692,5,"Great value, would buy again.",2025-07-07 09:12:48
-134,2857,10431,1,"Decent, nothing special.",2024-06-04 13:31:05
-135,43282,1985,3,Arrived late but fine.,2024-07-02 09:43:43
-136,26647,16823,5,Packaging was damaged but product is OK.,2024-11-21 06:57:23
-137,13270,4830,2,Broke after a month.,2025-04-20 04:53:35
-138,1559,7724,4,Works as described.,2026-07-24 10:19:57
-139,2437,5204,5,"Decent, nothing special.",2025-07-05 22:07:40
-140,30807,9705,4,Solid product for the price.,2026-04-06 06:06:35
-141,38621,17836,5,"Great value, would buy again.",2025-09-25 13:14:37
-142,49708,18587,2,Not what I expected.,2024-11-23 00:24:22
-143,45296,14755,5,Excellent quality!,2023-12-31 08:10:20
-144,18056,17940,3,Not what I expected.,2024-12-12 21:05:02
-145,29544,5978,5,Works as described.,2026-07-15 20:53:59
-146,19904,9243,5,"Decent, nothing special.",2025-01-28 06:41:52
-147,46580,19876,3,Works as described.,2024-04-22 20:46:58
-148,39164,15026,4,Broke after a month.,2024-08-19 13:04:13
-149,6366,6178,5,Broke after a month.,2026-09-07 17:38:03
-150,32215,8624,4,Not what I expected.,2026-04-23 10:07:32
-151,8344,8038,4,"Love it, highly recommend.",2024-10-19 04:04:27
-152,45366,2474,4,Excellent quality!,2025-11-03 09:07:10
-153,23123,6005,4,Broke after a month.,2024-10-23 04:37:15
-154,11988,3394,5,Arrived late but fine.,2024-03-28 16:14:02
-155,40793,13117,4,"Love it, highly recommend.",2026-08-18 05:05:00
-156,16839,426,5,Works as described.,2026-05-07 09:12:24
-157,11537,17990,5,Broke after a month.,2025-10-11 22:10:38
-158,31639,16462,5,Solid product for the price.,2025-07-08 16:22:39
-159,19354,17709,5,Packaging was damaged but product is OK.,2024-03-08 05:10:25
-160,28957,19605,5,Solid product for the price.,2026-06-01 23:55:05
-161,27238,1306,5,Not what I expected.,2024-10-16 10:12:18
-162,11161,19159,5,Not what I expected.,2025-03-06 09:17:14
-163,12379,14236,2,Solid product for the price.,2024-03-12 09:18:24
-164,47164,6300,4,Solid product for the price.,2026-03-25 10:59:14
-165,48267,9458,5,Not what I expected.,2026-11-05 00:06:37
-166,46802,8794,5,Excellent quality!,2026-04-15 13:42:41
-167,41793,7523,4,Excellent quality!,2024-12-15 18:09:41
-168,35855,8952,4,Not what I expected.,2025-05-30 15:08:45
-169,4715,8719,4,Solid product for the price.,2025-08-29 13:57:53
-170,43607,13100,1,Not what I expected.,2024-01-25 06:17:41
-171,22506,6270,5,"Love it, highly recommend.",2026-06-10 01:26:06
-172,6505,9827,5,Broke after a month.,2025-08-17 22:39:28
-173,6058,16732,5,Packaging was damaged but product is OK.,2026-03-07 22:01:29
-174,22489,19927,5,"Love it, highly recommend.",2025-12-06 06:47:23
-175,45308,3496,4,Broke after a month.,2025-04-06 01:27:47
-176,11988,14421,5,Arrived late but fine.,2024-09-20 17:17:57
-177,35067,11866,4,"Love it, highly recommend.",2026-05-04 09:31:09
-178,17088,11995,4,"Love it, highly recommend.",2025-10-07 19:18:22
-179,31265,6372,4,Works as described.,2025-04-10 22:44:55
-180,8870,14741,5,Packaging was damaged but product is OK.,2024-02-26 03:10:06
-181,40748,8130,5,Packaging was damaged but product is OK.,2024-10-04 22:22:06
-182,1185,3834,5,"Decent, nothing special.",2025-12-24 04:48:24
-183,40773,6203,4,Arrived late but fine.,2025-01-14 00:25:22
-184,10721,16407,3,Excellent quality!,2024-02-14 07:46:31
-185,19710,12923,5,Broke after a month.,2025-07-27 06:20:50
-186,11988,5839,4,Excellent quality!,2024-06-02 01:41:33
-187,15912,2442,4,Solid product for the price.,2025-08-11 08:23:34
-188,32416,14302,5,Works as described.,2025-10-25 11:28:23
-189,33747,12000,5,"Love it, highly recommend.",2024-04-13 23:01:02
-190,38618,5972,3,Works as described.,2025-12-28 01:29:09
-191,6700,3416,5,Broke after a month.,2026-08-16 04:26:35
-192,29370,685,5,Not what I expected.,2025-09-24 10:36:17
-193,26469,1694,4,Works as described.,2025-11-10 08:09:51
-194,49698,6749,4,"Great value, would buy again.",2026-11-07 22:52:01
-195,10789,17723,4,"Great value, would buy again.",2025-08-19 09:44:13
-196,33692,13576,5,Not what I expected.,2025-08-22 05:03:34
-197,813,16103,5,Not what I expected.,2024-07-05 16:47:40
-198,30938,11436,5,Arrived late but fine.,2025-06-09 17:57:23
-199,9795,14161,3,Works as described.,2025-03-02 06:26:46
-200,6587,11230,2,"Great value, would buy again.",2024-08-22 08:11:44
-201,7216,11745,3,Broke after a month.,2026-05-06 00:11:39
-202,18026,10818,4,"Great value, would buy again.",2024-02-25 16:13:20
-203,32592,15666,5,Packaging was damaged but product is OK.,2025-03-29 15:03:10
-204,34134,9147,5,Not what I expected.,2025-11-09 21:17:12
-205,43543,3533,5,Works as described.,2025-01-26 21:10:07
-206,32362,8610,5,Arrived late but fine.,2025-01-29 21:28:28
-207,15203,6542,5,"Decent, nothing special.",2024-11-27 11:06:39
-208,21211,3097,5,Excellent quality!,2026-01-12 13:43:00
-209,20413,16363,5,"Great value, would buy again.",2025-07-31 09:58:28
-210,47038,13767,4,Not what I expected.,2026-01-29 02:10:47
-211,6643,14735,4,Works as described.,2024-12-11 10:22:44
-212,18851,15809,5,"Great value, would buy again.",2025-12-08 15:06:02
-213,44118,8641,1,"Decent, nothing special.",2026-11-01 10:32:07
-214,34392,2082,5,Not what I expected.,2024-12-05 15:46:49
-215,40652,11411,4,"Decent, nothing special.",2024-02-25 08:21:05
-216,1029,15051,5,"Great value, would buy again.",2026-03-03 21:44:01
-217,33611,5641,3,Excellent quality!,2025-04-18 17:23:00
-218,28291,1889,5,Solid product for the price.,2025-12-24 13:59:29
-219,20602,450,5,"Love it, highly recommend.",2026-11-03 07:39:02
-220,25686,12299,3,Not what I expected.,2026-05-08 21:11:08
-221,5078,15647,3,Not what I expected.,2024-03-23 00:08:57
-222,37461,12910,5,Arrived late but fine.,2026-03-26 05:43:08
-223,2475,16931,4,"Great value, would buy again.",2025-01-08 19:21:58
-224,48608,2777,5,Not what I expected.,2024-05-02 22:06:30
-225,10972,10961,5,Arrived late but fine.,2026-01-12 15:30:54
-226,1100,12355,5,"Decent, nothing special.",2024-09-21 06:47:09
-227,14796,17756,5,Arrived late but fine.,2025-02-20 03:37:49
-228,39204,10731,4,Solid product for the price.,2025-05-19 18:12:19
-229,409,18441,5,"Love it, highly recommend.",2025-04-18 13:33:43
-230,4412,1190,2,Packaging was damaged but product is OK.,2025-06-08 11:15:42
-231,22680,17949,5,Arrived late but fine.,2025-02-19 03:23:27
-232,14772,15083,5,Solid product for the price.,2025-08-23 18:25:50
-233,23315,4722,5,Not what I expected.,2025-05-26 19:23:14
-234,8984,15388,5,"Love it, highly recommend.",2025-04-10 17:07:30
-235,37377,10640,4,Arrived late but fine.,2024-10-08 02:33:32
-236,21168,10294,5,Solid product for the price.,2025-05-27 01:37:19
-237,19091,8266,5,Packaging was damaged but product is OK.,2026-08-23 15:12:19
-238,38344,17855,5,Broke after a month.,2025-08-31 09:42:42
-239,7627,12496,1,"Love it, highly recommend.",2024-02-02 21:46:17
-240,23563,1843,4,Arrived late but fine.,2026-05-07 19:47:53
-241,49034,10128,5,Works as described.,2025-04-24 05:17:19
-242,39766,4483,5,Broke after a month.,2024-03-14 05:18:53
-243,26923,12260,4,Works as described.,2024-12-03 03:39:52
-244,4032,1840,2,Works as described.,2025-05-22 04:26:57
-245,2205,3724,4,Not what I expected.,2024-12-18 14:49:16
-246,2364,16305,1,Works as described.,2026-02-25 09:27:16
-247,23258,10570,5,"Love it, highly recommend.",2024-04-10 10:59:39
-248,40161,8837,5,Broke after a month.,2024-03-20 19:35:33
-249,5206,1330,5,"Love it, highly recommend.",2026-03-30 18:47:29
-250,19872,9355,5,"Decent, nothing special.",2026-09-17 05:13:15
-251,36846,6005,1,Broke after a month.,2024-01-19 16:59:06
-252,14538,10069,5,Works as described.,2025-11-20 00:47:53
-253,48267,2359,2,Packaging was damaged but product is OK.,2026-11-23 16:55:11
-254,18528,12589,5,"Decent, nothing special.",2026-12-01 00:00:00
-255,31268,3665,4,Broke after a month.,2024-10-31 02:23:17
-256,36249,2930,5,Packaging was damaged but product is OK.,2025-08-13 15:02:44
-257,11906,2298,5,Broke after a month.,2026-01-24 10:21:40
-258,4428,1684,2,Excellent quality!,2024-09-17 04:58:56
-259,7066,10246,1,Solid product for the price.,2026-07-31 13:14:54
-260,23315,3463,5,Not what I expected.,2024-07-31 05:19:49
-261,26469,1174,5,Works as described.,2026-03-24 00:17:05
-262,34392,8226,4,Works as described.,2023-12-16 16:24:19
-263,6030,12452,5,Not what I expected.,2025-06-09 23:29:24
-264,20103,15105,5,Packaging was damaged but product is OK.,2025-12-09 17:22:16
-265,11988,11710,4,Broke after a month.,2023-12-13 04:16:44
-266,49039,16369,3,Solid product for the price.,2024-08-26 04:47:58
-267,17642,8554,4,Works as described.,2025-06-30 00:53:34
-268,15203,3571,4,Broke after a month.,2024-03-27 11:34:29
-269,18704,5484,4,"Great value, would buy again.",2025-12-07 07:16:09
-270,31380,769,4,Works as described.,2024-09-01 17:26:12
-271,33695,2499,5,"Love it, highly recommend.",2024-03-09 09:25:02
-272,35752,10859,5,Packaging was damaged but product is OK.,2024-03-14 03:52:28
-273,14919,10533,5,Works as described.,2024-10-17 22:24:16
-274,7177,19915,4,Broke after a month.,2024-04-03 00:17:57
-275,14772,19964,4,Works as described.,2025-06-25 10:58:07
-276,14951,8491,4,Arrived late but fine.,2025-04-09 16:07:42
-277,48267,19527,2,Solid product for the price.,2024-03-28 22:55:50
-278,14772,6583,3,Not what I expected.,2025-03-20 08:45:10
-279,14772,6226,5,Not what I expected.,2025-06-25 13:57:08
-280,48267,950,5,Not what I expected.,2024-08-05 19:14:50
-281,1737,15588,4,"Decent, nothing special.",2026-01-15 06:27:52
-282,23794,11000,4,Solid product for the price.,2026-06-27 15:42:56
-283,7127,13439,3,Broke after a month.,2026-03-17 18:50:27
-284,35133,12432,3,Solid product for the price.,2025-10-22 20:35:07
-285,23997,16591,5,Broke after a month.,2024-10-17 20:28:24
-286,2310,11376,5,Works as described.,2026-03-01 23:43:53
-287,29460,9861,5,Solid product for the price.,2026-08-28 01:45:05
-288,7971,18938,5,Broke after a month.,2024-10-17 05:04:55
-289,32717,3469,5,Solid product for the price.,2025-12-01 05:50:59
-290,11088,10069,4,Packaging was damaged but product is OK.,2025-01-23 05:12:46
-291,46097,9552,4,Arrived late but fine.,2026-12-01 00:00:00
-292,16258,10175,5,"Great value, would buy again.",2024-04-02 20:05:55
-293,43569,19307,2,Packaging was damaged but product is OK.,2024-12-29 07:28:40
-294,26212,7878,4,Excellent quality!,2024-03-15 02:49:17
-295,11537,3378,5,"Decent, nothing special.",2024-12-12 11:40:26
-296,33551,2491,5,"Decent, nothing special.",2025-11-02 04:55:49
-297,23997,15271,3,Works as described.,2026-09-13 19:45:36
-298,38317,2669,4,Works as described.,2025-02-28 06:15:59
-299,22409,7987,5,"Love it, highly recommend.",2024-04-24 10:52:17
-300,26469,19179,5,"Great value, would buy again.",2025-04-17 10:49:53
-301,20168,14627,2,"Decent, nothing special.",2026-12-01 00:00:00
-302,27645,17651,3,Not what I expected.,2026-02-27 20:02:46
-303,39200,6098,3,Not what I expected.,2024-06-11 11:42:27
-304,30729,16559,4,"Love it, highly recommend.",2024-12-26 03:28:48
-305,43716,7082,1,Solid product for the price.,2024-06-08 04:46:42
-306,4643,5792,2,Works as described.,2024-12-20 02:53:23
-307,22224,16369,4,Solid product for the price.,2024-12-03 21:46:04
-308,34307,16538,4,Broke after a month.,2024-06-02 16:52:06
-309,47699,9661,3,Excellent quality!,2025-03-03 05:41:47
-310,26440,12875,5,"Love it, highly recommend.",2024-03-21 18:09:22
-311,26271,5028,4,"Great value, would buy again.",2026-06-12 15:00:01
-312,15555,5395,5,"Love it, highly recommend.",2026-11-01 21:51:21
-313,9545,1266,5,Works as described.,2026-09-21 10:29:35
-314,16819,8710,5,"Decent, nothing special.",2026-03-24 23:30:27
-315,43471,5035,5,Packaging was damaged but product is OK.,2026-03-10 10:45:22
-316,15310,17664,3,Solid product for the price.,2026-05-30 12:15:56
-317,9708,9283,5,Works as described.,2024-12-26 13:54:06
-318,8986,4821,5,Excellent quality!,2025-01-14 04:21:14
-319,37713,16777,5,Broke after a month.,2026-02-02 04:05:25
-320,4681,10596,5,Not what I expected.,2026-08-01 07:42:05
-321,18086,3091,4,Solid product for the price.,2024-03-31 00:01:13
-322,11727,15625,5,"Decent, nothing special.",2024-09-05 14:34:17
-323,13709,19353,5,Broke after a month.,2024-07-27 13:24:59
-324,47135,8412,5,"Great value, would buy again.",2026-10-18 01:32:08
-325,18217,604,4,Broke after a month.,2026-12-01 00:00:00
-326,1995,16369,4,Solid product for the price.,2025-05-23 04:46:49
-327,48104,4310,4,"Love it, highly recommend.",2025-08-03 00:47:29
-328,28335,13439,5,Excellent quality!,2026-10-14 15:58:58
-329,12468,16421,4,Excellent quality!,2024-09-06 03:06:40
-330,33747,13412,3,Broke after a month.,2025-05-18 07:31:05
-331,35013,9593,4,Excellent quality!,2025-07-12 16:50:13
-332,32603,8647,5,Not what I expected.,2024-02-28 23:44:53
-333,43081,6810,4,Broke after a month.,2026-05-04 01:04:27
-334,39860,11250,4,"Love it, highly recommend.",2024-04-07 01:09:53
-335,33579,4230,4,"Love it, highly recommend.",2025-12-17 20:41:22
-336,31693,7842,4,Works as described.,2026-05-21 22:35:07
-337,25302,17206,5,Excellent quality!,2024-05-08 20:18:01
-338,30245,4639,3,Broke after a month.,2025-08-26 00:28:31
-339,25959,3911,4,"Decent, nothing special.",2025-12-28 05:11:43
-340,32052,13916,1,Excellent quality!,2026-03-02 01:37:43
-341,45084,13670,5,Not what I expected.,2025-05-08 09:51:26
-342,49034,4377,5,Works as described.,2024-06-22 06:15:42
-343,44300,173,5,"Decent, nothing special.",2024-06-28 11:46:10
-344,29771,17204,5,"Love it, highly recommend.",2025-07-05 02:03:55
-345,38634,12174,5,Arrived late but fine.,2025-02-07 06:01:48
-346,14772,9231,4,Excellent quality!,2026-12-01 00:00:00
-347,18766,5161,5,"Love it, highly recommend.",2025-11-04 23:17:44
-348,27134,8576,4,"Decent, nothing special.",2026-01-05 02:15:33
-349,26409,5145,5,"Love it, highly recommend.",2026-05-10 01:48:43
-350,23660,16766,5,"Love it, highly recommend.",2025-03-03 22:58:17
-351,49845,8954,5,"Love it, highly recommend.",2025-10-27 19:06:17
-352,3696,10069,5,Solid product for the price.,2025-03-10 06:37:22
-353,45495,14851,5,Solid product for the price.,2024-04-30 21:18:56
-354,32738,8983,3,"Love it, highly recommend.",2026-07-12 10:50:48
-355,19399,15344,2,Works as described.,2026-04-07 06:15:47
-356,6203,15238,3,"Love it, highly recommend.",2024-08-17 15:03:01
-357,42989,7036,2,Excellent quality!,2024-01-21 00:52:47
-358,9937,2406,4,"Decent, nothing special.",2024-07-03 12:00:47
-359,11537,3164,1,"Decent, nothing special.",2026-06-16 03:17:20
-360,10939,501,5,"Love it, highly recommend.",2024-04-04 12:49:39
-361,19455,19045,1,"Decent, nothing special.",2025-12-29 04:03:01
-362,2174,9550,5,Packaging was damaged but product is OK.,2024-05-01 09:36:19
-363,2437,3697,5,Broke after a month.,2025-03-09 05:22:17
-364,24575,17293,4,Excellent quality!,2025-03-08 00:02:36
-365,5857,5657,5,"Love it, highly recommend.",2024-04-30 10:55:34
-366,43853,1425,5,Not what I expected.,2024-09-05 14:16:12
-367,48796,15000,4,Packaging was damaged but product is OK.,2025-01-15 05:12:22
-368,41491,15893,2,Arrived late but fine.,2024-03-22 23:54:34
-369,1331,16270,5,Not what I expected.,2026-11-25 16:25:42
-370,11692,5957,4,Broke after a month.,2024-10-05 06:12:59
-371,38861,10192,1,Not what I expected.,2025-08-02 05:42:44
-372,3827,5839,5,Excellent quality!,2025-08-12 09:52:34
-373,20176,11999,3,Packaging was damaged but product is OK.,2026-01-25 19:12:07
-374,20388,8618,5,Broke after a month.,2026-05-02 15:56:05
-375,2341,13621,5,"Decent, nothing special.",2024-02-29 13:56:02
-376,49612,338,4,Arrived late but fine.,2026-09-15 18:19:55
-377,48278,10679,4,Solid product for the price.,2024-02-28 12:04:11
-378,14772,10140,3,Works as described.,2025-09-15 11:48:32
-379,5651,5977,3,Broke after a month.,2025-01-14 02:09:46
-380,386,7900,4,Solid product for the price.,2025-06-28 07:47:51
-381,24000,3063,5,"Great value, would buy again.",2024-10-06 15:05:38
-382,26274,3811,5,Packaging was damaged but product is OK.,2024-02-07 08:00:05
-383,49862,11616,5,"Decent, nothing special.",2025-06-05 21:40:23
-384,23406,12889,1,"Great value, would buy again.",2024-10-02 04:25:37
-385,3196,1665,4,"Great value, would buy again.",2026-11-01 15:38:32
-386,10972,16356,4,"Great value, would buy again.",2025-03-30 10:07:51
-387,11313,6319,4,"Great value, would buy again.",2024-06-05 12:18:12
-388,6980,9384,5,"Decent, nothing special.",2024-09-20 15:26:03
-389,4919,19346,5,Excellent quality!,2026-05-12 09:55:44
-390,43749,9439,5,Solid product for the price.,2024-12-01 09:18:14
-391,3261,8787,5,Not what I expected.,2026-02-18 23:18:21
-392,46897,16305,5,Packaging was damaged but product is OK.,2024-07-29 06:19:57
-393,1022,19206,5,Solid product for the price.,2026-03-22 08:12:03
-394,18666,9242,4,Packaging was damaged but product is OK.,2024-11-07 22:26:45
-395,31183,8130,5,Works as described.,2024-01-24 22:23:43
-396,36868,9530,3,Arrived late but fine.,2024-04-14 19:34:45
-397,43787,14158,4,Packaging was damaged but product is OK.,2026-04-28 17:39:47
-398,21564,11268,3,Arrived late but fine.,2024-10-02 08:13:09
-399,26848,3155,4,Excellent quality!,2026-07-09 04:34:41
-400,29097,1674,4,Solid product for the price.,2024-01-10 20:08:28
-401,20836,4366,3,"Decent, nothing special.",2025-04-21 19:38:48
-402,34675,12035,4,Works as described.,2024-05-13 10:50:24
-403,5242,15885,4,"Love it, highly recommend.",2024-02-10 12:10:27
-404,44017,9879,3,"Love it, highly recommend.",2026-05-24 00:24:46
-405,30635,2810,5,Not what I expected.,2025-03-29 06:11:17
-406,43590,6126,4,Broke after a month.,2026-05-14 13:14:15
-407,29226,15576,3,Broke after a month.,2025-04-11 23:09:07
-408,20628,6775,5,Arrived late but fine.,2024-06-17 12:53:23
-409,30481,7259,5,Arrived late but fine.,2025-11-27 21:38:40
-410,47019,19206,3,Not what I expected.,2024-08-15 04:56:14
-411,49922,13269,5,Works as described.,2024-10-18 02:51:26
-412,48725,5780,4,Solid product for the price.,2026-10-10 06:52:05
-413,24983,10069,5,Solid product for the price.,2026-02-10 12:02:51
-414,1748,834,5,Works as described.,2026-04-27 08:57:23
-415,18604,2713,5,"Great value, would buy again.",2025-08-03 16:12:14
-416,15576,10136,5,Packaging was damaged but product is OK.,2025-02-10 08:30:02
-417,39921,18125,5,Excellent quality!,2024-12-01 07:48:48
-418,44013,16684,5,"Decent, nothing special.",2026-05-08 16:13:05
-419,28720,8577,3,"Love it, highly recommend.",2025-03-06 20:54:41
-420,20252,2419,3,"Decent, nothing special.",2026-08-26 11:01:38
-421,30754,16083,4,Packaging was damaged but product is OK.,2024-01-25 21:25:00
-422,15476,6945,3,Works as described.,2025-05-22 15:52:34
-423,19388,1752,5,Broke after a month.,2026-02-12 17:30:47
-424,1712,17471,5,Excellent quality!,2024-05-07 00:05:01
-425,47843,15474,4,Packaging was damaged but product is OK.,2024-11-10 03:15:12
-426,6538,4989,4,Not what I expected.,2025-08-12 01:21:44
-427,48430,4451,3,"Decent, nothing special.",2025-03-31 05:55:08
-428,15802,18416,5,Works as described.,2024-07-23 21:33:25
-429,28238,19502,5,"Decent, nothing special.",2023-12-17 14:11:54
-430,9325,4353,4,Broke after a month.,2024-01-28 05:06:14
-431,30763,1184,4,"Love it, highly recommend.",2025-06-04 15:49:21
-432,940,19794,5,Excellent quality!,2025-10-30 18:07:45
-433,13167,11432,5,Solid product for the price.,2026-10-25 08:35:17
-434,37698,17760,5,"Great value, would buy again.",2024-12-07 04:57:04
-435,15203,1568,4,Packaging was damaged but product is OK.,2024-04-19 17:41:07
-436,45624,8755,3,"Love it, highly recommend.",2026-03-31 06:16:02
-437,30112,4153,5,Excellent quality!,2025-10-10 20:08:53
-438,39200,16569,5,Broke after a month.,2026-09-26 09:34:27
-439,38880,13817,4,"Love it, highly recommend.",2026-08-03 20:50:40
-440,34261,4541,4,Excellent quality!,2026-01-13 03:32:42
-441,46433,11304,1,"Love it, highly recommend.",2024-03-02 07:33:08
-442,7956,4874,5,Solid product for the price.,2026-04-11 21:19:16
-443,44725,17567,3,Solid product for the price.,2026-07-03 20:21:01
-444,33799,244,5,Broke after a month.,2024-02-27 21:44:28
-445,16881,17741,4,"Love it, highly recommend.",2025-12-25 17:42:39
-446,40677,6262,4,Works as described.,2025-08-14 19:56:29
-447,35106,17588,5,Packaging was damaged but product is OK.,2025-10-24 11:40:13
-448,42592,18885,4,"Decent, nothing special.",2026-08-28 01:49:20
-449,32448,3837,5,Broke after a month.,2026-02-18 22:14:36
-450,9489,17763,4,Broke after a month.,2025-03-07 06:37:01
-451,34754,4273,5,"Decent, nothing special.",2026-11-16 07:03:02
-452,10757,19642,4,Solid product for the price.,2026-06-12 18:53:09
-453,49894,6098,5,"Love it, highly recommend.",2026-02-21 19:50:07
-454,36809,162,3,"Love it, highly recommend.",2025-01-10 04:55:55
-455,10390,9853,2,Works as described.,2026-10-19 11:05:42
-456,24980,16698,5,Arrived late but fine.,2025-12-26 02:38:44
-457,2102,8759,3,Excellent quality!,2024-10-27 17:30:17
-458,38692,13083,3,Excellent quality!,2026-08-29 08:43:50
-459,15203,9015,5,Arrived late but fine.,2024-01-14 12:24:26
-460,2265,1250,4,Works as described.,2026-05-09 08:18:45
-461,18513,11741,4,"Great value, would buy again.",2026-11-03 08:11:23
-462,36400,13897,2,"Great value, would buy again.",2026-07-20 05:42:57
-463,13772,6277,3,Broke after a month.,2026-07-21 16:52:20
-464,33541,6277,4,Excellent quality!,2024-04-02 01:04:44
-465,48310,3556,3,"Great value, would buy again.",2025-04-18 23:29:51
-466,30538,2738,1,"Decent, nothing special.",2026-11-17 03:39:37
-467,36694,10366,1,"Decent, nothing special.",2025-05-21 12:30:21
-468,11016,15930,4,Broke after a month.,2025-09-14 23:32:37
-469,29460,19021,5,Solid product for the price.,2025-09-10 01:20:49
-470,22876,2558,5,Works as described.,2026-03-28 01:13:01
-471,8656,10241,5,Broke after a month.,2026-01-12 17:51:49
-472,2279,9673,4,Arrived late but fine.,2025-11-29 03:52:11
-473,12327,7879,4,Packaging was damaged but product is OK.,2025-06-28 01:31:51
-474,15203,8082,5,Broke after a month.,2026-04-10 01:56:04
-475,11712,4589,5,Excellent quality!,2025-05-30 15:27:11
-476,49295,2498,4,"Decent, nothing special.",2024-03-06 16:56:19
-477,33747,5431,1,"Decent, nothing special.",2024-07-20 02:31:37
-478,27476,6905,4,Arrived late but fine.,2024-09-20 23:03:04
-479,44892,11676,5,Works as described.,2025-11-29 18:36:57
-480,30541,14364,1,Arrived late but fine.,2025-01-23 06:52:22
-481,6547,13019,5,Arrived late but fine.,2025-08-20 09:45:11
-482,11537,4726,3,Arrived late but fine.,2026-03-07 20:26:44
-483,46245,1223,5,"Decent, nothing special.",2024-07-11 07:14:20
-484,1904,17029,3,"Love it, highly recommend.",2024-01-25 05:18:53
-485,26648,8636,5,Works as described.,2025-02-14 19:14:22
-486,38095,5035,4,Broke after a month.,2026-08-10 11:56:13
-487,32381,2881,3,Excellent quality!,2025-07-24 14:49:22
-488,11389,10206,4,"Great value, would buy again.",2024-02-01 09:12:06
-489,17067,2999,5,Excellent quality!,2026-05-15 23:09:16
-490,49230,14806,4,Solid product for the price.,2024-11-08 11:19:54
-491,37524,10048,4,"Decent, nothing special.",2024-08-10 07:02:51
-492,37616,19365,3,Solid product for the price.,2026-05-04 09:26:33
-493,1850,12936,3,"Love it, highly recommend.",2026-07-12 00:00:19
-494,26031,8494,5,"Decent, nothing special.",2025-12-10 14:47:55
-495,22830,19727,5,Packaging was damaged but product is OK.,2026-12-01 00:00:00
-496,36280,17246,2,Works as described.,2026-10-18 22:12:36
-497,37076,77,4,Packaging was damaged but product is OK.,2026-09-03 23:35:38
-498,24494,17204,4,"Great value, would buy again.",2025-06-14 01:19:47
-499,18836,15666,5,Arrived late but fine.,2026-02-14 14:57:47
-500,15203,4083,3,Excellent quality!,2024-02-10 01:29:30
-501,26875,12917,4,Broke after a month.,2024-02-17 03:04:29
-502,11988,6291,5,"Great value, would buy again.",2025-10-10 08:17:01
-503,32474,14918,2,Excellent quality!,2024-11-26 09:48:35
-504,15710,17441,5,Packaging was damaged but product is OK.,2026-10-02 21:44:48
-505,24912,2769,5,Excellent quality!,2024-08-27 04:55:35
-506,25816,1727,3,Solid product for the price.,2026-01-25 15:40:28
-507,48677,1874,4,Solid product for the price.,2025-10-28 04:21:19
-508,11537,205,4,"Decent, nothing special.",2026-01-12 02:18:54
-509,26966,14304,4,Broke after a month.,2025-08-19 13:35:22
-510,46732,6654,2,Arrived late but fine.,2026-02-26 02:39:28
-511,21462,2823,1,"Love it, highly recommend.",2026-10-11 18:16:40
-512,12755,4310,1,Works as described.,2025-02-24 16:28:07
-513,15203,9614,5,Solid product for the price.,2025-05-29 23:29:19
-514,48267,7675,5,Broke after a month.,2026-05-16 11:43:52
-515,32073,14327,3,"Love it, highly recommend.",2024-04-28 12:27:59
-516,41789,19272,3,"Decent, nothing special.",2024-10-09 18:34:05
-517,29158,7426,4,Not what I expected.,2026-06-13 09:55:53
-518,41382,16853,1,Excellent quality!,2025-01-09 21:40:33
-519,11389,10694,4,Packaging was damaged but product is OK.,2026-04-11 09:05:07
-520,27668,15919,5,"Decent, nothing special.",2024-12-04 06:58:03
-521,10870,14281,5,"Love it, highly recommend.",2026-08-01 10:54:17
-522,27476,7685,5,Solid product for the price.,2024-10-06 21:05:22
-523,22364,12999,5,Arrived late but fine.,2025-10-28 22:59:04
-524,31216,808,5,Not what I expected.,2025-07-19 13:49:18
-525,15371,14327,1,"Decent, nothing special.",2026-10-14 20:49:11
-526,47709,164,4,Solid product for the price.,2024-06-11 05:11:35
-527,8610,16933,5,Packaging was damaged but product is OK.,2024-12-17 06:11:51
-528,21646,12302,5,Excellent quality!,2024-07-30 13:20:49
-529,26309,16369,5,Solid product for the price.,2025-10-01 13:47:19
-530,31677,13136,4,Excellent quality!,2025-12-09 03:04:28
-531,1225,8556,5,Packaging was damaged but product is OK.,2025-06-08 09:02:12
-532,32022,1277,5,Packaging was damaged but product is OK.,2025-08-29 04:46:52
-533,14738,12320,5,Works as described.,2024-03-17 01:08:32
-534,33492,5035,5,Works as described.,2025-08-30 20:29:24
-535,18909,10640,4,Broke after a month.,2025-09-21 23:18:51
-536,41648,5433,4,Packaging was damaged but product is OK.,2026-04-18 18:49:15
-537,1312,17327,4,Works as described.,2024-11-09 23:08:41
-538,30073,2451,4,"Decent, nothing special.",2026-12-01 00:00:00
-539,32811,4858,5,Not what I expected.,2024-02-05 08:07:08
-540,9783,17854,5,Not what I expected.,2026-12-01 00:00:00
-541,38329,8827,5,Excellent quality!,2025-11-27 15:29:48
-542,32192,7046,4,Broke after a month.,2026-03-30 07:09:01
-543,8030,13572,1,Works as described.,2026-03-13 09:35:56
-544,30021,17425,3,Excellent quality!,2026-03-12 08:30:09
-545,13243,11090,5,"Great value, would buy again.",2025-10-11 12:00:51
-546,5184,8304,5,Packaging was damaged but product is OK.,2026-03-12 06:10:13
-547,14838,15171,5,Solid product for the price.,2025-09-30 16:33:23
-548,31183,10067,5,"Love it, highly recommend.",2026-12-01 00:00:00
-549,43956,2207,3,"Love it, highly recommend.",2025-09-01 07:10:24
-550,45043,16305,5,Arrived late but fine.,2025-03-28 03:09:21
-551,18284,7758,5,Excellent quality!,2025-07-12 03:57:22
-552,5232,4724,5,Solid product for the price.,2025-09-14 11:36:54
-553,36700,10640,4,Works as described.,2026-03-14 05:37:46
-554,49698,16481,2,Excellent quality!,2024-07-07 04:27:08
-555,26959,15438,5,Excellent quality!,2024-10-12 00:15:05
-556,8381,6372,4,Excellent quality!,2024-07-10 05:32:16
-557,33747,8636,5,Broke after a month.,2025-11-01 09:19:36
-558,32790,15678,4,Packaging was damaged but product is OK.,2026-06-08 08:14:48
-559,48267,586,4,Works as described.,2024-04-21 03:42:59
-560,39423,17486,3,"Great value, would buy again.",2026-11-24 11:27:38
-561,6754,15581,5,"Love it, highly recommend.",2024-07-17 13:24:26
-562,49219,9575,4,Broke after a month.,2025-04-18 19:13:01
-563,28988,762,5,Works as described.,2026-10-22 14:47:42
-564,24645,4310,5,Excellent quality!,2026-11-19 01:59:04
-565,4680,11430,5,"Decent, nothing special.",2024-04-19 05:45:26
-566,9308,4888,4,Excellent quality!,2026-10-22 10:09:08
-567,3219,5480,4,Broke after a month.,2025-11-12 21:03:00
-568,14772,9614,4,Not what I expected.,2025-05-10 16:48:44
-569,6176,8790,3,Not what I expected.,2026-10-12 01:12:22
-570,18355,11251,4,"Love it, highly recommend.",2026-09-30 23:00:37
-571,35321,5259,4,Packaging was damaged but product is OK.,2024-08-24 06:52:58
-572,42875,14319,5,Not what I expected.,2024-05-29 03:07:53
-573,38787,19997,5,Packaging was damaged but product is OK.,2026-01-30 20:14:13
-574,37713,16876,4,"Great value, would buy again.",2024-06-28 05:10:26
-575,45781,5035,4,Broke after a month.,2024-11-08 04:16:29
-576,33056,6109,5,Packaging was damaged but product is OK.,2025-09-08 03:18:22
-577,45588,19083,5,Arrived late but fine.,2025-08-30 06:42:03
-578,42924,4114,4,Arrived late but fine.,2025-12-03 14:29:53
-579,10238,6053,3,Broke after a month.,2024-08-28 00:06:50
-580,15203,714,4,Packaging was damaged but product is OK.,2026-05-10 16:47:56
-581,39483,3148,1,"Love it, highly recommend.",2024-05-05 04:42:06
-582,15203,2618,4,"Decent, nothing special.",2026-11-30 21:15:02
-583,19115,9316,4,Not what I expected.,2025-10-09 06:03:05
-584,27598,14644,3,Excellent quality!,2026-10-06 08:01:00
-585,49698,8003,5,Arrived late but fine.,2025-02-17 19:29:20
-586,15203,14695,4,Works as described.,2025-03-05 03:11:00
-587,23269,4875,4,Excellent quality!,2026-03-18 14:05:26
-588,26201,16087,5,Excellent quality!,2026-07-28 17:35:23
-589,9836,10412,4,Works as described.,2025-11-28 05:49:40
-590,8439,19129,3,"Great value, would buy again.",2026-11-27 01:32:23
-591,11761,9145,5,Solid product for the price.,2025-08-13 14:53:40
-592,34584,8679,5,Packaging was damaged but product is OK.,2025-04-29 17:12:26
-593,12628,7567,5,Solid product for the price.,2026-02-23 00:20:01
-594,37549,3639,5,Not what I expected.,2026-05-03 12:36:51
-595,49793,3175,4,Excellent quality!,2026-09-07 16:21:46
-596,41658,15905,3,Excellent quality!,2026-02-18 12:00:37
-597,15373,17166,4,"Great value, would buy again.",2026-03-10 21:48:13
-598,39708,13788,5,"Love it, highly recommend.",2024-05-28 09:58:02
-599,33747,18273,5,Packaging was damaged but product is OK.,2024-04-23 23:55:25
-600,17075,1093,4,Not what I expected.,2026-11-23 21:36:09
-601,6613,3724,5,"Decent, nothing special.",2026-07-07 23:04:07
-602,32470,6584,5,"Great value, would buy again.",2024-10-11 06:08:58
-603,42902,17982,5,Packaging was damaged but product is OK.,2024-05-26 00:59:46
-604,14243,9554,4,Packaging was damaged but product is OK.,2025-07-30 10:49:11
-605,33862,19651,4,"Great value, would buy again.",2026-03-09 22:46:45
-606,28366,9072,4,Solid product for the price.,2025-07-20 18:58:54
-607,23997,181,5,Broke after a month.,2025-06-27 22:09:35
-608,27044,15530,4,Not what I expected.,2026-07-21 02:10:26
-609,34392,5063,4,Solid product for the price.,2024-01-07 11:20:55
-610,18166,19579,4,Works as described.,2024-02-29 21:27:33
-611,32916,15679,3,Arrived late but fine.,2024-07-14 13:39:02
-612,49524,9068,1,Not what I expected.,2026-11-29 11:18:27
-613,48714,6170,3,"Decent, nothing special.",2026-03-25 15:09:11
-614,39483,9915,4,Packaging was damaged but product is OK.,2026-04-18 03:49:37
-615,35556,4090,3,Solid product for the price.,2026-09-05 00:38:10
-616,13245,15795,5,Packaging was damaged but product is OK.,2026-11-22 22:44:01
-617,46524,7698,4,Not what I expected.,2026-05-27 07:04:59
-618,21366,1382,5,Works as described.,2025-11-28 11:31:04
-619,44701,17125,2,"Decent, nothing special.",2025-03-22 10:08:33
-620,13522,13720,3,"Love it, highly recommend.",2024-09-10 14:01:53
-621,46874,6080,4,Excellent quality!,2026-06-01 17:56:33
-622,36453,4374,5,Broke after a month.,2024-02-16 03:24:53
-623,30041,2694,5,Packaging was damaged but product is OK.,2025-12-23 07:57:13
-624,33747,3013,4,Broke after a month.,2025-01-02 03:19:21
-625,1324,13262,5,Broke after a month.,2026-09-05 20:34:15
-626,8673,10324,5,"Decent, nothing special.",2025-12-24 19:47:15
-627,39120,16125,3,Packaging was damaged but product is OK.,2024-12-04 17:24:29
-628,11727,3524,5,"Decent, nothing special.",2023-12-17 03:26:39
-629,22192,13834,5,Arrived late but fine.,2025-10-31 17:30:15
-630,34754,9462,5,Not what I expected.,2026-07-02 16:15:48
-631,380,1092,5,"Love it, highly recommend.",2024-10-03 10:10:11
-632,892,4110,3,Broke after a month.,2026-09-26 19:34:00
-633,41273,5839,4,Broke after a month.,2025-08-03 04:53:00
-634,13718,10900,5,Not what I expected.,2024-04-27 23:41:15
-635,14772,15711,4,Packaging was damaged but product is OK.,2025-07-10 04:37:19
-636,39003,7532,5,"Love it, highly recommend.",2024-02-24 17:33:12
-637,33906,1107,4,"Great value, would buy again.",2024-11-23 18:01:55
-638,28745,19593,5,Not what I expected.,2026-10-05 09:53:04
-639,11865,13648,5,Packaging was damaged but product is OK.,2025-11-04 19:57:43
-640,43282,4683,5,Solid product for the price.,2025-03-15 21:17:52
-641,1595,14333,5,"Love it, highly recommend.",2026-07-15 07:54:54
-642,122,624,5,"Great value, would buy again.",2026-02-19 07:45:36
-643,33747,713,4,Not what I expected.,2025-10-26 22:36:55
-644,45296,10690,5,"Love it, highly recommend.",2026-11-17 03:13:11
-645,22897,14049,5,Works as described.,2025-08-17 20:33:52
-646,27694,10849,5,Broke after a month.,2024-02-13 10:39:02
-647,23974,426,5,"Decent, nothing special.",2026-03-13 18:08:33
-648,14645,18382,4,Broke after a month.,2026-03-13 06:45:06
-649,24365,7012,5,Works as described.,2026-08-10 02:31:38
-650,13015,14046,4,Packaging was damaged but product is OK.,2025-03-17 23:42:40
-651,20606,1889,4,Broke after a month.,2026-03-27 20:33:29
-652,48745,9299,5,Arrived late but fine.,2025-11-11 13:39:21
-653,46487,9990,5,Broke after a month.,2024-04-16 22:25:20
-654,32065,6716,5,Arrived late but fine.,2026-02-07 17:31:53
-655,40086,15237,4,"Decent, nothing special.",2024-12-23 20:32:33
-656,29046,19329,3,Excellent quality!,2024-11-25 10:16:32
-657,8312,711,5,Works as described.,2025-06-11 03:31:38
-658,48267,13150,1,Solid product for the price.,2026-02-12 21:50:51
-659,30245,19797,5,Packaging was damaged but product is OK.,2025-08-24 10:35:45
-660,31820,13281,5,Works as described.,2024-08-09 15:20:38
-661,15416,19836,5,Excellent quality!,2024-10-28 19:14:49
-662,24885,10939,5,Packaging was damaged but product is OK.,2024-01-04 10:43:46
-663,48267,9444,5,Packaging was damaged but product is OK.,2025-01-25 05:37:50
-664,8076,18279,4,"Decent, nothing special.",2024-08-16 11:33:02
-665,3877,14046,5,"Love it, highly recommend.",2026-03-14 15:45:57
-666,28692,9640,5,Works as described.,2026-03-04 23:48:25
-667,32724,976,4,Arrived late but fine.,2025-05-07 18:45:54
-668,29358,5173,5,Arrived late but fine.,2026-07-08 14:37:10
-669,22688,19789,5,Packaging was damaged but product is OK.,2024-10-12 16:20:18
-670,4158,19203,5,"Decent, nothing special.",2024-03-25 13:52:59
-671,23957,18049,4,Not what I expected.,2024-03-15 07:34:44
-672,17794,18038,5,"Great value, would buy again.",2024-06-03 09:35:56
-673,40005,12948,4,Broke after a month.,2026-09-14 05:48:13
-674,15447,1096,4,Solid product for the price.,2024-06-03 20:16:34
-675,49215,5232,3,Packaging was damaged but product is OK.,2025-02-02 15:14:56
-676,3154,4588,5,Packaging was damaged but product is OK.,2025-10-14 02:53:25
-677,11537,8935,5,Arrived late but fine.,2025-11-03 12:39:18
-678,15953,8494,4,Broke after a month.,2025-12-06 14:47:55
-679,10817,4663,5,"Decent, nothing special.",2025-02-02 20:30:00
-680,23749,13257,5,"Decent, nothing special.",2024-11-24 02:12:35
-681,940,8491,3,Broke after a month.,2025-03-01 10:27:23
-682,34110,6463,4,"Great value, would buy again.",2025-12-30 02:04:03
-683,15831,1477,5,"Love it, highly recommend.",2025-01-26 16:49:11
-684,11537,15992,5,"Decent, nothing special.",2026-02-26 09:44:13
-685,44937,13621,4,Not what I expected.,2023-12-23 02:36:39
-686,33747,15611,3,"Great value, would buy again.",2025-12-20 12:57:30
-687,28424,17940,3,"Great value, would buy again.",2024-04-05 23:55:57
-688,23658,6159,3,Not what I expected.,2025-03-05 07:00:21
-689,14329,19563,4,Excellent quality!,2024-05-03 10:14:54
-690,18599,1331,5,"Love it, highly recommend.",2026-05-26 22:41:42
-691,38843,15978,4,"Decent, nothing special.",2024-01-28 09:37:15
-692,14772,17131,5,Not what I expected.,2024-03-14 12:51:23
-693,26844,816,5,Broke after a month.,2024-10-08 16:14:57
-694,49001,19759,5,"Great value, would buy again.",2026-01-24 16:28:54
-695,42639,915,4,Arrived late but fine.,2025-05-26 04:30:45
-696,13647,13887,1,"Decent, nothing special.",2025-02-22 07:22:52
-697,1139,12613,4,"Great value, would buy again.",2024-05-09 02:59:20
-698,31889,11273,4,"Decent, nothing special.",2024-10-17 09:31:14
-699,4985,8420,1,Not what I expected.,2026-12-01 00:00:00
-700,1421,5168,3,Packaging was damaged but product is OK.,2025-10-20 09:15:09
-701,28005,5810,2,Broke after a month.,2024-09-13 02:05:32
-702,42390,13103,5,Not what I expected.,2026-06-29 22:54:50
-703,21031,18038,3,"Decent, nothing special.",2026-06-26 00:14:38
-704,33747,10222,5,"Decent, nothing special.",2025-03-17 15:56:39
-705,11988,5437,4,"Decent, nothing special.",2025-05-21 00:03:43
-706,35164,8488,4,Broke after a month.,2026-11-06 22:15:03
-707,20545,17185,4,Excellent quality!,2025-07-23 03:29:52
-708,14772,7461,4,Solid product for the price.,2025-10-31 20:18:39
-709,45178,11310,4,Works as described.,2024-03-29 09:34:40
-710,44828,17359,5,Works as described.,2025-01-12 09:14:53
-711,1982,2565,4,Packaging was damaged but product is OK.,2026-04-07 15:16:55
-712,10389,18038,1,Excellent quality!,2025-02-10 08:07:45
-713,44045,13330,1,Broke after a month.,2024-01-06 09:13:30
-714,48493,13670,3,"Great value, would buy again.",2025-04-21 08:05:27
-715,38574,6079,5,Arrived late but fine.,2026-07-22 20:06:57
-716,3555,6703,5,Solid product for the price.,2026-09-11 10:24:34
-717,15513,310,3,"Decent, nothing special.",2026-12-01 00:00:00
-718,45231,2694,5,Solid product for the price.,2025-07-23 14:29:36
-719,12419,10799,5,"Love it, highly recommend.",2024-01-04 05:00:26
-720,16666,3362,5,"Great value, would buy again.",2025-03-07 09:29:18
-721,39483,16305,3,Packaging was damaged but product is OK.,2026-04-24 06:32:12
-722,40234,8368,4,Excellent quality!,2025-03-13 06:56:21
-723,9127,6176,4,"Great value, would buy again.",2025-11-20 04:53:19
-724,9385,11546,4,Not what I expected.,2026-04-12 08:22:39
-725,12340,586,4,Not what I expected.,2025-08-25 12:35:16
-726,14796,5277,5,"Love it, highly recommend.",2024-08-29 08:23:28
-727,21539,2463,4,Excellent quality!,2025-09-16 18:33:06
-728,34129,1133,1,Not what I expected.,2025-07-03 23:34:29
-729,35842,18707,4,"Great value, would buy again.",2024-01-29 14:27:42
-730,36846,2106,3,"Decent, nothing special.",2025-09-14 09:06:16
-731,14254,8331,5,Solid product for the price.,2024-07-28 19:17:44
-732,42185,15124,5,Packaging was damaged but product is OK.,2025-03-18 22:04:23
-733,5661,7752,4,Excellent quality!,2024-08-03 03:02:40
-734,33006,17982,5,Arrived late but fine.,2024-07-30 15:02:40
-735,47281,6098,5,"Great value, would buy again.",2026-11-24 06:35:39
-736,14772,6731,3,Packaging was damaged but product is OK.,2024-08-26 22:10:43
-737,30470,16213,4,Arrived late but fine.,2024-07-11 01:29:33
-738,29043,10069,5,"Decent, nothing special.",2025-01-02 18:30:45
-739,8437,8559,3,Works as described.,2023-12-24 16:57:22
-740,15447,4719,5,Works as described.,2024-02-20 01:33:37
-741,29226,7699,5,"Decent, nothing special.",2023-12-10 15:14:37
-742,5989,1102,4,"Decent, nothing special.",2026-01-15 18:32:59
-743,17178,4482,3,"Decent, nothing special.",2025-12-26 19:30:13
-744,12600,19890,5,Packaging was damaged but product is OK.,2026-04-13 19:29:38
-745,32265,13078,5,Solid product for the price.,2024-03-23 02:41:21
-746,14661,1615,3,Solid product for the price.,2025-02-27 16:57:24
-747,26923,13685,5,Not what I expected.,2024-07-26 20:14:13
-748,1542,3403,5,"Love it, highly recommend.",2025-09-14 01:00:31
-749,8448,16811,5,Packaging was damaged but product is OK.,2024-08-26 01:01:52
-750,40579,7300,2,"Love it, highly recommend.",2024-02-13 02:47:44
-751,44390,6583,4,Not what I expected.,2024-10-04 19:22:13
-752,23310,9434,5,"Decent, nothing special.",2023-12-26 09:52:36
-753,9947,5252,3,Works as described.,2025-01-21 03:28:51
-754,7659,17026,5,Arrived late but fine.,2026-12-01 00:00:00
-755,21560,1831,5,"Love it, highly recommend.",2026-02-17 16:20:44
-756,5032,3220,1,"Great value, would buy again.",2026-02-05 01:37:25
-757,42592,15553,5,Packaging was damaged but product is OK.,2024-04-03 10:30:30
-758,2038,15961,5,Excellent quality!,2023-12-21 07:14:59
-759,25580,17488,4,Solid product for the price.,2024-02-19 08:41:36
-760,7517,892,5,Broke after a month.,2026-07-27 22:03:38
-761,39200,16962,5,"Decent, nothing special.",2024-06-09 18:44:46
-762,7401,4850,4,Solid product for the price.,2024-11-17 15:50:00
-763,20392,10640,2,Works as described.,2025-09-17 08:28:44
-764,20777,15026,3,"Great value, would buy again.",2025-08-18 22:13:45
-765,4428,2688,5,"Love it, highly recommend.",2025-02-10 15:58:38
-766,10651,8349,4,"Decent, nothing special.",2026-02-20 06:21:26
-767,13717,16538,4,"Great value, would buy again.",2024-04-25 07:23:58
-768,26504,8756,3,"Decent, nothing special.",2026-01-04 06:55:53
-769,8887,19513,5,Broke after a month.,2025-06-12 01:30:49
-770,8491,5521,5,Solid product for the price.,2025-07-07 10:33:31
-771,22876,953,5,"Great value, would buy again.",2026-06-20 02:16:28
-772,37660,18986,5,Solid product for the price.,2026-08-10 23:34:16
-773,44032,7318,5,Solid product for the price.,2025-10-28 23:47:55
-774,6505,14748,3,Arrived late but fine.,2025-09-25 18:27:11
-775,11537,16236,4,"Great value, would buy again.",2026-02-21 14:38:48
-776,17370,3317,5,Broke after a month.,2025-07-19 02:02:50
-777,14772,14287,4,Not what I expected.,2026-06-05 11:50:59
-778,11389,14415,5,Not what I expected.,2026-04-12 13:17:20
-779,34326,6931,4,Arrived late but fine.,2026-03-28 06:08:10
-780,18339,968,3,"Great value, would buy again.",2026-02-05 19:38:30
-781,19881,16622,5,Arrived late but fine.,2024-01-01 02:20:42
-782,48267,12362,4,Excellent quality!,2026-03-01 21:05:53
-783,37534,19651,4,Works as described.,2026-08-11 09:14:42
-784,23123,4976,3,Works as described.,2025-05-02 09:59:37
-785,12400,15257,5,"Great value, would buy again.",2025-03-23 22:48:41
-786,45459,14933,4,Arrived late but fine.,2025-02-17 13:16:18
-787,30146,6727,5,"Great value, would buy again.",2025-01-07 00:54:07
-788,23401,4367,5,Broke after a month.,2026-03-14 10:05:33
-789,41402,721,5,Packaging was damaged but product is OK.,2025-11-18 11:29:54
-790,37580,11250,4,"Great value, would buy again.",2024-06-15 00:35:13
-791,42407,16294,5,Works as described.,2024-09-15 19:26:59
-792,9231,3937,5,"Decent, nothing special.",2025-05-05 05:08:16
-793,6812,17174,4,"Great value, would buy again.",2026-04-01 09:28:09
-794,23894,2129,3,"Decent, nothing special.",2026-07-01 19:18:40
-795,33747,16172,2,"Great value, would buy again.",2026-01-02 19:34:55
-796,42582,4165,3,Broke after a month.,2024-10-14 19:45:24
-797,33577,4599,2,Works as described.,2026-04-25 05:00:23
-798,11816,4461,3,Arrived late but fine.,2026-07-23 07:24:21
-799,36885,505,5,"Love it, highly recommend.",2024-01-30 00:33:07
-800,41873,14061,3,Packaging was damaged but product is OK.,2026-10-13 23:04:09
-801,40455,2353,4,"Decent, nothing special.",2026-06-17 13:02:13
-802,6765,10721,2,Works as described.,2024-12-04 00:27:32
-803,20737,17813,3,Broke after a month.,2024-04-22 20:38:29
-804,45287,9411,5,Arrived late but fine.,2024-02-06 07:20:02
-805,44744,11621,5,Works as described.,2024-12-21 02:47:47
-806,18271,18266,3,"Great value, would buy again.",2025-05-21 04:59:37
-807,42900,17595,4,Not what I expected.,2024-02-09 06:01:49
-808,30536,5733,3,Broke after a month.,2025-03-01 22:31:10
-809,13015,19074,5,Packaging was damaged but product is OK.,2025-06-13 08:56:00
-810,1250,4541,1,"Love it, highly recommend.",2025-11-19 12:29:21
-811,39478,10751,4,"Love it, highly recommend.",2026-07-05 00:59:43
-812,43590,7232,3,Solid product for the price.,2025-12-31 16:20:03
-813,21125,5018,5,"Love it, highly recommend.",2024-02-19 08:15:31
-814,35793,10207,5,Packaging was damaged but product is OK.,2024-01-16 22:27:27
-815,34184,17588,5,Arrived late but fine.,2026-03-10 00:00:18
-816,21886,17982,4,Excellent quality!,2024-03-24 05:46:26
-817,6254,7046,5,Broke after a month.,2025-09-22 01:07:33
-818,23447,16305,2,Packaging was damaged but product is OK.,2024-03-28 14:48:45
-819,16080,1292,4,Arrived late but fine.,2026-01-25 16:57:34
-820,14213,15886,1,Not what I expected.,2026-02-18 06:04:04
-821,38636,14266,1,Solid product for the price.,2025-09-04 16:08:47
-822,23145,11624,5,Excellent quality!,2025-06-03 17:19:18
-823,23123,14241,5,Works as described.,2025-01-21 06:44:21
-824,18649,1086,5,"Great value, would buy again.",2024-02-20 23:23:50
-825,12453,9840,2,Solid product for the price.,2026-09-11 15:24:42
-826,13947,6367,4,"Great value, would buy again.",2025-01-04 19:56:48
-827,25618,4008,3,Excellent quality!,2026-11-08 11:59:00
-828,22876,212,5,Solid product for the price.,2024-04-28 19:32:04
-829,11713,723,5,"Love it, highly recommend.",2025-04-22 08:15:21
-830,14078,10053,1,Solid product for the price.,2026-07-02 12:32:56
-831,33747,19876,4,Arrived late but fine.,2026-03-24 04:36:28
-832,41303,9103,4,Packaging was damaged but product is OK.,2024-01-21 03:31:17
-833,14772,8230,4,"Great value, would buy again.",2026-09-12 13:12:12
-834,6029,10053,2,"Decent, nothing special.",2024-09-15 05:21:22
-835,43896,9669,5,Works as described.,2026-10-06 16:56:00
-836,48267,18626,5,Arrived late but fine.,2024-07-06 23:42:38
-837,8513,2432,3,Solid product for the price.,2026-02-21 02:32:28
-838,13177,10583,4,Packaging was damaged but product is OK.,2024-01-10 18:10:06
-839,11727,12520,4,Broke after a month.,2026-06-30 02:29:20
-840,1626,13130,4,Arrived late but fine.,2024-05-26 09:21:04
-841,7466,10640,2,Broke after a month.,2024-07-21 12:37:37
-842,19881,16369,5,Solid product for the price.,2024-03-23 21:02:20
-843,29037,17624,5,"Decent, nothing special.",2024-11-02 10:39:27
-844,31268,15094,5,"Decent, nothing special.",2025-12-02 11:46:36
-845,27083,19000,2,Excellent quality!,2026-04-14 11:38:12
-846,19902,3575,3,Excellent quality!,2024-04-15 14:04:37
-847,13295,4310,5,Not what I expected.,2024-03-22 11:06:10
-848,9070,12333,5,Excellent quality!,2025-04-03 19:32:06
-849,33410,18604,2,Broke after a month.,2025-07-08 16:18:47
-850,22817,7900,5,"Great value, would buy again.",2026-05-30 08:56:23
-851,40999,13117,4,"Great value, would buy again.",2024-02-03 12:55:23
-852,11537,19817,3,"Decent, nothing special.",2024-12-29 06:40:50
-853,9644,13909,5,"Love it, highly recommend.",2024-10-18 06:35:36
-854,14772,6257,5,Arrived late but fine.,2025-04-03 04:32:23
-855,44303,10069,5,Works as described.,2025-12-14 11:15:31
-856,15203,18655,4,Solid product for the price.,2024-12-01 20:21:19
-857,882,10043,5,Arrived late but fine.,2026-05-25 07:57:33
-858,47011,9327,4,"Great value, would buy again.",2026-06-16 15:11:50
-859,19034,6748,2,Excellent quality!,2025-02-19 02:55:12
-860,12765,786,4,Solid product for the price.,2026-08-09 00:27:15
-861,3800,4328,1,"Love it, highly recommend.",2024-05-27 11:50:09
-862,40666,14327,5,Not what I expected.,2026-03-29 06:50:57
-863,48267,6247,5,Packaging was damaged but product is OK.,2024-07-07 16:49:48
-864,40880,1085,2,"Decent, nothing special.",2025-06-18 13:02:58
-865,33689,17982,5,Excellent quality!,2026-03-22 23:09:56
-866,11246,10231,1,Solid product for the price.,2026-07-18 09:48:14
-867,21084,18320,4,Arrived late but fine.,2025-12-09 01:40:20
-868,35293,4707,4,Not what I expected.,2025-11-27 11:40:32
-869,26129,19744,3,Solid product for the price.,2024-06-26 12:06:09
-870,19985,12759,4,"Decent, nothing special.",2026-10-08 14:59:00
-871,14772,4104,5,"Decent, nothing special.",2026-10-05 13:34:04
-872,45009,16804,3,Solid product for the price.,2025-04-10 06:39:07
-873,24491,8384,2,"Great value, would buy again.",2026-02-07 21:55:43
-874,44892,3385,4,Excellent quality!,2026-10-31 03:36:04
-875,19486,16777,5,Works as described.,2026-01-17 04:05:25
-876,44074,15399,2,Excellent quality!,2024-12-31 08:36:33
-877,39860,4150,3,Arrived late but fine.,2024-09-14 14:10:44
-878,13884,12690,4,"Love it, highly recommend.",2024-03-01 15:09:06
-879,3821,1113,5,"Love it, highly recommend.",2025-12-01 01:00:00
-880,42430,7803,4,Not what I expected.,2026-06-08 07:13:07
-881,23236,2712,4,Broke after a month.,2026-03-19 10:23:00
-882,33747,4310,5,"Decent, nothing special.",2024-08-30 11:26:39
-883,44892,2694,5,Excellent quality!,2025-12-15 07:57:13
-884,25471,2053,5,"Great value, would buy again.",2024-09-12 09:45:57
-885,2437,16364,4,Solid product for the price.,2025-01-20 22:45:27
-886,48488,7960,3,Packaging was damaged but product is OK.,2026-11-17 16:08:15
-887,1845,11199,3,"Love it, highly recommend.",2026-01-18 02:06:54
-888,3800,18540,1,Excellent quality!,2025-01-11 19:55:18
-889,38390,15548,4,"Great value, would buy again.",2024-12-12 14:31:38
-890,5357,1525,4,Works as described.,2026-04-30 18:56:48
-891,33747,14428,5,Broke after a month.,2026-06-10 17:30:57
-892,4179,5951,3,Works as described.,2025-02-12 22:10:52
-893,8781,1422,2,"Great value, would buy again.",2025-05-04 16:05:48
-894,7615,5550,1,Not what I expected.,2025-03-04 23:51:52
-895,44226,7483,5,Works as described.,2026-12-01 00:00:00
-896,18256,7489,5,"Great value, would buy again.",2026-06-05 00:12:00
-897,16751,1513,4,"Love it, highly recommend.",2026-10-07 22:49:53
-898,878,13834,5,"Great value, would buy again.",2026-01-31 23:37:42
-899,38735,3030,5,"Great value, would buy again.",2024-09-27 21:59:30
-900,27476,2823,5,Solid product for the price.,2024-07-14 07:15:03
-901,19710,1188,4,Arrived late but fine.,2026-07-15 09:43:55
-902,14772,8914,4,Solid product for the price.,2026-03-17 02:03:53
-903,8012,579,5,Works as described.,2026-05-29 11:57:34
-904,33579,1740,3,"Love it, highly recommend.",2025-05-12 06:01:15
-905,17062,6110,5,"Decent, nothing special.",2024-05-08 06:05:01
-906,21255,4357,5,Works as described.,2024-12-16 11:12:46
-907,15189,17549,4,"Love it, highly recommend.",2026-04-14 04:53:08
-908,15447,8396,4,"Love it, highly recommend.",2025-10-14 03:48:23
-909,47881,16243,3,Packaging was damaged but product is OK.,2024-06-19 20:21:50
-910,9967,2603,5,Packaging was damaged but product is OK.,2025-04-11 12:34:03
-911,44681,4902,5,"Great value, would buy again.",2025-12-20 10:10:35
-912,30958,8607,5,Solid product for the price.,2026-10-14 23:20:37
-913,11537,10069,4,Not what I expected.,2024-06-27 05:28:08
-914,48881,9233,4,Solid product for the price.,2024-03-22 16:59:38
-915,28849,19565,4,Packaging was damaged but product is OK.,2026-11-21 10:28:32
-916,1850,10069,4,Packaging was damaged but product is OK.,2023-12-16 04:30:16
-917,13979,486,2,"Love it, highly recommend.",2024-02-07 06:32:21
-918,46298,15751,5,Broke after a month.,2026-07-18 06:44:22
-919,31507,10942,5,Works as described.,2026-06-30 20:37:52
-920,16768,19748,5,Packaging was damaged but product is OK.,2024-08-26 09:00:08
-921,46867,3013,5,Broke after a month.,2025-07-23 18:39:28
-922,43298,10150,5,"Love it, highly recommend.",2024-10-09 05:05:12
-923,48982,2626,5,Excellent quality!,2025-04-29 09:17:39
-924,35123,18980,3,Works as described.,2025-01-29 17:43:18
-925,28929,10474,2,"Great value, would buy again.",2024-07-10 04:54:09
-926,48460,12372,4,Packaging was damaged but product is OK.,2025-06-14 07:30:18
-927,44042,3053,3,Excellent quality!,2025-08-07 17:37:02
-928,46807,1376,1,Broke after a month.,2024-06-16 17:05:37
-929,43282,2015,5,"Love it, highly recommend.",2025-03-19 17:19:36
-930,11546,16462,5,Excellent quality!,2026-05-03 02:02:18
-931,43060,11608,5,Solid product for the price.,2024-07-27 01:22:51
-932,2437,9285,5,Works as described.,2024-01-05 19:13:42
-933,17925,10604,2,Not what I expected.,2026-03-16 13:46:48
-934,45507,6292,2,Not what I expected.,2026-06-06 17:30:26
-935,2963,10171,4,Works as described.,2025-03-09 05:31:55
-936,14772,11843,5,Works as described.,2026-02-01 01:47:54
-937,40607,2928,5,"Love it, highly recommend.",2026-01-26 14:47:49
-938,20756,9909,5,"Great value, would buy again.",2026-09-21 11:37:55
-939,16422,1023,5,"Great value, would buy again.",2025-12-04 21:29:43
-940,21052,7965,5,Works as described.,2025-07-21 04:23:45
-941,6791,14080,5,Not what I expected.,2025-05-19 19:53:44
-942,5605,15470,5,"Great value, would buy again.",2024-05-06 01:34:28
-943,31413,12037,5,"Great value, would buy again.",2026-09-08 19:17:45
-944,12755,7141,4,Arrived late but fine.,2026-02-28 19:35:25
-945,14772,17253,4,Packaging was damaged but product is OK.,2024-04-17 11:19:26
-946,22567,12715,1,"Decent, nothing special.",2024-01-17 12:35:07
-947,40461,18021,5,Broke after a month.,2026-05-31 17:24:59
-948,6132,14644,5,"Decent, nothing special.",2026-04-09 14:13:56
-949,14454,8486,4,"Great value, would buy again.",2024-09-12 05:15:18
-950,26486,2903,3,Not what I expected.,2024-02-09 21:49:11
-951,25730,18582,3,"Decent, nothing special.",2026-04-04 00:03:00
-952,2446,3193,5,Excellent quality!,2024-10-17 04:37:56
-953,33651,1311,3,Solid product for the price.,2024-07-20 18:59:12
-954,5416,18252,3,Not what I expected.,2025-10-20 13:01:00
-955,18271,11781,5,Works as described.,2025-07-28 16:15:54
-956,30874,18999,4,Arrived late but fine.,2026-07-05 18:06:54
-957,3087,5954,5,Works as described.,2024-12-02 20:25:27
-958,23210,19717,4,"Love it, highly recommend.",2025-04-13 11:05:47
-959,46350,7523,4,Solid product for the price.,2026-02-11 14:10:18
-960,15954,15864,4,Not what I expected.,2024-08-17 11:13:16
-961,18782,5968,4,"Decent, nothing special.",2026-06-17 23:48:04
-962,919,11849,4,Broke after a month.,2024-12-05 14:29:41
-963,9436,7232,4,Arrived late but fine.,2025-07-02 02:25:54
-964,5301,4799,4,Not what I expected.,2026-08-25 23:12:24
-965,8792,18554,3,"Decent, nothing special.",2024-09-24 08:23:29
-966,14329,12508,5,Broke after a month.,2025-10-24 10:44:38
-967,18851,5703,5,Arrived late but fine.,2024-03-06 07:13:38
-968,23017,570,2,Broke after a month.,2026-09-06 00:38:34
-969,33011,1761,1,Broke after a month.,2024-03-01 15:19:10
-970,38318,11158,5,Not what I expected.,2026-08-07 02:43:59
-971,370,18878,4,"Decent, nothing special.",2024-02-27 07:32:05
-972,16999,2083,3,Solid product for the price.,2026-04-04 11:42:15
-973,26316,18610,4,"Decent, nothing special.",2026-07-31 22:50:55
-974,1053,10799,5,Solid product for the price.,2025-10-18 08:17:48
-975,49725,7621,4,Excellent quality!,2024-05-16 04:54:24
-976,15070,4290,5,Not what I expected.,2025-05-02 04:01:15
-977,1446,5252,5,Works as described.,2026-04-05 21:09:23
-978,18959,10583,4,Excellent quality!,2026-10-28 02:46:38
-979,2348,1299,5,Not what I expected.,2024-11-14 00:26:54
-980,15943,11594,5,Not what I expected.,2026-06-05 04:16:37
-981,31955,10223,5,Arrived late but fine.,2024-06-17 14:17:55
-982,21144,1202,5,Works as described.,2026-10-05 13:21:04
-983,20,17760,5,Not what I expected.,2025-02-24 10:53:22
-984,6181,5408,4,Excellent quality!,2024-12-12 12:32:18
-985,39483,9960,5,Works as described.,2026-10-14 17:47:46
-986,14772,3972,3,Broke after a month.,2025-03-07 20:14:46
-987,28635,5356,3,Works as described.,2026-03-28 23:46:27
-988,19267,15174,5,Works as described.,2025-09-04 05:48:34
-989,48373,613,3,Works as described.,2025-06-02 07:53:43
-990,32381,16843,3,Works as described.,2024-08-30 04:12:12
-991,16346,6435,5,Arrived late but fine.,2025-12-30 12:54:50
-992,45726,14848,3,Arrived late but fine.,2024-12-11 01:51:58
-993,35106,1787,3,Packaging was damaged but product is OK.,2024-04-07 22:39:37
-994,43241,8790,5,"Great value, would buy again.",2024-10-16 02:59:05
-995,33695,19950,3,Arrived late but fine.,2025-06-17 23:12:57
-996,14772,8666,5,"Love it, highly recommend.",2025-10-24 19:36:04
-997,7495,18538,5,Arrived late but fine.,2026-11-20 05:46:13
-998,1355,11206,5,Broke after a month.,2025-10-18 16:18:40
-999,45757,15344,4,Packaging was damaged but product is OK.,2025-10-09 19:15:20
-1000,29037,2958,5,Packaging was damaged but product is OK.,2026-11-21 04:47:35
+1,9549,16006,5,Arrived late but fine.,2024-06-30 08:06:35
+2,49213,220,3,Works as described.,2024-10-02 08:46:57
+3,20378,13110,3,Excellent quality!,2026-11-29 05:23:47
+4,31602,7021,3,"Decent, nothing special.",2024-10-30 09:02:19
+5,34227,3165,3,Solid product for the price.,2025-12-29 06:57:00
+6,46312,17156,3,"Love it, highly recommend.",2025-03-18 13:38:16
+7,25994,4150,5,"Love it, highly recommend.",2024-06-16 07:01:52
+8,42887,9370,4,Arrived late but fine.,2024-04-12 22:23:05
+9,23889,16898,5,Packaging was damaged but product is OK.,2026-01-12 16:25:19
+10,24678,18040,3,"Decent, nothing special.",2025-11-23 02:33:46
+11,23498,5809,5,Excellent quality!,2025-01-05 05:50:33
+12,21743,15621,5,"Love it, highly recommend.",2024-02-26 21:28:08
+13,361,17642,5,Solid product for the price.,2025-02-24 11:15:13
+14,23776,18234,3,"Decent, nothing special.",2026-11-27 20:17:23
+15,26605,17502,1,Excellent quality!,2026-09-05 01:08:43
+16,2516,9497,4,"Decent, nothing special.",2024-11-14 01:55:09
+17,11703,18043,4,Solid product for the price.,2025-10-08 23:55:33
+18,12232,1379,5,Excellent quality!,2024-08-03 15:54:40
+19,15944,5805,5,Arrived late but fine.,2026-02-06 06:05:11
+20,20736,6651,3,"Love it, highly recommend.",2026-04-13 15:10:10
+21,5064,14329,1,"Great value, would buy again.",2024-07-03 06:24:25
+22,31699,7992,5,Works as described.,2026-09-10 22:07:04
+23,35537,5626,5,"Decent, nothing special.",2026-09-12 21:18:25
+24,39342,5436,3,Works as described.,2024-04-02 16:32:28
+25,42887,4913,5,"Decent, nothing special.",2024-02-21 21:58:07
+26,9259,1172,2,Packaging was damaged but product is OK.,2026-06-24 07:57:54
+27,18073,18903,5,"Love it, highly recommend.",2025-03-09 15:38:39
+28,29807,3636,4,Works as described.,2026-05-06 09:27:17
+29,5002,18035,3,Broke after a month.,2026-05-15 04:23:22
+30,15947,17476,4,Packaging was damaged but product is OK.,2026-03-10 14:08:40
+31,7762,19109,5,"Love it, highly recommend.",2025-06-01 15:41:16
+32,25196,1975,5,Excellent quality!,2026-06-29 17:39:28
+33,46141,6954,5,Broke after a month.,2024-07-19 00:10:22
+34,31914,14271,5,Packaging was damaged but product is OK.,2025-05-28 04:14:46
+35,11426,8537,4,Excellent quality!,2025-03-13 21:25:01
+36,36079,11866,2,"Great value, would buy again.",2026-05-05 01:22:07
+37,9295,9358,5,"Great value, would buy again.",2025-07-13 05:42:45
+38,32464,5924,5,Packaging was damaged but product is OK.,2024-01-03 04:31:42
+39,8929,2896,5,"Great value, would buy again.",2023-12-30 01:41:48
+40,47203,8064,5,Excellent quality!,2024-06-26 14:55:28
+41,7386,14947,5,Packaging was damaged but product is OK.,2024-07-18 15:50:24
+42,48539,4193,4,Broke after a month.,2024-02-14 15:41:14
+43,37346,7870,3,"Love it, highly recommend.",2025-12-28 02:56:27
+44,38053,7401,5,Arrived late but fine.,2025-11-05 02:09:59
+45,17652,11136,1,Works as described.,2024-03-03 11:13:47
+46,30777,6514,4,Arrived late but fine.,2025-03-01 15:37:06
+47,45699,16425,5,Excellent quality!,2026-01-13 22:07:14
+48,43048,2498,5,Not what I expected.,2026-10-13 23:13:27
+49,44127,19526,4,Packaging was damaged but product is OK.,2026-06-15 18:41:41
+50,7840,16881,5,Not what I expected.,2026-06-29 00:19:42
+51,8753,1593,2,Works as described.,2026-06-19 22:56:55
+52,6970,9976,4,Not what I expected.,2025-11-17 06:41:56
+53,6655,17607,1,"Great value, would buy again.",2026-12-01 00:00:00
+54,47728,16050,2,Works as described.,2024-01-30 23:19:40
+55,42565,2142,5,"Decent, nothing special.",2026-01-16 01:00:56
+56,18880,19777,4,"Great value, would buy again.",2025-09-03 04:44:55
+57,23883,12310,3,Excellent quality!,2026-08-24 11:32:46
+58,26605,10839,4,Works as described.,2024-04-07 03:07:04
+59,25422,12856,5,Not what I expected.,2025-07-13 11:12:45
+60,44050,12271,5,Excellent quality!,2024-07-30 04:44:11
+61,30141,17947,5,Packaging was damaged but product is OK.,2024-07-10 17:47:06
+62,46753,18255,3,"Love it, highly recommend.",2024-05-05 17:06:43
+63,1889,7021,5,Packaging was damaged but product is OK.,2025-04-13 23:08:33
+64,40254,3450,5,Works as described.,2025-10-12 04:16:48
+65,35626,14315,5,Excellent quality!,2025-05-12 23:04:42
+66,44790,19662,1,Solid product for the price.,2026-03-23 11:01:58
+67,456,15543,5,Excellent quality!,2026-05-29 10:56:47
+68,22361,8621,5,Works as described.,2024-12-12 21:50:22
+69,23043,10686,5,"Decent, nothing special.",2026-03-29 03:23:41
+70,31639,2513,3,"Love it, highly recommend.",2024-04-01 18:15:04
+71,45776,3384,3,Solid product for the price.,2024-04-26 14:28:30
+72,27424,17633,4,Arrived late but fine.,2024-12-31 16:08:37
+73,43083,7678,5,Arrived late but fine.,2024-07-07 15:16:58
+74,44127,11835,5,Works as described.,2026-09-15 15:07:20
+75,11771,5087,5,"Decent, nothing special.",2024-11-22 15:19:49
+76,6336,5436,5,Broke after a month.,2025-07-31 06:08:00
+77,31824,303,4,Arrived late but fine.,2025-10-13 04:36:51
+78,45089,9143,5,"Decent, nothing special.",2024-04-01 18:17:37
+79,7679,5168,4,Arrived late but fine.,2025-05-18 10:15:04
+80,49835,18885,4,Works as described.,2025-05-20 05:54:14
+81,14793,12446,3,Works as described.,2024-06-04 07:18:56
+82,42270,10890,5,"Great value, would buy again.",2024-11-29 13:21:17
+83,33933,17051,5,Excellent quality!,2026-05-05 21:27:09
+84,34517,18821,5,"Great value, would buy again.",2026-08-18 12:03:56
+85,15152,11889,5,Packaging was damaged but product is OK.,2024-06-04 05:27:09
+86,36341,12365,5,Works as described.,2024-10-31 13:21:23
+87,30141,18010,3,"Great value, would buy again.",2025-11-01 15:14:51
+88,14424,11759,5,"Great value, would buy again.",2026-10-09 01:51:23
+89,14925,18745,5,Solid product for the price.,2026-09-05 15:58:33
+90,47263,1850,5,Arrived late but fine.,2024-02-23 19:26:11
+91,28581,11653,5,Not what I expected.,2024-03-03 00:06:34
+92,5729,15227,5,Packaging was damaged but product is OK.,2024-07-24 04:10:52
+93,15963,7176,4,Works as described.,2025-03-15 07:10:43
+94,28149,13393,5,Arrived late but fine.,2025-01-20 18:14:51
+95,3117,19761,5,Solid product for the price.,2025-01-03 23:34:19
+96,7800,7615,4,Not what I expected.,2025-08-06 16:21:07
+97,5116,17408,1,"Great value, would buy again.",2026-09-22 07:52:50
+98,15832,1398,4,Broke after a month.,2024-11-24 12:47:00
+99,40640,19761,4,Excellent quality!,2026-05-13 07:57:33
+100,5265,15926,5,Not what I expected.,2026-04-09 08:03:12
+101,14423,17663,4,Works as described.,2024-05-12 03:05:40
+102,26281,1560,5,"Love it, highly recommend.",2026-04-19 16:39:41
+103,41411,5744,5,"Decent, nothing special.",2025-01-30 01:06:22
+104,2178,8503,4,Solid product for the price.,2026-02-08 22:46:57
+105,45776,18180,3,"Great value, would buy again.",2025-03-05 20:19:13
+106,34269,14900,2,"Great value, would buy again.",2026-06-02 07:21:11
+107,534,12793,4,"Love it, highly recommend.",2026-08-14 06:11:43
+108,7238,11763,5,Broke after a month.,2026-01-30 15:49:32
+109,1333,11405,3,Excellent quality!,2026-11-12 16:09:59
+110,44599,114,4,"Love it, highly recommend.",2024-10-04 19:27:35
+111,48868,15341,5,"Decent, nothing special.",2026-07-27 06:18:48
+112,23901,5235,5,"Love it, highly recommend.",2025-03-30 11:20:41
+113,24269,3699,1,"Great value, would buy again.",2024-09-05 22:29:28
+114,30155,16919,4,"Decent, nothing special.",2025-03-12 01:10:52
+115,36349,11016,5,"Great value, would buy again.",2025-08-05 05:04:56
+116,36815,7331,5,"Love it, highly recommend.",2024-08-09 19:52:43
+117,16428,6382,1,Broke after a month.,2025-05-02 10:44:31
+118,42759,5167,5,Solid product for the price.,2026-08-25 20:42:10
+119,43727,8392,4,Packaging was damaged but product is OK.,2026-09-04 02:01:36
+120,11239,5223,5,"Great value, would buy again.",2024-01-01 07:52:37
+121,39909,1959,5,Solid product for the price.,2026-06-05 02:31:58
+122,5098,10346,3,Packaging was damaged but product is OK.,2025-04-05 04:12:02
+123,36964,8424,4,"Love it, highly recommend.",2024-01-21 01:55:07
+124,11480,8095,5,Excellent quality!,2024-08-19 08:55:35
+125,25290,17804,4,"Great value, would buy again.",2024-03-14 08:44:59
+126,19307,14528,4,Broke after a month.,2024-04-02 02:47:11
+127,42619,9180,5,"Love it, highly recommend.",2026-03-15 16:59:01
+128,41055,3350,5,"Love it, highly recommend.",2025-02-19 15:21:00
+129,3056,14434,5,Excellent quality!,2024-09-17 02:19:09
+130,7364,3258,5,Not what I expected.,2024-04-26 19:07:43
+131,15243,2672,3,Broke after a month.,2024-08-09 21:56:58
+132,20884,5260,3,Not what I expected.,2025-05-03 20:48:00
+133,45912,9165,5,Works as described.,2024-12-11 06:04:05
+134,30917,14530,5,Broke after a month.,2026-07-08 21:36:51
+135,46404,263,4,Works as described.,2025-09-26 18:46:58
+136,21412,7295,5,Arrived late but fine.,2025-05-14 16:26:21
+137,16375,14489,5,Not what I expected.,2024-06-17 13:06:43
+138,48988,2513,5,Broke after a month.,2026-01-18 12:50:24
+139,32315,19099,4,Broke after a month.,2024-08-15 22:15:10
+140,46482,4119,5,Packaging was damaged but product is OK.,2025-07-10 01:09:22
+141,361,4674,4,Arrived late but fine.,2024-02-09 21:50:34
+142,27051,5462,5,Broke after a month.,2026-08-26 09:23:40
+143,15202,13736,5,"Great value, would buy again.",2026-08-11 12:53:38
+144,44721,16981,5,Packaging was damaged but product is OK.,2024-07-17 23:39:11
+145,1757,15343,4,"Decent, nothing special.",2024-01-11 01:21:13
+146,41116,8817,2,Broke after a month.,2026-01-22 05:35:37
+147,19299,12353,4,Excellent quality!,2024-06-16 16:04:04
+148,899,3631,5,Works as described.,2024-02-06 17:58:43
+149,37966,11615,4,Works as described.,2024-12-24 07:54:10
+150,15268,16396,5,"Love it, highly recommend.",2025-08-21 06:21:29
+151,35065,5312,5,"Love it, highly recommend.",2024-02-15 22:42:56
+152,49925,18154,3,Not what I expected.,2024-12-14 10:42:20
+153,17638,17008,4,Packaging was damaged but product is OK.,2026-09-15 01:17:39
+154,46498,2260,5,Arrived late but fine.,2026-02-24 02:42:04
+155,16220,17906,5,Excellent quality!,2026-03-07 22:06:42
+156,28277,13312,3,"Great value, would buy again.",2024-10-18 17:17:50
+157,361,19294,1,"Love it, highly recommend.",2026-06-18 03:27:25
+158,45961,12497,5,Not what I expected.,2025-09-17 00:45:34
+159,33555,5727,5,"Love it, highly recommend.",2026-06-14 19:57:59
+160,36687,829,5,Arrived late but fine.,2025-04-19 08:30:00
+161,32119,17847,5,Packaging was damaged but product is OK.,2024-02-22 14:17:15
+162,42566,18541,4,Not what I expected.,2024-12-09 19:20:13
+163,45630,4012,5,"Decent, nothing special.",2024-04-25 11:14:46
+164,44959,8222,4,Arrived late but fine.,2026-06-15 16:18:13
+165,9178,17110,5,Excellent quality!,2024-11-03 08:04:36
+166,7023,11960,3,Packaging was damaged but product is OK.,2025-08-02 05:28:22
+167,19315,14425,4,"Love it, highly recommend.",2026-09-11 15:34:59
+168,7963,2335,5,Works as described.,2025-06-18 16:40:40
+169,14005,6160,5,Excellent quality!,2026-01-07 06:35:14
+170,14761,7885,4,Works as described.,2025-01-16 10:37:34
+171,46636,14860,1,"Decent, nothing special.",2025-01-08 10:51:48
+172,42887,2317,3,Packaging was damaged but product is OK.,2024-01-07 11:36:57
+173,47357,18808,3,Broke after a month.,2026-01-25 23:07:19
+174,43438,1975,5,Arrived late but fine.,2024-02-14 19:18:17
+175,434,11453,5,Solid product for the price.,2026-03-24 08:30:56
+176,36708,3048,4,Works as described.,2025-08-07 10:24:08
+177,30976,7405,3,"Great value, would buy again.",2026-02-23 23:31:23
+178,38778,16188,3,"Decent, nothing special.",2025-12-31 22:41:33
+179,39573,4654,4,Solid product for the price.,2024-07-08 03:43:19
+180,10433,14978,4,Broke after a month.,2025-12-25 05:04:17
+181,43074,11889,4,"Decent, nothing special.",2026-05-22 03:03:47
+182,47357,8988,2,Solid product for the price.,2024-03-26 07:23:58
+183,28867,14242,1,Packaging was damaged but product is OK.,2025-11-08 03:09:40
+184,10682,16077,5,"Decent, nothing special.",2026-01-12 13:47:13
+185,6678,1031,2,Solid product for the price.,2025-11-03 05:15:20
+186,16276,19336,3,"Great value, would buy again.",2025-08-10 09:46:52
+187,34158,11457,5,"Great value, would buy again.",2026-02-01 02:55:05
+188,2622,15408,4,"Decent, nothing special.",2026-10-04 22:27:58
+189,38951,3890,5,Arrived late but fine.,2024-11-07 19:42:22
+190,12449,4223,5,"Love it, highly recommend.",2026-07-22 03:43:16
+191,11503,12248,5,"Great value, would buy again.",2024-05-28 17:15:46
+192,42157,12102,5,Excellent quality!,2026-11-22 11:44:55
+193,6734,6801,1,"Love it, highly recommend.",2024-04-27 19:08:36
+194,9232,3883,5,Broke after a month.,2026-07-23 13:08:09
+195,200,19662,4,"Love it, highly recommend.",2024-05-13 23:08:55
+196,29469,7694,1,Broke after a month.,2024-11-09 08:41:03
+197,12294,17913,4,Not what I expected.,2026-05-22 20:27:46
+198,45280,14790,5,"Love it, highly recommend.",2024-01-24 08:31:39
+199,10959,13918,4,Not what I expected.,2026-05-30 15:45:04
+200,47357,15315,4,Excellent quality!,2025-02-07 10:02:25
+201,47905,2832,3,Works as described.,2026-03-27 20:31:45
+202,2707,15446,3,"Great value, would buy again.",2024-04-02 18:07:43
+203,36830,11862,5,Solid product for the price.,2024-06-22 10:33:42
+204,13639,14947,5,"Great value, would buy again.",2024-10-16 12:05:41
+205,25027,7653,4,"Decent, nothing special.",2025-12-04 23:22:32
+206,49706,4841,4,"Great value, would buy again.",2025-01-04 17:37:36
+207,32627,4566,5,Solid product for the price.,2025-10-28 06:48:19
+208,21379,13718,5,Excellent quality!,2025-07-31 09:11:05
+209,27363,18255,5,"Decent, nothing special.",2024-09-11 10:13:44
+210,47357,4168,3,Solid product for the price.,2025-12-05 07:46:05
+211,49905,14434,4,Arrived late but fine.,2024-03-11 02:18:38
+212,47357,2650,4,Works as described.,2024-03-18 07:23:52
+213,27739,1212,4,Arrived late but fine.,2024-05-29 08:32:35
+214,19315,4186,1,Not what I expected.,2024-11-08 09:07:52
+215,31246,15123,5,Broke after a month.,2025-11-16 18:50:44
+216,5142,11400,4,Arrived late but fine.,2024-01-23 03:41:12
+217,42887,16844,5,Excellent quality!,2025-04-07 22:17:28
+218,27413,10036,3,Packaging was damaged but product is OK.,2026-01-23 04:06:55
+219,32543,3622,1,Not what I expected.,2026-12-01 00:00:00
+220,23801,8852,5,Works as described.,2024-02-16 10:45:57
+221,2183,2138,4,"Decent, nothing special.",2026-11-26 18:17:47
+222,48616,19397,2,Excellent quality!,2024-07-21 23:41:58
+223,33732,6965,4,"Great value, would buy again.",2025-01-16 04:47:25
+224,41953,4839,5,Packaging was damaged but product is OK.,2024-01-12 15:56:03
+225,45383,12309,1,Broke after a month.,2025-12-11 00:47:34
+226,40274,8958,5,Solid product for the price.,2026-11-11 07:12:59
+227,46173,11759,5,"Decent, nothing special.",2026-12-01 00:00:00
+228,28345,19248,4,"Great value, would buy again.",2024-08-27 07:02:09
+229,38951,7167,3,Solid product for the price.,2024-02-02 10:58:55
+230,19748,82,4,Solid product for the price.,2025-11-10 19:01:25
+231,43805,3680,3,Broke after a month.,2026-10-19 09:57:10
+232,36830,8802,3,Solid product for the price.,2026-11-19 19:39:29
+233,24990,1416,3,Works as described.,2026-10-30 22:15:26
+234,29378,17333,5,Arrived late but fine.,2024-01-06 18:58:02
+235,46312,19413,5,Works as described.,2026-04-08 14:23:54
+236,40122,12920,3,Solid product for the price.,2025-09-25 12:02:07
+237,674,19376,5,Works as described.,2024-04-07 16:20:33
+238,36771,18853,5,"Love it, highly recommend.",2025-07-30 21:20:46
+239,14373,5441,5,Excellent quality!,2025-03-31 11:56:43
+240,39260,7250,1,"Decent, nothing special.",2024-11-12 15:54:58
+241,7292,13403,5,"Love it, highly recommend.",2026-05-03 03:40:59
+242,16957,895,4,"Decent, nothing special.",2025-09-25 06:41:43
+243,38643,14633,5,"Great value, would buy again.",2024-04-23 15:37:43
+244,2062,10208,5,Not what I expected.,2026-10-10 19:22:32
+245,45769,13628,5,Solid product for the price.,2025-01-07 11:45:00
+246,26118,19843,4,Excellent quality!,2025-09-21 04:15:17
+247,3930,19517,5,Solid product for the price.,2026-07-15 18:16:32
+248,35617,13030,4,Not what I expected.,2023-12-10 19:55:06
+249,40248,2535,5,Solid product for the price.,2025-04-08 20:50:10
+250,361,1015,4,Broke after a month.,2025-06-15 21:06:14
+251,15152,11381,5,Not what I expected.,2025-11-18 05:36:05
+252,25116,19206,5,Works as described.,2026-10-18 02:37:54
+253,37411,5974,4,Packaging was damaged but product is OK.,2024-07-29 14:49:40
+254,8582,4913,4,Not what I expected.,2024-02-26 13:44:03
+255,30375,12206,5,Arrived late but fine.,2024-03-05 22:46:35
+256,19940,7269,4,"Decent, nothing special.",2025-07-22 01:47:32
+257,40241,17835,5,Broke after a month.,2026-09-04 17:56:54
+258,361,2647,1,"Decent, nothing special.",2024-06-14 22:24:57
+259,8036,12741,3,Solid product for the price.,2025-11-27 20:31:36
+260,580,4197,3,Not what I expected.,2023-12-15 21:55:39
+261,45285,15295,3,Packaging was damaged but product is OK.,2026-03-05 15:54:09
+262,12804,12408,3,Works as described.,2024-01-12 18:54:06
+263,11605,10256,4,Works as described.,2025-10-24 17:30:05
+264,40112,2147,3,"Great value, would buy again.",2024-05-18 14:29:48
+265,5997,8720,5,Solid product for the price.,2026-10-25 22:03:58
+266,4224,16747,1,"Great value, would buy again.",2026-08-17 15:27:27
+267,44452,12707,5,Packaging was damaged but product is OK.,2025-04-05 21:26:34
+268,12328,14947,5,"Great value, would buy again.",2026-04-15 10:23:56
+269,27899,10472,5,Arrived late but fine.,2025-04-06 05:15:51
+270,20716,11756,5,Broke after a month.,2025-01-14 19:48:43
+271,22311,2621,5,"Love it, highly recommend.",2026-03-13 12:38:52
+272,36847,5081,4,Broke after a month.,2024-11-24 13:52:05
+273,49769,3778,4,Not what I expected.,2024-09-17 16:39:30
+274,37585,14462,4,Works as described.,2024-04-06 01:19:12
+275,13620,1232,5,Broke after a month.,2026-07-28 03:39:31
+276,48074,10425,5,Arrived late but fine.,2026-01-29 04:49:02
+277,15859,11609,3,Not what I expected.,2024-06-08 11:57:56
+278,24269,17866,5,"Decent, nothing special.",2024-11-03 19:30:47
+279,16140,8105,5,"Great value, would buy again.",2026-06-21 02:42:59
+280,39937,6936,1,"Decent, nothing special.",2026-06-05 17:59:15
+281,18960,15697,1,Broke after a month.,2024-06-25 11:30:21
+282,40322,382,5,Works as described.,2025-08-17 01:51:19
+283,36092,17721,5,Packaging was damaged but product is OK.,2026-09-14 04:55:18
+284,1098,1181,5,Broke after a month.,2024-10-11 16:03:54
+285,42825,9030,5,Works as described.,2025-04-11 07:02:23
+286,5201,15100,5,Packaging was damaged but product is OK.,2024-07-27 16:56:41
+287,40117,8847,4,Packaging was damaged but product is OK.,2025-02-10 03:26:25
+288,10191,18781,4,"Great value, would buy again.",2024-01-14 18:19:48
+289,28834,1210,5,Broke after a month.,2024-11-08 21:45:00
+290,49685,16059,5,"Great value, would buy again.",2024-08-24 15:40:19
+291,21481,10868,3,Arrived late but fine.,2024-10-11 03:08:40
+292,23485,11340,5,Broke after a month.,2025-01-17 21:51:19
+293,15358,7234,4,Broke after a month.,2025-08-03 06:08:40
+294,25381,3979,3,Works as described.,2024-01-08 13:23:30
+295,29153,516,5,Solid product for the price.,2024-10-06 10:36:27
+296,20170,19020,3,Solid product for the price.,2025-03-07 13:35:06
+297,12604,11378,5,Excellent quality!,2025-03-08 16:47:42
+298,456,3344,5,"Great value, would buy again.",2026-09-25 09:34:31
+299,38778,5081,5,Not what I expected.,2026-01-08 23:58:04
+300,19315,5197,5,Solid product for the price.,2026-02-20 14:39:30
+301,456,17449,5,Excellent quality!,2024-12-12 19:45:04
+302,20837,18816,1,"Love it, highly recommend.",2026-06-22 12:51:37
+303,2858,1376,2,Packaging was damaged but product is OK.,2024-08-08 07:58:23
+304,39313,12146,5,Not what I expected.,2026-02-08 09:33:17
+305,44708,14253,4,Arrived late but fine.,2025-11-02 13:44:51
+306,14090,9592,5,Packaging was damaged but product is OK.,2024-01-13 05:27:35
+307,8134,11027,4,"Decent, nothing special.",2024-08-14 22:47:55
+308,4266,153,5,Arrived late but fine.,2026-02-13 07:02:04
+309,1703,8943,5,Not what I expected.,2026-05-04 23:24:51
+310,45956,6033,4,Solid product for the price.,2026-06-16 21:07:26
+311,43734,17189,3,"Love it, highly recommend.",2024-05-15 21:30:14
+312,6389,18224,5,Excellent quality!,2024-12-03 22:46:59
+313,46482,4597,5,Excellent quality!,2024-12-14 09:04:59
+314,32792,17565,4,Solid product for the price.,2024-08-27 09:10:01
+315,12879,3053,4,Solid product for the price.,2024-07-29 12:35:50
+316,31794,6469,5,Excellent quality!,2026-06-30 09:50:29
+317,2998,11583,4,Solid product for the price.,2026-07-10 03:59:20
+318,7354,14651,4,Broke after a month.,2026-02-22 14:40:56
+319,26774,4844,1,Broke after a month.,2026-05-14 19:09:25
+320,46216,8817,5,"Decent, nothing special.",2024-03-12 22:59:28
+321,10194,82,4,Excellent quality!,2024-03-05 21:01:02
+322,31032,159,5,Solid product for the price.,2024-06-08 18:20:30
+323,25032,12214,4,Arrived late but fine.,2026-01-07 12:16:57
+324,769,1242,5,Solid product for the price.,2024-07-20 14:06:32
+325,44431,10622,5,Not what I expected.,2024-06-07 16:12:55
+326,43685,6132,1,"Decent, nothing special.",2024-04-28 20:42:36
+327,30896,19800,5,Packaging was damaged but product is OK.,2024-04-15 11:21:47
+328,11632,18902,3,Arrived late but fine.,2024-12-09 17:56:46
+329,17947,2283,5,Works as described.,2024-07-23 04:49:43
+330,26424,5231,5,Not what I expected.,2025-12-11 07:49:25
+331,31251,598,3,"Love it, highly recommend.",2026-08-04 07:28:43
+332,12581,11811,5,Solid product for the price.,2026-07-03 17:18:14
+333,13390,5222,5,"Great value, would buy again.",2024-08-12 05:12:12
+334,7223,7603,4,Solid product for the price.,2025-04-05 08:30:26
+335,27809,12798,4,"Love it, highly recommend.",2026-05-15 16:36:27
+336,14688,10775,5,Solid product for the price.,2024-05-19 18:26:08
+337,8403,7000,4,Packaging was damaged but product is OK.,2024-02-12 18:44:32
+338,6312,19548,5,Solid product for the price.,2026-03-16 20:05:54
+339,5843,1901,5,Arrived late but fine.,2026-01-28 00:38:13
+340,24507,3198,5,Solid product for the price.,2026-07-24 03:04:06
+341,13587,17334,3,"Love it, highly recommend.",2026-01-02 12:54:28
+342,1015,356,4,"Love it, highly recommend.",2025-12-01 12:00:27
+343,27990,14436,5,"Great value, would buy again.",2024-09-15 12:45:54
+344,31583,7690,3,"Great value, would buy again.",2025-10-26 05:15:45
+345,11914,497,4,Works as described.,2026-12-01 00:00:00
+346,47357,16543,5,"Great value, would buy again.",2026-07-16 21:04:41
+347,20430,5524,2,"Love it, highly recommend.",2024-03-29 01:38:03
+348,40648,6804,1,Works as described.,2026-01-20 19:29:44
+349,35951,17048,4,Works as described.,2026-06-22 21:26:50
+350,15840,10963,1,"Great value, would buy again.",2025-07-16 04:38:42
+351,63,17930,5,Solid product for the price.,2024-05-30 06:44:27
+352,8753,1870,5,Packaging was damaged but product is OK.,2026-10-21 19:41:10
+353,20567,18772,1,Not what I expected.,2026-04-29 18:56:48
+354,35259,19525,3,Packaging was damaged but product is OK.,2024-06-29 19:40:38
+355,23395,8121,5,Packaging was damaged but product is OK.,2024-04-04 17:12:14
+356,46179,8470,5,"Love it, highly recommend.",2024-08-11 21:45:26
+357,23889,12902,5,Broke after a month.,2026-03-11 17:12:20
+358,6312,13723,5,Excellent quality!,2025-07-17 07:56:08
+359,15171,6677,4,Not what I expected.,2026-03-09 15:27:05
+360,361,10912,5,Arrived late but fine.,2024-06-17 14:49:03
+361,43473,17613,4,Solid product for the price.,2025-12-06 15:58:11
+362,39251,16764,5,"Love it, highly recommend.",2025-05-24 14:48:30
+363,27526,13463,4,"Great value, would buy again.",2025-06-27 18:01:40
+364,44072,3211,5,Works as described.,2024-01-26 10:13:47
+365,456,17505,3,Works as described.,2024-07-18 11:40:07
+366,42142,19337,5,"Decent, nothing special.",2024-06-01 06:44:11
+367,1892,7250,5,Packaging was damaged but product is OK.,2024-11-22 18:52:44
+368,3554,19485,5,Excellent quality!,2025-04-06 11:21:26
+369,36225,19761,5,Arrived late but fine.,2025-05-25 10:58:36
+370,9721,11837,5,Works as described.,2026-11-13 01:23:17
+371,14065,3547,5,Broke after a month.,2025-08-19 00:15:09
+372,20860,7160,5,Not what I expected.,2024-01-09 05:01:47
+373,8753,14990,5,Works as described.,2023-12-29 13:55:44
+374,34212,7728,4,Works as described.,2025-04-25 01:12:31
+375,361,2935,4,Broke after a month.,2026-12-01 00:00:00
+376,15927,16981,3,Broke after a month.,2025-04-24 04:51:56
+377,11426,17853,4,Excellent quality!,2025-06-30 07:50:13
+378,2,8799,5,"Decent, nothing special.",2025-01-27 22:57:40
+379,3578,19796,1,Excellent quality!,2024-05-21 13:54:02
+380,36613,14333,4,"Decent, nothing special.",2026-08-14 23:42:22
+381,10906,15965,5,"Great value, would buy again.",2024-10-15 23:45:30
+382,4674,12048,5,Works as described.,2025-04-14 09:46:12
+383,20166,12429,5,Works as described.,2026-03-06 18:00:29
+384,13246,8066,4,"Great value, would buy again.",2026-01-05 02:32:14
+385,23940,6277,3,"Great value, would buy again.",2025-05-02 18:08:47
+386,8960,14863,3,Works as described.,2024-12-02 23:52:49
+387,29669,957,4,Works as described.,2026-01-29 20:21:18
+388,11187,2773,5,Packaging was damaged but product is OK.,2024-04-10 19:21:16
+389,361,3018,5,"Decent, nothing special.",2026-06-28 13:36:33
+390,1039,12906,4,Solid product for the price.,2026-04-21 13:27:41
+391,45359,3107,4,Arrived late but fine.,2024-12-13 17:46:22
+392,34468,12900,4,Solid product for the price.,2026-03-10 13:36:50
+393,16826,7661,2,Broke after a month.,2026-06-21 20:46:00
+394,19248,7956,5,"Great value, would buy again.",2026-01-22 00:54:53
+395,6312,8003,5,Excellent quality!,2026-05-27 00:45:15
+396,17783,9627,3,"Decent, nothing special.",2026-06-01 20:47:01
+397,6312,11207,5,Not what I expected.,2024-08-29 20:15:25
+398,35199,9832,3,Solid product for the price.,2026-07-23 14:56:23
+399,19940,19473,5,Works as described.,2024-10-31 07:18:37
+400,46482,5648,1,Arrived late but fine.,2026-11-06 12:24:31
+401,4245,17666,5,"Decent, nothing special.",2026-09-16 20:49:37
+402,21298,2807,4,"Decent, nothing special.",2024-09-24 02:21:19
+403,24015,14105,5,Solid product for the price.,2025-01-25 23:20:50
+404,47357,900,5,"Decent, nothing special.",2023-12-19 13:33:21
+405,36799,3384,3,"Great value, would buy again.",2026-10-08 20:25:26
+406,361,11648,5,Broke after a month.,2024-02-05 12:56:08
+407,41752,5305,3,Solid product for the price.,2024-05-27 08:17:32
+408,48562,14809,4,Arrived late but fine.,2024-10-01 00:11:56
+409,20657,2773,4,Arrived late but fine.,2026-01-08 07:51:25
+410,39573,16457,2,Not what I expected.,2025-05-18 00:30:44
+411,14273,18505,1,Excellent quality!,2024-01-09 09:07:56
+412,3455,4566,5,Excellent quality!,2025-11-21 12:58:30
+413,20140,6954,4,Broke after a month.,2025-09-30 12:21:17
+414,18700,13801,5,"Great value, would buy again.",2026-09-10 22:58:51
+415,37273,17488,4,"Love it, highly recommend.",2025-07-21 20:40:00
+416,17361,12366,5,Works as described.,2024-09-24 04:12:55
+417,2008,12343,5,"Love it, highly recommend.",2024-04-03 19:35:55
+418,361,6151,2,Excellent quality!,2026-02-07 15:30:36
+419,7398,10201,5,Arrived late but fine.,2024-02-26 18:20:25
+420,42825,14484,5,"Decent, nothing special.",2024-08-19 19:57:44
+421,9540,9408,5,Arrived late but fine.,2024-09-05 19:19:19
+422,23232,5232,5,"Love it, highly recommend.",2024-08-31 15:04:04
+423,12082,14249,3,Not what I expected.,2024-11-06 04:33:02
+424,23432,8154,4,Broke after a month.,2026-11-03 18:30:07
+425,19873,8421,3,Packaging was damaged but product is OK.,2024-03-07 16:51:39
+426,38921,16674,5,Works as described.,2026-12-01 00:00:00
+427,32781,19652,5,"Great value, would buy again.",2024-03-03 04:44:14
+428,1941,826,5,Arrived late but fine.,2026-08-29 06:28:53
+429,38778,2317,5,Excellent quality!,2026-07-10 02:31:18
+430,361,8003,3,Excellent quality!,2026-01-11 17:06:38
+431,33429,11248,4,Solid product for the price.,2026-02-16 20:54:02
+432,37527,16867,5,Solid product for the price.,2026-05-29 11:37:32
+433,46701,16682,5,"Decent, nothing special.",2025-01-28 04:44:43
+434,49259,7401,5,Packaging was damaged but product is OK.,2024-01-13 02:18:33
+435,46482,12365,3,Arrived late but fine.,2025-06-15 00:27:53
+436,8134,18769,5,"Decent, nothing special.",2024-08-08 17:48:14
+437,24258,12212,5,Not what I expected.,2024-12-13 04:06:04
+438,31422,17233,4,Not what I expected.,2025-12-02 21:27:51
+439,2886,7005,5,Broke after a month.,2025-03-29 03:09:41
+440,26550,19474,4,Solid product for the price.,2025-05-11 13:43:06
+441,19832,8238,4,Arrived late but fine.,2026-10-21 03:10:07
+442,12352,8257,4,Works as described.,2024-05-01 00:31:14
+443,15965,13446,5,Works as described.,2023-12-18 12:42:56
+444,20884,5332,2,"Great value, would buy again.",2026-03-05 16:42:17
+445,27626,2746,3,Arrived late but fine.,2025-09-03 20:24:00
+446,741,8817,2,Packaging was damaged but product is OK.,2024-07-06 06:35:32
+447,9321,17175,5,Packaging was damaged but product is OK.,2025-06-21 14:35:36
+448,11914,4239,4,Arrived late but fine.,2025-06-12 07:02:59
+449,16392,17280,1,"Love it, highly recommend.",2024-10-08 06:29:19
+450,36518,2269,4,Broke after a month.,2025-10-03 12:50:42
+451,19315,1368,5,Arrived late but fine.,2026-07-04 03:42:27
+452,30198,13842,3,Excellent quality!,2025-12-26 13:36:22
+453,8753,13426,5,Solid product for the price.,2025-11-15 09:59:41
+454,18620,2509,5,Not what I expected.,2023-12-11 17:08:50
+455,47101,10183,2,Not what I expected.,2025-07-22 16:39:14
+456,4998,5091,5,"Decent, nothing special.",2025-10-07 16:39:21
+457,42435,155,5,Works as described.,2026-08-30 15:50:37
+458,27059,3356,5,"Great value, would buy again.",2025-12-17 06:39:29
+459,45776,15665,5,"Love it, highly recommend.",2024-02-25 10:26:11
+460,24838,10172,4,Not what I expected.,2025-10-29 03:39:25
+461,40112,17510,5,Works as described.,2026-03-05 21:29:18
+462,11350,14813,3,Packaging was damaged but product is OK.,2024-11-30 16:51:09
+463,37215,1750,5,Packaging was damaged but product is OK.,2026-09-24 07:16:07
+464,26676,12994,4,Not what I expected.,2026-06-17 14:56:19
+465,30665,8491,5,"Love it, highly recommend.",2025-07-24 20:45:56
+466,6312,16036,4,Packaging was damaged but product is OK.,2025-03-05 16:23:00
+467,32799,18542,5,Arrived late but fine.,2026-09-27 18:23:02
+468,36060,10472,5,"Love it, highly recommend.",2026-11-18 23:36:57
+469,11178,19338,5,"Great value, would buy again.",2025-05-29 02:35:42
+470,42044,866,4,Solid product for the price.,2024-07-25 17:40:48
+471,12,17696,5,"Love it, highly recommend.",2026-08-02 23:43:58
+472,17977,3279,4,Not what I expected.,2025-08-29 06:37:06
+473,10240,7514,5,Not what I expected.,2026-03-25 09:24:10
+474,18880,9414,3,Packaging was damaged but product is OK.,2026-04-03 06:49:42
+475,28930,1751,5,Works as described.,2024-03-29 15:46:53
+476,474,9380,5,"Decent, nothing special.",2026-07-10 20:48:21
+477,33501,19242,5,Not what I expected.,2025-02-16 08:16:06
+478,1105,1558,4,Broke after a month.,2024-06-28 20:34:21
+479,16439,5713,5,Arrived late but fine.,2024-07-25 07:00:43
+480,38778,15968,5,Not what I expected.,2024-04-09 08:21:16
+481,45776,15315,5,Works as described.,2024-06-10 06:02:26
+482,20418,13966,5,Excellent quality!,2026-03-10 17:39:21
+483,28429,11107,4,Broke after a month.,2025-10-19 23:50:59
+484,18688,18043,3,Packaging was damaged but product is OK.,2024-05-09 04:45:57
+485,10528,1878,5,Broke after a month.,2025-06-12 02:44:34
+486,48430,17741,3,"Great value, would buy again.",2026-04-01 19:52:41
+487,3455,7223,4,Arrived late but fine.,2025-11-10 02:15:21
+488,22594,11593,5,Arrived late but fine.,2024-10-14 12:58:40
+489,2738,5680,1,Excellent quality!,2026-01-26 21:47:52
+490,31271,11027,5,Excellent quality!,2026-01-01 02:42:21
+491,36687,10068,4,"Great value, would buy again.",2024-12-24 21:23:44
+492,24349,3191,4,Arrived late but fine.,2024-07-15 05:28:09
+493,2597,13955,4,Excellent quality!,2024-11-20 03:49:06
+494,41258,1413,3,Packaging was damaged but product is OK.,2024-02-09 08:22:09
+495,49271,3170,5,Broke after a month.,2025-10-24 15:59:50
+496,24863,835,3,Broke after a month.,2025-05-13 11:20:19
+497,17607,1074,4,"Great value, would buy again.",2026-04-30 01:50:31
+498,258,83,5,Not what I expected.,2025-09-24 18:48:59
+499,17535,1518,3,Not what I expected.,2024-02-22 15:45:12
+500,44226,8058,5,Excellent quality!,2026-12-01 00:00:00
+501,46406,5635,4,Packaging was damaged but product is OK.,2026-11-01 05:41:42
+502,47740,10156,4,"Love it, highly recommend.",2024-03-17 10:36:41
+503,36958,11256,4,Packaging was damaged but product is OK.,2025-12-14 10:27:50
+504,48363,9519,5,Excellent quality!,2024-06-27 07:31:07
+505,15210,1748,5,"Decent, nothing special.",2025-07-18 05:28:16
+506,26605,11668,5,Excellent quality!,2024-12-25 21:29:27
+507,34700,516,5,"Great value, would buy again.",2024-07-19 23:45:45
+508,19315,12351,5,Excellent quality!,2024-10-01 11:24:00
+509,152,10526,3,"Love it, highly recommend.",2025-06-05 04:05:19
+510,6312,14273,5,Excellent quality!,2024-05-22 08:48:23
+511,21924,4870,5,"Love it, highly recommend.",2025-07-04 22:13:05
+512,5996,8213,5,Solid product for the price.,2026-11-24 03:01:55
+513,18896,11636,2,Arrived late but fine.,2026-11-02 17:54:57
+514,6312,10910,5,Arrived late but fine.,2024-06-08 07:36:12
+515,23532,19700,5,Broke after a month.,2026-08-15 14:53:37
+516,27371,1899,4,Packaging was damaged but product is OK.,2026-11-08 11:23:42
+517,3056,229,3,"Great value, would buy again.",2024-02-13 05:30:34
+518,6366,19217,3,"Decent, nothing special.",2026-06-19 19:26:09
+519,35821,13572,4,Excellent quality!,2025-10-16 03:10:44
+520,28729,2894,4,Works as described.,2024-10-13 22:22:45
+521,32629,12977,3,Not what I expected.,2024-06-29 04:43:11
+522,14551,2283,4,Packaging was damaged but product is OK.,2025-04-24 08:23:13
+523,28448,2770,4,Packaging was damaged but product is OK.,2025-10-25 11:28:18
+524,10451,7878,1,"Decent, nothing special.",2024-04-23 13:36:26
+525,38938,10198,4,Excellent quality!,2024-04-04 04:26:12
+526,10345,19501,5,Broke after a month.,2025-08-17 09:45:02
+527,9222,13019,4,Works as described.,2025-06-13 14:44:51
+528,45106,14749,5,"Decent, nothing special.",2024-11-16 16:44:59
+529,14106,14300,5,"Great value, would buy again.",2024-09-09 16:16:06
+530,34281,9203,5,Excellent quality!,2023-12-24 08:22:58
+531,34917,14793,5,Solid product for the price.,2024-12-04 01:16:29
+532,12297,11311,1,Works as described.,2025-10-15 19:16:16
+533,12052,13112,3,"Great value, would buy again.",2026-06-26 06:08:12
+534,27547,14528,3,Arrived late but fine.,2024-03-29 02:47:11
+535,29106,10398,2,Not what I expected.,2025-12-17 09:46:22
+536,45776,8348,4,Not what I expected.,2024-03-07 02:50:27
+537,21056,9821,3,Broke after a month.,2026-11-07 10:47:09
+538,25055,16709,5,Broke after a month.,2026-03-28 22:56:49
+539,10451,9574,5,"Decent, nothing special.",2025-08-08 02:26:24
+540,277,16527,5,Not what I expected.,2025-01-28 05:31:54
+541,15223,15142,4,Not what I expected.,2025-10-13 04:57:44
+542,34624,11252,4,"Decent, nothing special.",2024-04-04 14:56:47
+543,5116,2993,5,Packaging was damaged but product is OK.,2025-10-28 03:19:20
+544,26815,4875,1,Excellent quality!,2025-12-10 08:40:31
+545,24678,11811,5,Solid product for the price.,2025-10-31 10:44:08
+546,11914,18568,5,Excellent quality!,2024-10-23 02:05:51
+547,4838,3285,4,Packaging was damaged but product is OK.,2025-12-31 17:19:39
+548,21471,14451,4,Broke after a month.,2026-07-21 02:45:27
+549,26251,8705,5,Works as described.,2025-02-25 18:23:58
+550,15285,711,5,Solid product for the price.,2025-02-28 04:03:15
+551,12221,15339,5,Solid product for the price.,2026-11-05 02:33:18
+552,32974,14020,5,"Love it, highly recommend.",2026-11-06 13:44:31
+553,43143,8244,5,Excellent quality!,2026-01-14 03:15:42
+554,25468,5974,4,Not what I expected.,2025-03-22 22:34:42
+555,39193,2958,5,Arrived late but fine.,2025-04-28 05:20:59
+556,22139,17658,5,Broke after a month.,2026-06-19 02:29:16
+557,37123,761,4,Excellent quality!,2024-07-06 01:59:49
+558,3360,11592,3,"Decent, nothing special.",2024-04-06 04:03:42
+559,18474,461,4,Not what I expected.,2025-08-02 10:09:13
+560,38778,15090,3,"Great value, would buy again.",2025-06-06 01:33:57
+561,38951,11681,4,Broke after a month.,2024-12-22 09:44:13
+562,26129,497,5,Not what I expected.,2025-11-27 08:53:22
+563,732,5444,4,"Great value, would buy again.",2024-03-07 14:05:32
+564,45778,10508,5,"Great value, would buy again.",2024-10-23 12:22:34
+565,26455,19487,5,Packaging was damaged but product is OK.,2026-08-15 06:26:05
+566,11175,13986,4,"Great value, would buy again.",2026-01-18 03:52:22
+567,39016,7343,5,Excellent quality!,2024-04-03 15:42:07
+568,30609,7518,2,Excellent quality!,2025-07-29 08:52:33
+569,7976,8935,5,Arrived late but fine.,2026-08-29 07:19:42
+570,25982,17688,4,Excellent quality!,2026-10-13 11:54:20
+571,15152,9990,4,Excellent quality!,2026-01-12 03:27:54
+572,43664,5704,3,Arrived late but fine.,2025-09-30 03:28:59
+573,22189,5974,3,"Great value, would buy again.",2024-08-01 09:25:48
+574,6404,17287,1,"Love it, highly recommend.",2026-09-08 10:00:09
+575,39700,15174,4,Works as described.,2023-12-29 06:58:36
+576,36361,5463,4,"Decent, nothing special.",2026-02-09 12:34:42
+577,32113,3786,4,"Decent, nothing special.",2026-10-21 21:47:27
+578,19295,9541,4,"Love it, highly recommend.",2024-06-08 00:42:36
+579,31194,3813,5,Packaging was damaged but product is OK.,2026-09-30 07:11:28
+580,33097,18877,4,Solid product for the price.,2026-07-16 11:28:07
+581,46482,12429,3,"Decent, nothing special.",2026-10-15 19:46:06
+582,12347,11649,1,"Decent, nothing special.",2026-06-09 10:48:11
+583,19902,10386,5,Excellent quality!,2026-07-16 17:48:15
+584,31699,9006,2,Arrived late but fine.,2026-08-26 00:54:55
+585,361,10256,5,"Great value, would buy again.",2024-12-13 21:53:48
+586,11869,14958,4,"Decent, nothing special.",2026-04-08 20:43:27
+587,39286,104,4,Packaging was damaged but product is OK.,2024-01-20 16:16:29
+588,19711,15606,4,Packaging was damaged but product is OK.,2025-01-03 07:18:58
+589,1102,9111,5,Arrived late but fine.,2026-03-15 15:22:08
+590,14777,1766,3,Packaging was damaged but product is OK.,2026-03-04 14:27:02
+591,6312,9878,5,Broke after a month.,2026-03-17 08:22:48
+592,1251,14467,5,"Great value, would buy again.",2025-11-11 16:22:03
+593,11408,4526,4,"Great value, would buy again.",2025-05-25 09:28:12
+594,17229,462,5,Solid product for the price.,2025-06-30 18:56:12
+595,40112,4775,4,Broke after a month.,2026-03-19 17:26:24
+596,39313,2923,5,"Great value, would buy again.",2024-04-26 20:43:55
+597,32693,6004,4,Works as described.,2025-07-28 06:27:05
+598,40233,8583,5,Works as described.,2025-06-29 21:11:49
+599,37123,9708,5,Excellent quality!,2026-06-12 12:05:13
+600,36602,11016,5,Works as described.,2025-09-14 09:43:24
+601,7386,7310,4,Excellent quality!,2026-08-03 22:49:42
+602,7174,16540,3,"Great value, would buy again.",2025-08-28 16:25:15
+603,37390,2956,4,"Great value, would buy again.",2025-10-05 08:27:38
+604,21269,7285,5,Excellent quality!,2026-01-28 15:00:05
+605,18880,827,5,"Great value, would buy again.",2026-08-19 08:54:26
+606,37155,7320,5,Solid product for the price.,2026-07-15 10:06:43
+607,15944,2986,5,Not what I expected.,2023-12-29 02:36:52
+608,3066,17830,5,Not what I expected.,2025-08-21 23:09:15
+609,39772,8480,5,Works as described.,2026-08-05 18:45:53
+610,16648,16740,5,Not what I expected.,2025-02-27 06:58:30
+611,35570,4396,5,Works as described.,2026-12-01 00:00:00
+612,10879,11878,2,Works as described.,2023-12-22 11:56:01
+613,32714,12591,3,Works as described.,2026-08-25 06:31:13
+614,41402,3534,5,"Love it, highly recommend.",2024-08-14 11:43:41
+615,27225,7532,3,Works as described.,2026-10-30 06:33:31
+616,5968,12029,5,Packaging was damaged but product is OK.,2025-09-15 04:58:46
+617,34862,15279,2,"Great value, would buy again.",2025-06-18 01:12:47
+618,3056,5411,5,Excellent quality!,2024-06-06 22:20:04
+619,5944,1864,5,Arrived late but fine.,2023-12-30 02:21:10
+620,9986,14206,2,"Great value, would buy again.",2025-02-05 12:05:57
+621,28595,9885,2,Excellent quality!,2026-01-14 23:11:46
+622,43692,4540,4,Solid product for the price.,2024-02-27 03:33:20
+623,30214,16988,5,Broke after a month.,2026-07-14 13:32:34
+624,13836,5091,4,"Decent, nothing special.",2026-04-06 19:03:14
+625,41113,14021,3,"Love it, highly recommend.",2026-03-12 01:54:24
+626,31699,5695,4,"Love it, highly recommend.",2024-06-26 07:54:53
+627,1180,17829,1,"Love it, highly recommend.",2025-10-13 07:26:54
+628,7435,3434,4,"Love it, highly recommend.",2026-10-19 08:41:04
+629,37836,18351,5,Not what I expected.,2024-10-03 09:34:50
+630,3117,3526,4,Not what I expected.,2025-08-14 15:59:46
+631,27966,14146,5,Solid product for the price.,2024-01-16 16:06:33
+632,43761,13588,5,Excellent quality!,2026-03-03 22:52:12
+633,2884,4144,4,Packaging was damaged but product is OK.,2026-09-15 07:34:26
+634,3360,16933,5,Not what I expected.,2026-03-14 15:21:44
+635,35578,5635,5,Arrived late but fine.,2026-11-19 05:41:42
+636,20906,1809,3,Arrived late but fine.,2024-01-14 08:39:46
+637,48868,13300,5,"Decent, nothing special.",2026-11-06 12:31:45
+638,29397,16461,1,Excellent quality!,2024-10-16 09:54:33
+639,6199,17625,2,"Love it, highly recommend.",2025-03-22 04:15:23
+640,49875,5135,4,Broke after a month.,2026-01-03 17:41:51
+641,28154,10387,4,Broke after a month.,2026-08-10 21:57:49
+642,10501,15848,5,Not what I expected.,2026-09-02 17:41:52
+643,30065,19664,5,Not what I expected.,2026-09-08 08:16:27
+644,10776,12079,4,Excellent quality!,2026-03-19 18:44:06
+645,361,6354,3,"Decent, nothing special.",2025-01-05 10:21:46
+646,12232,8748,3,Broke after a month.,2026-07-30 13:26:54
+647,25430,4910,4,"Great value, would buy again.",2026-11-11 08:45:21
+648,19268,17391,3,"Great value, would buy again.",2026-01-16 23:48:13
+649,34158,2431,4,Solid product for the price.,2026-12-01 00:00:00
+650,27912,5091,5,"Decent, nothing special.",2024-10-29 05:38:37
+651,24095,7844,3,Excellent quality!,2024-11-28 21:31:35
+652,32298,12566,5,"Decent, nothing special.",2024-07-10 17:36:27
+653,37552,16253,4,Solid product for the price.,2025-04-15 19:38:08
+654,19315,516,5,Not what I expected.,2025-05-08 00:14:40
+655,22639,15235,5,Packaging was damaged but product is OK.,2025-02-14 15:58:38
+656,44309,11378,5,Arrived late but fine.,2023-12-13 00:18:17
+657,12587,2987,5,Excellent quality!,2026-06-15 07:09:45
+658,47357,18393,5,Excellent quality!,2025-02-11 16:12:11
+659,37596,7862,4,Excellent quality!,2025-10-13 13:21:42
+660,45872,9073,5,Broke after a month.,2024-03-07 10:43:37
+661,14578,16071,5,Broke after a month.,2025-09-10 19:36:35
+662,21724,5470,4,Not what I expected.,2026-02-06 19:13:51
+663,28634,5388,3,"Decent, nothing special.",2026-01-06 01:38:44
+664,9349,6514,5,Works as described.,2024-03-27 17:44:55
+665,5077,3695,5,Solid product for the price.,2026-02-11 11:38:08
+666,45422,17420,4,"Great value, would buy again.",2025-09-22 10:11:01
+667,46482,5093,4,Packaging was damaged but product is OK.,2024-11-14 11:54:29
+668,5007,6819,1,Excellent quality!,2026-01-16 08:47:59
+669,39062,8847,5,"Decent, nothing special.",2026-02-13 15:10:30
+670,15402,15977,5,Not what I expected.,2025-06-07 13:41:51
+671,44419,18037,3,"Love it, highly recommend.",2025-06-24 00:16:41
+672,40247,1835,5,Broke after a month.,2024-01-06 18:30:34
+673,36026,689,5,Packaging was damaged but product is OK.,2024-06-05 22:42:18
+674,36891,1333,5,Packaging was damaged but product is OK.,2025-05-15 14:03:27
+675,40523,19791,1,"Love it, highly recommend.",2026-01-08 00:55:04
+676,31353,1475,5,Not what I expected.,2025-04-15 22:23:03
+677,46312,12205,1,Excellent quality!,2024-05-01 16:31:56
+678,3615,2217,3,"Love it, highly recommend.",2026-09-25 10:11:27
+679,9594,5180,5,Broke after a month.,2024-01-28 12:53:31
+680,46580,15619,5,Works as described.,2025-08-20 16:59:56
+681,15491,2654,4,Broke after a month.,2025-03-22 02:15:23
+682,14662,6229,4,"Great value, would buy again.",2026-03-20 13:07:51
+683,28565,7304,1,Broke after a month.,2025-05-24 00:32:34
+684,23432,234,2,"Love it, highly recommend.",2024-08-13 05:05:55
+685,13890,7867,4,"Great value, would buy again.",2026-09-20 17:37:10
+686,30307,11939,4,Not what I expected.,2025-10-22 17:49:04
+687,361,9792,4,Solid product for the price.,2025-04-09 17:46:57
+688,33732,13521,4,"Love it, highly recommend.",2026-11-11 16:29:08
+689,10095,13016,5,Excellent quality!,2024-07-12 16:53:36
+690,41116,1148,4,"Decent, nothing special.",2024-11-04 12:12:33
+691,44892,11714,4,Packaging was damaged but product is OK.,2025-12-29 01:05:26
+692,23889,1024,5,Not what I expected.,2024-12-31 18:08:57
+693,29010,9996,4,"Love it, highly recommend.",2025-04-02 07:31:02
+694,33444,2126,3,"Great value, would buy again.",2026-11-04 21:48:31
+695,15406,17510,5,"Love it, highly recommend.",2024-10-04 09:12:35
+696,16065,14193,2,Broke after a month.,2024-11-13 23:51:38
+697,28765,16202,4,"Love it, highly recommend.",2025-08-22 00:02:20
+698,49358,12458,5,Not what I expected.,2025-04-17 04:05:00
+699,17064,12726,2,Arrived late but fine.,2026-09-16 11:14:05
+700,361,6794,5,"Great value, would buy again.",2024-01-04 23:52:19
+701,12232,17461,5,Excellent quality!,2024-10-27 03:55:25
+702,37052,8139,4,Not what I expected.,2025-03-09 22:56:11
+703,612,8546,5,Excellent quality!,2025-01-07 07:17:41
+704,35341,4203,3,Broke after a month.,2024-11-07 20:55:56
+705,6312,13428,4,Works as described.,2026-03-07 19:14:04
+706,39029,11257,5,Broke after a month.,2024-08-15 23:01:39
+707,1625,5496,3,Broke after a month.,2024-08-22 08:28:58
+708,46482,12958,4,Packaging was damaged but product is OK.,2025-04-18 14:08:16
+709,31519,3936,3,Solid product for the price.,2024-06-13 15:29:31
+710,28614,11565,2,"Love it, highly recommend.",2024-09-22 14:04:09
+711,6312,15935,5,"Great value, would buy again.",2024-11-05 03:24:01
+712,17028,7998,5,Solid product for the price.,2024-05-28 09:56:15
+713,47334,7532,4,"Decent, nothing special.",2024-10-08 13:51:12
+714,42616,184,2,"Great value, would buy again.",2026-06-23 08:34:29
+715,48301,15770,4,"Great value, would buy again.",2024-01-11 06:16:33
+716,21303,13328,5,Works as described.,2024-04-20 05:18:58
+717,9164,17816,3,Works as described.,2024-02-09 03:48:19
+718,42142,12176,4,Arrived late but fine.,2025-11-14 09:32:21
+719,46482,19880,4,"Decent, nothing special.",2025-11-16 04:16:48
+720,42396,15129,5,"Love it, highly recommend.",2024-02-04 00:47:07
+721,33123,13462,3,Excellent quality!,2026-04-06 09:26:23
+722,23485,11007,5,Solid product for the price.,2025-03-21 03:41:58
+723,20170,1037,1,Excellent quality!,2024-12-26 16:31:15
+724,869,18951,3,Solid product for the price.,2026-03-05 11:21:57
+725,47606,18255,5,"Love it, highly recommend.",2025-01-13 00:12:04
+726,42887,14749,5,Not what I expected.,2026-06-26 18:09:25
+727,12354,939,5,Not what I expected.,2025-06-02 16:09:16
+728,46834,14818,5,Broke after a month.,2026-07-29 17:36:24
+729,2224,827,4,Arrived late but fine.,2024-04-06 15:07:37
+730,23075,13831,5,Excellent quality!,2025-12-02 02:13:47
+731,18602,11452,1,Excellent quality!,2026-01-13 13:00:28
+732,13041,8711,5,"Great value, would buy again.",2026-07-04 13:15:06
+733,25478,14466,4,"Great value, would buy again.",2025-05-10 02:27:30
+734,8924,14877,3,Solid product for the price.,2025-06-21 09:29:31
+735,26379,11829,5,Solid product for the price.,2024-10-17 21:09:43
+736,41290,10722,5,Not what I expected.,2024-06-11 00:22:14
+737,22229,14323,5,Not what I expected.,2024-04-28 11:07:51
+738,30070,11937,3,"Love it, highly recommend.",2025-09-07 17:20:56
+739,46482,2556,4,"Decent, nothing special.",2025-03-11 00:53:09
+740,7314,8213,4,Broke after a month.,2025-08-20 02:30:59
+741,48274,18295,5,"Great value, would buy again.",2025-08-13 13:08:38
+742,45955,8446,5,Solid product for the price.,2025-03-14 05:55:19
+743,43155,6973,5,Packaging was damaged but product is OK.,2026-07-01 16:19:15
+744,17175,6203,5,"Decent, nothing special.",2025-09-21 21:35:20
+745,45702,2071,5,"Decent, nothing special.",2024-02-06 22:28:06
+746,361,12960,5,Packaging was damaged but product is OK.,2024-09-15 15:17:44
+747,15163,14171,3,Solid product for the price.,2024-03-08 07:43:30
+748,24963,4942,5,"Great value, would buy again.",2025-06-06 01:24:43
+749,47357,4061,5,Excellent quality!,2025-09-16 20:25:57
+750,27299,18393,1,Broke after a month.,2024-11-24 19:16:59
+751,45776,17206,5,Packaging was damaged but product is OK.,2024-08-17 16:16:26
+752,10501,4391,5,"Great value, would buy again.",2025-12-07 16:19:36
+753,34599,3911,4,Works as described.,2024-01-23 06:57:39
+754,24351,9249,4,"Decent, nothing special.",2025-01-25 03:49:53
+755,302,5465,3,Excellent quality!,2026-02-01 22:55:32
+756,27841,10065,5,Excellent quality!,2025-08-20 07:08:54
+757,26506,14740,3,"Decent, nothing special.",2024-07-07 11:44:01
+758,45332,8868,3,Arrived late but fine.,2026-01-04 07:30:34
+759,36891,4913,5,"Decent, nothing special.",2026-11-01 23:33:08
+760,21627,12726,5,Broke after a month.,2024-05-30 20:05:43
+761,1911,19756,3,Broke after a month.,2024-10-11 03:54:54
+762,3056,16561,5,Packaging was damaged but product is OK.,2026-08-20 03:20:30
+763,33849,8817,5,Broke after a month.,2026-02-09 03:04:36
+764,17505,8802,4,"Love it, highly recommend.",2025-06-11 03:17:19
+765,34104,8080,5,Solid product for the price.,2024-07-24 16:49:00
+766,49835,759,5,"Love it, highly recommend.",2026-02-25 20:45:59
+767,47443,1653,2,Arrived late but fine.,2026-06-10 22:22:30
+768,48603,5125,1,Not what I expected.,2026-09-26 16:01:06
+769,28020,17689,3,Excellent quality!,2024-05-27 14:12:57
+770,39264,5411,5,"Love it, highly recommend.",2024-05-01 03:21:13
+771,47327,14434,4,Not what I expected.,2026-03-16 01:10:35
+772,36490,6554,5,Broke after a month.,2026-01-28 16:05:48
+773,27162,2794,5,Packaging was damaged but product is OK.,2025-11-23 07:49:52
+774,16838,6528,4,Excellent quality!,2024-04-20 20:01:27
+775,24985,1554,5,Solid product for the price.,2025-03-12 07:09:25
+776,49659,618,5,"Love it, highly recommend.",2026-02-23 11:28:58
+777,27402,5727,3,Arrived late but fine.,2024-02-23 08:40:25
+778,42444,10144,5,Not what I expected.,2026-10-14 07:31:31
+779,20651,516,5,"Decent, nothing special.",2025-05-24 21:57:06
+780,24269,15293,5,Not what I expected.,2026-08-21 03:03:01
+781,43805,14358,5,"Decent, nothing special.",2025-07-26 14:38:28
+782,46312,19540,5,Packaging was damaged but product is OK.,2025-04-26 20:41:37
+783,28834,6648,5,Solid product for the price.,2026-05-17 12:39:41
+784,33504,14947,5,Broke after a month.,2025-04-01 17:15:36
+785,14648,5862,3,"Decent, nothing special.",2024-03-27 22:45:44
+786,49965,19582,3,Works as described.,2026-01-02 04:49:45
+787,2469,16081,5,Excellent quality!,2025-09-27 00:17:59
+788,46482,6401,1,Not what I expected.,2024-01-14 18:29:19
+789,15260,6538,5,"Love it, highly recommend.",2024-08-11 12:23:35
+790,22639,16140,5,Not what I expected.,2025-05-31 22:50:25
+791,18022,12221,4,Works as described.,2026-06-28 09:18:29
+792,49950,8817,4,Packaging was damaged but product is OK.,2024-05-07 04:14:36
+793,12412,11713,2,Works as described.,2025-03-26 00:04:12
+794,7756,15797,1,Broke after a month.,2026-08-05 14:20:27
+795,14428,18016,5,Works as described.,2026-05-17 04:27:22
+796,25196,11829,3,Solid product for the price.,2025-03-25 18:11:48
+797,21166,3081,5,"Decent, nothing special.",2025-02-25 23:38:42
+798,34611,5356,5,"Great value, would buy again.",2026-10-31 17:27:27
+799,361,12838,4,Solid product for the price.,2025-06-19 11:29:37
+800,46128,1070,5,"Decent, nothing special.",2026-11-18 20:23:16
+801,33464,16933,4,Broke after a month.,2024-04-16 00:35:44
+802,9671,15057,3,"Great value, would buy again.",2024-07-02 04:13:38
+803,36451,3002,4,Not what I expected.,2025-06-26 14:33:01
+804,46313,8319,5,"Great value, would buy again.",2024-03-03 11:02:32
+805,17370,16784,1,Arrived late but fine.,2026-12-01 00:00:00
+806,3392,5953,5,Packaging was damaged but product is OK.,2025-10-04 10:04:19
+807,361,11591,3,"Great value, would buy again.",2024-11-22 08:36:03
+808,36708,7869,4,"Great value, would buy again.",2025-10-28 03:40:58
+809,3360,5740,4,"Decent, nothing special.",2026-07-30 15:21:10
+810,25403,11753,5,"Love it, highly recommend.",2026-01-04 13:18:03
+811,46482,14628,5,"Decent, nothing special.",2026-08-07 12:18:16
+812,8662,9590,5,"Love it, highly recommend.",2024-03-13 12:34:21
+813,48173,7234,3,"Decent, nothing special.",2025-11-10 09:55:25
+814,8753,7709,5,"Great value, would buy again.",2024-09-02 14:21:16
+815,11022,14621,5,Broke after a month.,2026-08-15 21:51:58
+816,45776,13218,4,"Love it, highly recommend.",2025-04-18 06:49:19
+817,35029,11029,3,Packaging was damaged but product is OK.,2024-10-12 15:39:01
+818,14373,16311,5,Packaging was damaged but product is OK.,2026-07-14 03:32:56
+819,14172,1915,5,Arrived late but fine.,2026-02-02 02:45:43
+820,48074,12957,5,Packaging was damaged but product is OK.,2025-01-27 10:50:41
+821,4069,6749,4,"Love it, highly recommend.",2026-04-29 21:30:38
+822,46482,15226,4,Excellent quality!,2024-08-11 20:35:19
+823,2993,4868,3,Arrived late but fine.,2024-03-14 07:23:46
+824,12424,10083,3,Not what I expected.,2023-12-07 13:43:53
+825,47357,9090,5,"Great value, would buy again.",2024-08-17 18:16:52
+826,361,15687,5,Solid product for the price.,2025-07-24 01:15:57
+827,28732,14729,4,Not what I expected.,2024-05-10 06:09:28
+828,47598,8525,5,Arrived late but fine.,2025-03-10 10:02:11
+829,23089,6970,4,Packaging was damaged but product is OK.,2024-06-14 17:15:22
+830,27470,8136,3,"Love it, highly recommend.",2025-02-26 00:35:02
+831,37042,11430,5,"Decent, nothing special.",2024-01-29 05:43:53
+832,44853,2337,5,Works as described.,2024-03-20 21:36:28
+833,32798,19807,5,Broke after a month.,2025-11-25 05:37:58
+834,48153,2236,4,Arrived late but fine.,2026-07-27 04:56:33
+835,25584,18188,4,Excellent quality!,2024-11-12 14:22:32
+836,44764,2236,4,Packaging was damaged but product is OK.,2025-09-06 13:30:08
+837,37197,16997,2,Broke after a month.,2026-09-03 20:46:13
+838,38319,19453,5,Excellent quality!,2024-02-16 06:24:17
+839,361,16371,5,Arrived late but fine.,2024-10-31 22:11:47
+840,34847,19051,5,"Great value, would buy again.",2025-08-16 06:54:38
+841,15258,16418,5,"Love it, highly recommend.",2025-01-07 16:53:26
+842,20504,8856,5,Packaging was damaged but product is OK.,2026-11-03 12:01:44
+843,27688,6810,4,"Great value, would buy again.",2024-12-10 22:04:30
+844,28179,7250,5,Broke after a month.,2025-05-14 23:35:42
+845,17892,3292,5,"Love it, highly recommend.",2026-07-13 13:02:48
+846,35050,12138,2,Works as described.,2024-09-12 07:45:51
+847,49835,9806,5,"Love it, highly recommend.",2024-12-03 19:10:42
+848,33444,4973,4,"Love it, highly recommend.",2024-01-05 01:48:31
+849,3083,10432,4,"Decent, nothing special.",2026-02-28 21:07:01
+850,43048,18284,4,Broke after a month.,2026-03-29 04:01:14
+851,39632,1068,4,Arrived late but fine.,2024-07-22 21:18:18
+852,11426,11833,5,"Love it, highly recommend.",2025-08-04 06:28:08
+853,42,6245,5,Broke after a month.,2024-06-25 04:20:57
+854,19711,12727,5,Solid product for the price.,2025-04-20 22:54:09
+855,3056,9414,3,Works as described.,2024-05-19 20:54:32
+856,11176,17217,4,"Love it, highly recommend.",2026-10-26 13:21:32
+857,49036,9094,5,Arrived late but fine.,2025-03-15 14:39:48
+858,34638,17471,4,Solid product for the price.,2025-02-18 14:35:33
+859,5805,8653,4,Not what I expected.,2025-03-30 12:14:20
+860,9553,15090,1,Not what I expected.,2024-03-22 09:30:49
+861,41374,1132,4,Not what I expected.,2025-06-20 12:52:52
+862,45183,16817,5,"Great value, would buy again.",2024-12-23 05:39:48
+863,35285,4279,1,Solid product for the price.,2026-12-01 00:00:00
+864,36775,2392,3,"Love it, highly recommend.",2025-09-07 07:15:27
+865,23432,7689,5,Works as described.,2026-02-28 05:11:05
+866,33786,7895,4,Packaging was damaged but product is OK.,2024-04-13 20:02:19
+867,25697,9381,5,Solid product for the price.,2024-05-22 03:35:40
+868,49419,19193,5,Solid product for the price.,2025-05-15 04:13:22
+869,35633,3924,4,Solid product for the price.,2026-12-01 00:00:00
+870,6334,2672,5,"Great value, would buy again.",2025-09-02 03:13:13
+871,13953,3895,5,Works as described.,2024-06-09 08:47:01
+872,15051,14514,4,"Love it, highly recommend.",2026-07-06 08:59:43
+873,13425,11969,4,Arrived late but fine.,2026-08-23 22:05:16
+874,46691,5224,5,Works as described.,2025-01-26 23:41:46
+875,47810,14271,5,Packaging was damaged but product is OK.,2026-05-20 04:32:42
+876,45776,8404,5,Broke after a month.,2024-08-09 06:50:56
+877,26482,4645,4,Solid product for the price.,2026-03-17 17:57:04
+878,34496,2270,4,Excellent quality!,2024-02-23 09:54:51
+879,19921,19929,5,Solid product for the price.,2024-12-05 15:50:45
+880,12421,9324,4,Solid product for the price.,2024-10-21 06:22:11
+881,12715,8658,5,Packaging was damaged but product is OK.,2026-10-29 16:16:55
+882,14055,9443,2,"Love it, highly recommend.",2023-12-22 00:55:16
+883,5567,19434,4,Excellent quality!,2026-04-27 09:38:50
+884,14498,8078,4,"Great value, would buy again.",2024-08-29 09:47:06
+885,21359,5844,5,Excellent quality!,2024-12-08 19:24:50
+886,35449,1981,4,Solid product for the price.,2025-11-24 16:52:47
+887,37523,8752,5,"Decent, nothing special.",2025-04-22 14:46:19
+888,23432,16537,2,"Great value, would buy again.",2024-04-13 11:27:06
+889,33379,321,4,Excellent quality!,2024-11-15 09:06:35
+890,35991,3435,4,"Decent, nothing special.",2026-06-04 03:55:04
+891,48360,6154,5,Packaging was damaged but product is OK.,2025-03-18 05:20:01
+892,21930,16984,5,"Great value, would buy again.",2024-08-03 04:59:55
+893,5467,801,1,Solid product for the price.,2026-08-31 09:17:25
+894,15258,11474,1,Not what I expected.,2026-04-23 05:13:30
+895,29680,11837,5,Not what I expected.,2025-11-10 21:14:05
+896,3449,11882,5,Excellent quality!,2025-08-31 21:55:21
+897,38866,13888,5,"Great value, would buy again.",2025-05-03 16:52:33
+898,15686,10204,4,Solid product for the price.,2026-10-06 10:25:43
+899,29649,4827,4,"Love it, highly recommend.",2025-03-07 20:43:38
+900,49453,9654,5,Broke after a month.,2024-05-12 11:10:43
+901,16100,1111,5,"Great value, would buy again.",2026-03-31 14:05:09
+902,741,14382,5,Excellent quality!,2024-09-24 00:40:10
+903,49988,2523,4,"Decent, nothing special.",2026-05-01 06:12:15
+904,8392,14300,3,Solid product for the price.,2025-05-08 19:39:50
+905,10424,4119,5,Packaging was damaged but product is OK.,2025-01-20 06:21:55
+906,4820,7155,3,Not what I expected.,2025-02-06 15:14:01
+907,26910,9951,5,Packaging was damaged but product is OK.,2024-08-23 14:39:05
+908,24775,5091,4,Solid product for the price.,2025-02-02 05:58:09
+909,361,10282,5,"Decent, nothing special.",2025-12-24 08:43:02
+910,22803,19589,5,Packaging was damaged but product is OK.,2026-05-29 03:29:24
+911,34496,11642,4,Solid product for the price.,2024-08-28 04:39:27
+912,26854,3243,4,Arrived late but fine.,2025-01-11 22:55:42
+913,35361,15921,3,Excellent quality!,2024-01-27 19:30:59
+914,20194,339,4,Broke after a month.,2025-05-29 06:39:13
+915,10022,7888,5,Not what I expected.,2026-10-10 16:24:26
+916,34728,9144,5,"Love it, highly recommend.",2024-04-30 22:12:16
+917,34613,9774,3,Broke after a month.,2026-09-03 20:33:53
+918,14853,11092,5,Arrived late but fine.,2025-08-25 11:53:17
+919,49305,4503,4,Packaging was damaged but product is OK.,2026-09-17 08:04:36
+920,18880,11497,2,"Great value, would buy again.",2024-02-15 03:05:41
+921,1009,6957,4,"Love it, highly recommend.",2024-09-30 01:59:40
+922,3174,8538,5,Broke after a month.,2026-04-16 23:39:20
+923,11158,8705,5,Arrived late but fine.,2025-03-14 15:25:44
+924,5805,1304,1,Not what I expected.,2025-09-18 04:23:47
+925,35474,17209,2,Solid product for the price.,2025-10-05 04:34:08
+926,46290,1353,3,Excellent quality!,2025-10-12 06:22:59
+927,41169,18473,5,Packaging was damaged but product is OK.,2025-04-18 17:27:58
+928,39288,8733,5,Works as described.,2024-08-16 16:42:12
+929,26605,18054,5,"Great value, would buy again.",2023-12-11 10:05:17
+930,7463,16672,5,Packaging was damaged but product is OK.,2023-12-27 21:45:09
+931,21359,2617,1,Packaging was damaged but product is OK.,2025-07-29 16:32:15
+932,44791,2831,3,"Decent, nothing special.",2025-02-12 19:22:52
+933,11914,9284,5,Solid product for the price.,2024-07-19 11:44:51
+934,43236,4697,5,Works as described.,2026-07-04 08:57:26
+935,30030,7304,5,"Love it, highly recommend.",2025-04-16 04:26:05
+936,7609,2071,3,"Great value, would buy again.",2024-12-30 06:38:06
+937,6312,2394,3,Works as described.,2026-08-28 21:07:04
+938,39160,9857,3,"Great value, would buy again.",2026-10-27 03:50:12
+939,4303,13012,5,"Love it, highly recommend.",2025-09-05 12:45:33
+940,4501,2773,5,"Great value, would buy again.",2024-07-01 11:39:12
+941,24518,654,4,Excellent quality!,2025-01-08 05:05:11
+942,6524,9581,5,Packaging was damaged but product is OK.,2024-11-28 21:42:07
+943,26001,9396,5,Packaging was damaged but product is OK.,2025-10-29 13:31:20
+944,36512,17369,5,Arrived late but fine.,2025-03-04 03:50:39
+945,10597,6674,4,Works as described.,2026-06-14 00:37:12
+946,27376,6711,5,"Decent, nothing special.",2026-10-19 04:57:54
+947,13153,10003,5,Packaging was damaged but product is OK.,2024-02-25 18:21:31
+948,2633,7572,5,"Love it, highly recommend.",2024-04-08 04:11:55
+949,37705,3251,4,"Decent, nothing special.",2024-10-01 07:12:24
+950,31108,5411,5,"Love it, highly recommend.",2025-01-31 08:05:15
+951,43420,13318,5,Solid product for the price.,2025-11-10 20:18:57
+952,13095,11618,5,Excellent quality!,2025-08-29 23:55:46
+953,1861,8686,4,Arrived late but fine.,2024-02-21 05:31:27
+954,30188,3480,5,"Love it, highly recommend.",2024-07-09 19:38:19
+955,9033,13679,5,Not what I expected.,2025-07-11 17:00:09
+956,25196,1402,4,Excellent quality!,2025-07-15 17:41:52
+957,15165,17229,1,Arrived late but fine.,2026-09-08 12:46:35
+958,25227,10811,5,Solid product for the price.,2026-11-13 14:58:54
+959,8707,11149,4,Packaging was damaged but product is OK.,2026-07-30 13:53:01
+960,10369,9532,5,Packaging was damaged but product is OK.,2026-10-27 06:58:05
+961,27253,305,3,Not what I expected.,2025-07-16 18:49:18
+962,42759,4195,4,"Love it, highly recommend.",2024-04-09 15:21:21
+963,34616,16313,4,"Decent, nothing special.",2026-03-16 13:11:46
+964,22565,11930,5,Works as described.,2024-03-29 17:19:48
+965,24750,15312,5,Not what I expected.,2024-06-05 16:19:10
+966,20605,8670,5,Works as described.,2026-03-24 23:50:18
+967,7075,18501,2,"Love it, highly recommend.",2026-08-22 22:58:57
+968,18990,2575,4,"Great value, would buy again.",2026-07-13 07:21:09
+969,21215,6322,4,Excellent quality!,2026-02-20 19:18:40
+970,44764,3029,4,"Great value, would buy again.",2024-09-01 13:54:14
+971,10594,16335,4,Works as described.,2024-12-13 10:36:50
+972,45041,12229,4,Broke after a month.,2024-11-08 19:47:41
+973,23794,16400,4,"Decent, nothing special.",2025-05-16 20:20:44
+974,29459,6038,4,Arrived late but fine.,2025-08-06 03:01:19
+975,46482,5765,5,"Decent, nothing special.",2025-06-26 16:18:59
+976,47357,10618,4,"Decent, nothing special.",2024-02-24 01:03:56
+977,47728,14193,2,Broke after a month.,2024-11-09 23:51:38
+978,8302,17828,5,Packaging was damaged but product is OK.,2026-02-13 01:47:26
+979,43080,10762,5,"Love it, highly recommend.",2026-07-04 13:26:11
+980,47357,5398,5,Broke after a month.,2025-03-17 13:02:03
+981,15163,11593,5,Not what I expected.,2025-06-29 04:12:35
+982,46871,9794,5,Packaging was damaged but product is OK.,2025-04-18 03:41:45
+983,37063,1255,4,Works as described.,2026-03-17 06:45:17
+984,18887,10979,5,Arrived late but fine.,2024-08-11 08:02:48
+985,26616,6204,4,Packaging was damaged but product is OK.,2025-07-23 00:46:52
+986,11170,19961,3,Not what I expected.,2025-09-20 10:56:01
+987,6806,3246,1,Packaging was damaged but product is OK.,2024-01-01 04:14:29
+988,29920,19058,2,"Decent, nothing special.",2024-11-04 06:40:17
+989,28686,2719,4,Not what I expected.,2025-09-27 00:47:27
+990,34975,12187,5,"Love it, highly recommend.",2026-10-06 20:52:59
+991,27721,19422,5,Broke after a month.,2025-02-15 10:47:23
+992,26709,15077,4,"Great value, would buy again.",2025-04-30 22:27:01
+993,3455,12161,5,Broke after a month.,2024-04-08 16:08:23
+994,44935,17091,5,Arrived late but fine.,2026-04-14 12:41:30
+995,10620,16519,5,"Decent, nothing special.",2025-03-25 20:43:38
+996,5308,19970,4,"Decent, nothing special.",2024-10-07 16:36:41
+997,48331,19192,2,Solid product for the price.,2024-06-28 17:15:49
+998,47193,6822,4,Arrived late but fine.,2024-07-16 09:28:50
+999,4498,10018,5,Not what I expected.,2025-08-28 02:49:18
+1000,1333,18043,3,Works as described.,2024-09-28 07:39:27
