@@ -249,11 +249,12 @@ def _insert_batch(conn: psycopg.Connection, rng: random.Random, batch_orders: in
 
 
 def measure_write_cost(conn: psycopg.Connection, batch_orders: int = 5000,
-                       seed: int = 157) -> list[dict]:
+                       seed: int = 157, observed: dict | None = None) -> list[dict]:
     """Time one insert batch with only PK/UNIQUE indexes vs the demo indexes.
 
     Each mode runs in its own transaction that is rolled back, so nothing is kept
-    (index drops are transactional too).
+    (index drops are transactional too). If `observed` is given, it is filled with
+    mode -> names of the indexes on orders/order_items at insert time.
     """
     conn.rollback()
     prev_autocommit = conn.autocommit
@@ -265,6 +266,10 @@ def measure_write_cost(conn: psycopg.Connection, batch_orders: int = 5000,
                 if mode == "baseline":
                     for name in WRITE_COST_DEMO_INDEXES:
                         conn.execute(f"DROP INDEX IF EXISTS {name}")
+                if observed is not None:
+                    observed[mode] = {r[0] for r in conn.execute(
+                        "select indexname from pg_indexes where schemaname = 'public' "
+                        "and tablename in ('orders', 'order_items')")}
                 rng = random.Random(seed)
                 start = time.perf_counter()
                 rows = _insert_batch(conn, rng, batch_orders)
@@ -305,18 +310,18 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Running {i}: {EXPERIMENTS[i].title}")
             rows += run_experiment(conn, EXPERIMENTS[i], runs=args.runs,
                                    warmups=args.warmups, plans_dir=results / "plans", sizes=sizes)
-        # after the experiments, so the demo indexes are back in place
-        extras = None if (args.only or args.no_extras) else (
-            measure_storage(conn), measure_write_cost(conn))
+        run_extras = not (args.only or args.no_extras)
     summary = summarize(rows)
     _write_csv(results / f"runs_{args.scale_label}.csv", RUN_FIELDS, rows, ids)
     _write_csv(results / f"summary_{args.scale_label}.csv", SUMMARY_FIELDS, summary, ids)
     _write_csv(results / f"summary_by_class_{args.scale_label}.csv", CLASS_FIELDS,
                summarize_by_class(rows), ids)
     _write_csv(results / "index_sizes.csv", SIZE_FIELDS, sizes, ids)
-    if extras:
-        _write_csv(results / "storage.csv", STORAGE_FIELDS, extras[0])
-        _write_csv(results / "write_cost.csv", WRITE_FIELDS, extras[1])
+    if run_extras:
+        # after the experiments (demo indexes are back in place) and after their CSVs are saved
+        with get_conn(args.db) as conn:
+            _write_csv(results / "storage.csv", STORAGE_FIELDS, measure_storage(conn))
+            _write_csv(results / "write_cost.csv", WRITE_FIELDS, measure_write_cost(conn))
     for s in summary:
         print(s)
 

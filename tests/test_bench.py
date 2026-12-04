@@ -231,20 +231,42 @@ def test_e6_delivered_prefers_seqscan(e6_db):
         rb.apply_variant(c, exp, "btree_status")
         text = rb.explain_text(c, exp.sql, ("delivered",))
         assert "Seq Scan" in text
+        assert "idx_orders_status" in rb.explain_text(c, exp.sql, ("pending",))
         rb.apply_variant(c, exp, exp.best)
     finally:
         c.close()
 
 
 def test_write_cost_rolls_back(bconn):
-    before = bconn.execute("select count(*) from orders").fetchone()[0]
-    items_before = bconn.execute("select count(*) from order_items").fetchone()[0]
-    rows = rb.measure_write_cost(bconn, batch_orders=50)
-    bconn.rollback()
-    assert bconn.execute("select count(*) from orders").fetchone()[0] == before
-    assert bconn.execute("select count(*) from order_items").fetchone()[0] == items_before
-    assert [r["indexes"] for r in rows] == ["baseline", "demo"]
-    assert all(r["rows_inserted"] > 50 and r["total_ms"] > 0 for r in rows)
+    demo = rb.WRITE_COST_DEMO_INDEXES
+    ddl = {
+        "idx_orders_customer_date": "orders (customer_id, order_date DESC)",
+        "idx_orders_date_cov": "orders (order_date) INCLUDE (order_id, status)",
+        "idx_orders_status": "orders (status)",
+        "idx_orders_pending": "orders (status) WHERE status = 'pending'",
+        "idx_order_items_product_cov": "order_items (product_id) INCLUDE (quantity, unit_price)",
+    }
+    bconn.autocommit = True
+    for name in demo:
+        bconn.execute(f"CREATE INDEX IF NOT EXISTS {name} ON {ddl[name]}")
+    try:
+        before = bconn.execute("select count(*) from orders").fetchone()[0]
+        items_before = bconn.execute("select count(*) from order_items").fetchone()[0]
+        observed = {}
+        rows = rb.measure_write_cost(bconn, batch_orders=50, observed=observed)
+        bconn.rollback()
+        assert bconn.execute("select count(*) from orders").fetchone()[0] == before
+        assert bconn.execute("select count(*) from order_items").fetchone()[0] == items_before
+        assert [r["indexes"] for r in rows] == ["baseline", "demo"]
+        assert all(r["rows_inserted"] > 50 and r["total_ms"] > 0 for r in rows)
+        assert not set(demo) & observed["baseline"]
+        assert "orders_pkey" in observed["baseline"]
+        assert set(demo) <= observed["demo"]
+        assert set(demo) <= index_names(bconn)  # drops were rolled back
+    finally:
+        bconn.autocommit = True
+        for name in demo:
+            bconn.execute(f"DROP INDEX IF EXISTS {name}")
 
 
 def test_storage_lists_indexes(bconn):
