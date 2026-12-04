@@ -1,0 +1,6 @@
+psycopg[binary]>=3.2
+faker>=30
+pandas>=2.2
+matplotlib>=3.9
+streamlit>=1.40
+pytest>=8
