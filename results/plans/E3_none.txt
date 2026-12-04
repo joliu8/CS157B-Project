@@ -1,7 +1,7 @@
 -- params: ('%Clip%',)
-Seq Scan on products  (cost=0.00..1857.00 rows=999 width=36) (actual time=0.029..19.455 rows=573 loops=1)
+Seq Scan on products  (cost=0.00..1857.00 rows=1005 width=36) (actual time=0.029..19.328 rows=573 loops=1)
   Filter: (name ~~* '%Clip%'::text)
   Rows Removed by Filter: 49427
   Buffers: shared hit=1232
-Planning Time: 0.096 ms
-Execution Time: 19.473 ms
+Planning Time: 0.086 ms
+Execution Time: 19.346 ms

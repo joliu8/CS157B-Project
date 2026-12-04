@@ -35,8 +35,9 @@ def _fixture(d):
            [("S", 30000, 5000), ("M", 300000, 50000)])
     _write(d / "index_sizes.csv", ["experiment", "variant", "index_name", "size_bytes"],
            [("E1", "btree_customer_date", "idx_a", 9000000), ("E6", "partial_pending", "idx_b", 57344)])
-    _write(d / "write_cost.csv", ["indexes", "rows_inserted", "total_ms", "ms_per_1k_rows"],
-           [("baseline", 20000, 370, 18.5), ("demo", 20000, 470, 23.5)])
+    _write(d / "write_cost.csv", ["indexes", "rows_inserted", "total_ms", "ms_per_1k_rows", "min_ms_per_1k",
+            "max_ms_per_1k", "rounds"],
+           [("baseline", 20000, 370, 18.5, 17, 20, 5), ("demo", 20000, 470, 23.5, 22, 26, 5)])
 
 
 def test_make_charts_writes_pngs(tmp_path):

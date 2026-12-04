@@ -11,6 +11,20 @@ cd "$(dirname "$0")/.."
 
 DB="${PGDATABASE:-marketplace}"
 ROWS=results/scale_rows.csv
+
+# On any failure, put the database back at scale M so it is not left at S or L.
+on_exit() {
+  local status=$?
+  trap - EXIT
+  if [ "$status" -ne 0 ]; then
+    echo "scalability run FAILED (exit $status); restoring $DB to scale 1.0" >&2
+    ./setup.sh --reset --scale 1.0 \
+      || echo "restore failed: run ./setup.sh --reset to rebuild $DB" >&2
+    echo "$DB restored to scale M; results/ may be incomplete." >&2
+  fi
+  exit "$status"
+}
+trap on_exit EXIT
 echo "scale_label,orders,products" > "$ROWS"
 
 record_rows() {

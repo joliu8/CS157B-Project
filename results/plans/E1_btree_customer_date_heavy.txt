@@ -1,8 +1,8 @@
 -- params: (8817,)
-Limit  (cost=0.42..178.60 rows=50 width=25) (actual time=0.004..0.019 rows=50 loops=1)
+Limit  (cost=0.42..181.99 rows=50 width=25) (actual time=0.004..0.017 rows=50 loops=1)
   Buffers: shared hit=49
-  ->  Index Scan using idx_orders_customer_date on orders  (cost=0.42..2388.01 rows=670 width=25) (actual time=0.004..0.016 rows=50 loops=1)
+  ->  Index Scan using idx_orders_customer_date on orders  (cost=0.42..2070.32 rows=570 width=25) (actual time=0.004..0.015 rows=50 loops=1)
         Index Cond: (customer_id = '8817'::smallint)
         Buffers: shared hit=49
-Planning Time: 0.014 ms
+Planning Time: 0.015 ms
 Execution Time: 0.022 ms

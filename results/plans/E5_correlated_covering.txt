@@ -1,42 +1,42 @@
 -- params: ()
-Limit  (cost=9548620.97..9548621.00 rows=10 width=40) (actual time=4750.213..4750.217 rows=10 loops=1)
+Limit  (cost=9548620.97..9548621.00 rows=10 width=40) (actual time=4743.630..4743.634 rows=10 loops=1)
   Buffers: shared hit=5831781
-  ->  Sort  (cost=9548620.97..9548623.47 rows=1000 width=40) (actual time=4750.213..4750.216 rows=10 loops=1)
+  ->  Sort  (cost=9548620.97..9548623.47 rows=1000 width=40) (actual time=4743.630..4743.633 rows=10 loops=1)
         Sort Key: ((SubPlan 3)) DESC NULLS LAST, s.seller_id
         Sort Method: top-N heapsort  Memory: 25kB
         Buffers: shared hit=5831781
-        ->  Hash Join  (cost=1879.50..9548599.36 rows=1000 width=40) (actual time=41.346..4749.918 rows=1000 loops=1)
+        ->  Hash Join  (cost=1879.50..9548599.36 rows=1000 width=40) (actual time=41.228..4743.313 rows=1000 loops=1)
               Hash Cond: (s.seller_id = p2.seller_id)
               Buffers: shared hit=5831781
-              ->  Seq Scan on sellers s  (cost=0.00..32.00 rows=1000 width=8) (actual time=0.002..0.205 rows=1000 loops=1)
+              ->  Seq Scan on sellers s  (cost=0.00..32.00 rows=1000 width=8) (actual time=0.002..0.167 rows=1000 loops=1)
                     Buffers: shared hit=22
-              ->  Hash  (cost=1867.00..1867.00 rows=1000 width=8) (actual time=6.916..6.917 rows=1000 loops=1)
+              ->  Hash  (cost=1867.00..1867.00 rows=1000 width=8) (actual time=7.004..7.004 rows=1000 loops=1)
                     Buckets: 1024  Batches: 1  Memory Usage: 48kB
                     Buffers: shared hit=1232
-                    ->  HashAggregate  (cost=1857.00..1867.00 rows=1000 width=8) (actual time=6.801..6.862 rows=1000 loops=1)
+                    ->  HashAggregate  (cost=1857.00..1867.00 rows=1000 width=8) (actual time=6.889..6.950 rows=1000 loops=1)
                           Group Key: p2.seller_id
                           Batches: 1  Memory Usage: 129kB
                           Buffers: shared hit=1232
-                          ->  Seq Scan on products p2  (cost=0.00..1732.00 rows=50000 width=8) (actual time=0.001..2.869 rows=50000 loops=1)
+                          ->  Seq Scan on products p2  (cost=0.00..1732.00 rows=50000 width=8) (actual time=0.001..2.928 rows=50000 loops=1)
                                 Buffers: shared hit=1232
               SubPlan 3
-                ->  Aggregate  (cost=9546.66..9546.67 rows=1 width=32) (actual time=4.742..4.742 rows=1 loops=1000)
+                ->  Aggregate  (cost=9546.66..9546.67 rows=1 width=32) (actual time=4.735..4.735 rows=1 loops=1000)
                       Buffers: shared hit=5830527
                       InitPlan 2 (returns $1)
-                        ->  Result  (cost=0.46..0.47 rows=1 width=8) (actual time=0.009..0.009 rows=1 loops=1)
+                        ->  Result  (cost=0.46..0.47 rows=1 width=8) (actual time=0.006..0.007 rows=1 loops=1)
                               Buffers: shared hit=4
                               InitPlan 1 (returns $0)
-                                ->  Limit  (cost=0.42..0.46 rows=1 width=8) (actual time=0.008..0.008 rows=1 loops=1)
+                                ->  Limit  (cost=0.42..0.46 rows=1 width=8) (actual time=0.006..0.006 rows=1 loops=1)
                                       Buffers: shared hit=4
-                                      ->  Index Only Scan Backward using idx_orders_date_cov on orders  (cost=0.42..12363.42 rows=300000 width=8) (actual time=0.008..0.008 rows=1 loops=1)
+                                      ->  Index Only Scan Backward using idx_orders_date_cov on orders  (cost=0.42..12363.42 rows=300000 width=8) (actual time=0.005..0.005 rows=1 loops=1)
                                             Index Cond: (order_date IS NOT NULL)
                                             Heap Fetches: 0
                                             Buffers: shared hit=4
-                      ->  Nested Loop  (cost=5.17..9544.05 rows=285 width=10) (actual time=0.227..4.729 rows=71 loops=1000)
+                      ->  Nested Loop  (cost=5.17..9544.05 rows=285 width=10) (actual time=0.234..4.722 rows=71 loops=1000)
                             Buffers: shared hit=5830527
-                            ->  Nested Loop  (cost=4.75..9127.98 rows=900 width=18) (actual time=0.067..3.224 rows=900 loops=1000)
+                            ->  Nested Loop  (cost=4.75..9127.98 rows=900 width=18) (actual time=0.072..3.236 rows=900 loops=1000)
                                   Buffers: shared hit=2232215
-                                  ->  Seq Scan on products p  (cost=0.00..1857.00 rows=50 width=8) (actual time=0.058..2.467 rows=50 loops=1000)
+                                  ->  Seq Scan on products p  (cost=0.00..1857.00 rows=50 width=8) (actual time=0.062..2.491 rows=50 loops=1000)
                                         Filter: (seller_id = s.seller_id)
                                         Rows Removed by Filter: 49950
                                         Buffers: shared hit=1232000
@@ -54,5 +54,5 @@ Limit  (cost=9548620.97..9548621.00 rows=10 width=40) (actual time=4750.213..475
                                   Buffers: shared hit=3598312
 Planning:
   Buffers: shared hit=36
-Planning Time: 0.342 ms
-Execution Time: 4750.258 ms
+Planning Time: 0.315 ms
+Execution Time: 4743.672 ms

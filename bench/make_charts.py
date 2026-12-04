@@ -18,9 +18,9 @@ TITLES = {
     "E1": "E1: order history lookup",
     "E2": "E2: category + price range",
     "E3": "E3: product name substring search",
-    "E4": "E4: customer email lookup (hash vs B-tree)",
-    "E5": "E5: report query rewrite (covering index)",
-    "E6": "E6: orders by status (partial index)",
+    "E4": "E4: customer email lookup, hash vs B-tree",
+    "E5": "E5: top-sellers report, covering index",
+    "E6": "E6: orders by status, partial index",
 }
 
 
@@ -109,18 +109,18 @@ def times_charts(results: Path, out: Path) -> list[Path]:
         rows = [(r["variant"], float(r["median_ms"])) for r in summary
                 if r["experiment"] == exp]
         paths.append(_simple_bars([v for v, _ in rows], [m for _, m in rows],
-                                  TITLES[exp] + " (scale M)", out, f"{exp.lower()}_times.png"))
+                                  TITLES[exp] + ", scale M", out, f"{exp.lower()}_times.png"))
     queries = {"E5_correlated": "correlated subquery", "E5_join": "join rewrite"}
     values = {(label, v): med[(e, v)] for e, label in queries.items()
               for v in ("none", "covering")}
     paths.append(_grouped_bars(list(queries.values()), ["none", "covering"], values,
-                               TITLES["E5"] + " (scale M)", out, "e5_times.png",
+                               TITLES["E5"] + ", scale M", out, "e5_times.png",
                                "Query form", "Index"))
     e6 = [r for r in by_class if r["experiment"] == "E6"]
     variants = list(dict.fromkeys(r["variant"] for r in e6))
     statuses = list(dict.fromkeys(r["param_class"] for r in e6))
     values = {(r["param_class"], r["variant"]): float(r["median_ms"]) for r in e6}
-    paths.append(_grouped_bars(statuses, variants, values, TITLES["E6"] + " (scale M)", out,
+    paths.append(_grouped_bars(statuses, variants, values, TITLES["E6"] + ", scale M", out,
                                "e6_times.png", "Order status filter", "Variant"))
     return paths
 
@@ -143,13 +143,14 @@ def scalability_chart(results: Path, out: Path) -> Path:
             ax.plot(xs, ys, marker=marker, linestyle=ls, color="black",
                     mfc="white" if variant == "none" else "black",
                     label="no index" if variant == "none" else variant)
-            for x, y, k in zip(xs, ys, labels):
-                ax.annotate(f"{_fmt(y)} ms", (x, y), xytext=(0, 6),
-                            textcoords="offset points", ha="center", fontsize=7)
         ax.set_xscale("log")
         ax.set_yscale("log")
         ax.set_xticks(xs)
-        ax.set_xticklabels([f"{x:,}\n({k})" for x, k in zip(xs, labels)], fontsize=8)
+        none = [summaries[k][(exp, "none")] for k in labels]
+        best = [summaries[k][(exp, BEST[exp])] for k in labels]
+        ax.set_xticklabels(
+            [f"{x:,} ({k})\nnone {_fmt(a)} ms\nbest {_fmt(b)} ms"
+             for x, k, a, b in zip(xs, labels, none, best)], fontsize=7)
         ax.minorticks_off()
         ax.set_xlabel(f"{col} rows (scale)")
         ax.set_ylabel("Median execution time (ms, log)")
@@ -160,28 +161,35 @@ def scalability_chart(results: Path, out: Path) -> Path:
     return _save(fig, out, "scalability.png")
 
 
+EXP_STYLES = [("0.95", ""), ("0.75", "//"), ("0.55", "\\\\"), ("0.35", "xx"),
+              ("0.85", ".."), ("0.2", "++")]
+
+
 def index_sizes_chart(results: Path, out: Path) -> Path:
     seen, rows = set(), []
     for r in read_csv(results / "index_sizes.csv"):
         if r["index_name"] in seen:
             continue
         seen.add(r["index_name"])
-        rows.append((f"{r['experiment'].split('_')[0]} {r['index_name']}",
+        rows.append((r["experiment"].split("_")[0], r["index_name"],
                      int(r["size_bytes"]) / 1024))
     rows.reverse()
-    fig, ax = plt.subplots(figsize=(8, 0.4 * len(rows) + 1.8))
-    exps = sorted({n.split()[0] for n, _ in rows})
-    bars = ax.barh([n for n, _ in rows], [s for _, s in rows], edgecolor="black")
-    for b, (n, _) in zip(bars, rows):
-        i = exps.index(n.split()[0])
-        b.set_facecolor(SHADES[i % len(SHADES)])
-        b.set_hatch(HATCHES[i % len(HATCHES)])
-    for b, (_, s) in zip(bars, rows):
-        ax.annotate(f"{s:,.0f} KB", (s, b.get_y() + b.get_height() / 2),
+    exps = sorted({e for e, _, _ in rows})
+    fig, ax = plt.subplots(figsize=(8.5, 0.4 * len(rows) + 2.2))
+    bars = ax.barh([n for _, n, _ in rows], [s for _, _, s in rows], edgecolor="black")
+    for b, (e, _, size) in zip(bars, rows):
+        shade, hatch = EXP_STYLES[exps.index(e) % len(EXP_STYLES)]
+        b.set_facecolor(shade)
+        b.set_hatch(hatch)
+        ax.annotate(f"{size:,.0f} KB", (size, b.get_y() + b.get_height() / 2),
                     xytext=(3, 0), textcoords="offset points", va="center", fontsize=8)
+    handles = [plt.Rectangle((0, 0), 1, 1, facecolor=EXP_STYLES[i % len(EXP_STYLES)][0],
+                             hatch=EXP_STYLES[i % len(EXP_STYLES)][1], edgecolor="black")
+               for i in range(len(exps))]
+    ax.legend(handles, exps, title="Experiment", loc="upper right", fontsize=8)
     ax.set_xscale("log")
     ax.set_xlabel("Index size (KB, log scale)")
-    ax.set_ylabel("Experiment and index")
+    ax.set_ylabel("Index")
     ax.set_title("Index sizes at scale M")
     ax.margins(x=0.2)
     return _save(fig, out, "index_sizes.png")
@@ -190,18 +198,31 @@ def index_sizes_chart(results: Path, out: Path) -> Path:
 def write_cost_chart(results: Path, out: Path) -> Path:
     rows = read_csv(results / "write_cost.csv")
     labels = [r["indexes"] for r in rows]
-    vals = [float(r["ms_per_1k_rows"]) for r in rows]
+    med = [float(r["ms_per_1k_rows"]) for r in rows]
+    lo = [m - float(r["min_ms_per_1k"]) for m, r in zip(med, rows)]
+    hi = [float(r["max_ms_per_1k"]) - m for m, r in zip(med, rows)]
     n = rows[0]["rows_inserted"]
-    fig, ax = plt.subplots(figsize=(5.5, 4.5))
-    bars = ax.bar(labels, vals, edgecolor="black", width=0.5)
+    rounds = rows[0]["rounds"]
+    fig, ax = plt.subplots(figsize=(6, 4.8))
+    bars = ax.bar(labels, med, yerr=[lo, hi], capsize=6, edgecolor="black", width=0.5)
     for i, b in enumerate(bars):
         b.set_facecolor(SHADES[i % len(SHADES)])
         b.set_hatch(HATCHES[i % len(HATCHES)])
-    _label_bars(ax, bars, vals)
-    ax.set_xlabel(f"Index set ({int(n):,} rows inserted)")
+        ax.text(b.get_x() + b.get_width() / 2, med[i] / 2, f"median\n{med[i]:.1f} ms",
+                ha="center", va="center", fontsize=9,
+                bbox=dict(facecolor="white", edgecolor="none", pad=2))
+    by = dict(zip(labels, med))
+    if "baseline" in by and "demo" in by:
+        ratio = by["demo"] / by["baseline"]
+        note = (f"demo indexes cost {ratio:.2f}x the baseline insert time" if ratio > 1
+                else "demo not slower than baseline in this run (within noise)")
+    else:
+        note = ""
+    ax.set_xlabel(f"Index set ({int(n):,} rows inserted per batch)")
     ax.set_ylabel("Insert time (ms per 1,000 rows)")
-    ax.set_title("Write cost: baseline vs demo indexes")
-    ax.margins(y=0.15)
+    ax.set_title(f"Write cost: median of {rounds} rounds, bars show min to max\n{note}",
+                 fontsize=10)
+    ax.margins(y=0.2)
     return _save(fig, out, "write_cost.png")
 
 

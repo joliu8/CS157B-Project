@@ -237,6 +237,36 @@ def test_e6_delivered_prefers_seqscan(e6_db):
         c.close()
 
 
+def test_baseline_is_pk_only_and_demo_restored(bench_db, monkeypatch):
+    exp = EXPERIMENTS["E1"]
+    seen = {}
+    real = rb.explain
+
+    def spy(conn, sql, params):
+        if "orders" not in seen:
+            seen["orders"] = {r[0] for r in conn.execute(
+                "select indexname from pg_indexes where schemaname = 'public' "
+                "and tablename = 'orders'")}
+        return real(conn, sql, params)
+
+    c = get_conn(bench_db)
+    try:
+        # leave other experiments' demo indexes in place before the run
+        c.autocommit = True
+        rb.restore_demo(c)
+        monkeypatch.setattr(rb, "explain", spy)
+        rb.run_experiment(c, exp, runs=2, warmups=1, plans_dir=None)
+        monkeypatch.setattr(rb, "explain", real)
+        names = index_names(c)
+    finally:
+        c.close()
+    assert seen["orders"] == {"orders_pkey"}  # first measured variant is "none"
+    demo = {"idx_orders_customer_date", "idx_products_cat_price", "idx_products_name_trgm",
+            "idx_orders_date_cov", "idx_order_items_product_cov", "idx_orders_pending"}
+    assert demo <= names
+    assert "idx_orders_customer" not in names and "idx_orders_status" not in names
+
+
 def test_write_cost_rolls_back(bconn):
     demo = rb.WRITE_COST_DEMO_INDEXES
     ddl = {
@@ -258,6 +288,8 @@ def test_write_cost_rolls_back(bconn):
         assert bconn.execute("select count(*) from orders").fetchone()[0] == before
         assert bconn.execute("select count(*) from order_items").fetchone()[0] == items_before
         assert [r["indexes"] for r in rows] == ["baseline", "demo"]
+        assert all(r["rounds"] == 5 and r["min_ms_per_1k"] <= r["ms_per_1k_rows"] <= r["max_ms_per_1k"]
+                   for r in rows)
         assert all(r["rows_inserted"] > 50 and r["total_ms"] > 0 for r in rows)
         assert not set(demo) & observed["baseline"]
         assert "orders_pkey" in observed["baseline"]

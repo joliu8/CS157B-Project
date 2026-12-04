@@ -19,7 +19,8 @@ RUN_FIELDS = ["experiment", "variant", "run", "execution_ms", "top_node", "param
 CLASS_FIELDS = ["experiment", "variant", "param_class", "mean_ms", "median_ms"]
 SIZE_FIELDS = ["experiment", "variant", "index_name", "size_bytes"]
 STORAGE_FIELDS = ["object", "kind", "bytes"]
-WRITE_FIELDS = ["indexes", "rows_inserted", "total_ms", "ms_per_1k_rows"]
+WRITE_FIELDS = ["indexes", "rows_inserted", "total_ms", "ms_per_1k_rows",
+                "min_ms_per_1k", "max_ms_per_1k", "rounds"]
 TABLES = ["customers", "sellers", "categories", "products", "orders", "order_items", "reviews"]
 # demo indexes on the tables the write-cost batch inserts into
 WRITE_COST_DEMO_INDEXES = [
@@ -97,6 +98,31 @@ def apply_variant(conn: psycopg.Connection, exp: Experiment, name: str) -> None:
         conn.execute(f"ANALYZE {table}")
 
 
+def isolate_baseline(conn: psycopg.Connection) -> None:
+    """Drop every experiment's variant indexes so only PK/UNIQUE indexes remain."""
+    for stmt in dict.fromkeys(
+            s for e in EXPERIMENTS.values() for v in e.variants for s in v.drop):
+        conn.execute(stmt)
+    for table in sorted({t for e in EXPERIMENTS.values() for t in _tables(e)}):
+        if conn.execute("select to_regclass(%s)", (table,)).fetchone()[0]:
+            conn.execute(f"ANALYZE {table}")
+
+
+def restore_demo(conn: psycopg.Connection) -> None:
+    """Back to the demo state: every experiment's best variant installed."""
+    for e in EXPERIMENTS.values():
+        for stmt in e.setup:
+            conn.execute(stmt)
+    isolate_baseline(conn)
+    # E5's two experiments share the same indexes, so create each statement once
+    for stmt in dict.fromkeys(
+            s for e in EXPERIMENTS.values()
+            for s in next(v for v in e.variants if v.name == e.best).create):
+        conn.execute(stmt)
+    for table in sorted({t for e in EXPERIMENTS.values() for t in _tables(e)}):
+        conn.execute(f"ANALYZE {table}")
+
+
 def index_sizes(conn: psycopg.Connection, exp: Experiment, name: str) -> list[dict]:
     """Size in bytes of each index the named variant creates."""
     target = next(v for v in exp.variants if v.name == name)
@@ -127,6 +153,7 @@ def run_experiment(conn: psycopg.Connection, exp: Experiment, runs: int = 30,
         rng = random.Random(seed)
         for stmt in exp.setup:
             conn.execute(stmt)
+        isolate_baseline(conn)
         classed = exp.classed_params or (lambda c, r: (exp.params(c, r), "all"))
         # same parameter sequence for every variant so they are comparable
         draws = [classed(conn, rng) for _ in range(warmups + runs)]
@@ -158,7 +185,7 @@ def run_experiment(conn: psycopg.Connection, exp: Experiment, runs: int = 30,
         try:
             conn.rollback()
             conn.autocommit = True
-            apply_variant(conn, exp, exp.best)
+            restore_demo(conn)
         finally:
             conn.autocommit = prev_autocommit
     return rows
@@ -249,38 +276,49 @@ def _insert_batch(conn: psycopg.Connection, rng: random.Random, batch_orders: in
 
 
 def measure_write_cost(conn: psycopg.Connection, batch_orders: int = 5000,
-                       seed: int = 157, observed: dict | None = None) -> list[dict]:
-    """Time one insert batch with only PK/UNIQUE indexes vs the demo indexes.
+                       seed: int = 157, observed: dict | None = None,
+                       rounds: int = 5) -> list[dict]:
+    """Time an insert batch with only PK/UNIQUE indexes vs the demo indexes.
 
-    Each mode runs in its own transaction that is rolled back, so nothing is kept
-    (index drops are transactional too). If `observed` is given, it is filled with
-    mode -> names of the indexes on orders/order_items at insert time.
+    Runs `rounds` rounds, alternating which mode goes first. Each run is in its
+    own transaction that is rolled back, so nothing is kept (index drops are
+    transactional too). Reports the median per mode plus min/max of ms per 1k
+    rows. If `observed` is given, it is filled with mode -> names of the indexes
+    on orders/order_items at insert time.
     """
     conn.rollback()
     prev_autocommit = conn.autocommit
     conn.autocommit = False
-    out = []
+    times: dict[str, list[float]] = {"baseline": [], "demo": []}
+    inserted: dict[str, int] = {}
     try:
-        for mode in ("baseline", "demo"):
-            try:
-                if mode == "baseline":
-                    for name in WRITE_COST_DEMO_INDEXES:
-                        conn.execute(f"DROP INDEX IF EXISTS {name}")
-                if observed is not None:
-                    observed[mode] = {r[0] for r in conn.execute(
-                        "select indexname from pg_indexes where schemaname = 'public' "
-                        "and tablename in ('orders', 'order_items')")}
-                rng = random.Random(seed)
-                start = time.perf_counter()
-                rows = _insert_batch(conn, rng, batch_orders)
-                total_ms = (time.perf_counter() - start) * 1000
-            finally:
-                conn.rollback()
-            out.append({"indexes": mode, "rows_inserted": rows,
-                        "total_ms": round(total_ms, 3),
-                        "ms_per_1k_rows": round(total_ms / rows * 1000, 3)})
+        for r in range(rounds):
+            for mode in (("baseline", "demo") if r % 2 == 0 else ("demo", "baseline")):
+                try:
+                    if mode == "baseline":
+                        for name in WRITE_COST_DEMO_INDEXES:
+                            conn.execute(f"DROP INDEX IF EXISTS {name}")
+                    if observed is not None:
+                        observed[mode] = {x[0] for x in conn.execute(
+                            "select indexname from pg_indexes where schemaname = 'public' "
+                            "and tablename in ('orders', 'order_items')")}
+                    rng = random.Random(seed)
+                    start = time.perf_counter()
+                    inserted[mode] = _insert_batch(conn, rng, batch_orders)
+                    times[mode].append((time.perf_counter() - start) * 1000)
+                finally:
+                    conn.rollback()
     finally:
         conn.autocommit = prev_autocommit
+    out = []
+    for mode in ("baseline", "demo"):
+        per_1k = [t / inserted[mode] * 1000 for t in times[mode]]
+        out.append({"indexes": mode, "rows_inserted": inserted[mode],
+                    "total_ms": round(statistics.median(times[mode]), 3),
+                    "ms_per_1k_rows": round(statistics.median(per_1k), 3),
+                    "min_ms_per_1k": round(min(per_1k), 3),
+                    "max_ms_per_1k": round(max(per_1k), 3),
+                    "rounds": rounds})
     return out
 
 

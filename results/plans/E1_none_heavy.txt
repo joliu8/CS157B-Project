@@ -1,9 +1,18 @@
 -- params: (8817,)
-Limit  (cost=0.42..1373.85 rows=50 width=25) (actual time=0.033..1.765 rows=50 loops=1)
-  Buffers: shared hit=524
-  ->  Index Scan Backward using idx_orders_date_cov on orders  (cost=0.42..14833.42 rows=540 width=25) (actual time=0.033..1.763 rows=50 loops=1)
-        Filter: (customer_id = '8817'::smallint)
-        Rows Removed by Filter: 26025
-        Buffers: shared hit=524
-Planning Time: 0.034 ms
-Execution Time: 1.770 ms
+Limit  (cost=5719.26..5725.01 rows=50 width=25) (actual time=8.998..9.886 rows=50 loops=1)
+  Buffers: shared hit=2540
+  ->  Gather Merge  (cost=5719.26..5751.69 rows=282 width=25) (actual time=8.998..9.883 rows=50 loops=1)
+        Workers Planned: 1
+        Workers Launched: 1
+        Buffers: shared hit=2540
+        ->  Sort  (cost=4719.25..4719.96 rows=282 width=25) (actual time=7.940..7.941 rows=40 loops=2)
+              Sort Key: order_date DESC
+              Sort Method: top-N heapsort  Memory: 32kB
+              Buffers: shared hit=2540
+              Worker 0:  Sort Method: top-N heapsort  Memory: 32kB
+              ->  Parallel Seq Scan on orders  (cost=0.00..4709.88 rows=282 width=25) (actual time=0.018..7.885 rows=293 loops=2)
+                    Filter: (customer_id = '8817'::smallint)
+                    Rows Removed by Filter: 149707
+                    Buffers: shared hit=2504
+Planning Time: 0.025 ms
+Execution Time: 9.893 ms
