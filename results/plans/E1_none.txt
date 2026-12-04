@@ -1,0 +1,5 @@
+Limit  (actual time=8.701 rows=13)
+  -> Gather Merge  (actual time=8.699 rows=13)
+    -> Sort  (actual time=6.821 rows=6)
+      -> Seq Scan on orders  (actual time=6.797 rows=6)
+Execution Time: 8.706 ms

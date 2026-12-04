@@ -81,6 +81,8 @@ def loaded(gen):
     subprocess.run([f"{PG_BIN}/dropdb", "--if-exists", name], check=True)
     subprocess.run([f"{PG_BIN}/createdb", name], check=True)
     for path in sorted(glob.glob(os.path.join(ROOT, "sql", "0*.sql"))):
+        if os.path.basename(path) == "04_experiment_indexes.sql":
+            continue
         subprocess.run([f"{PG_BIN}/psql", "-q", "-v", "ON_ERROR_STOP=1", "-d", name, "-f", path], check=True)
     c = get_conn(name)
     load(c, gen[0])

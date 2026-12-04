@@ -1,0 +1,2 @@
+Seq Scan on products  (actual time=4.55 rows=452)
+Execution Time: 4.565 ms

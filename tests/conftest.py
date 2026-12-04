@@ -8,6 +8,7 @@ from db import get_conn
 
 PG_BIN = "/opt/homebrew/opt/postgresql@16/bin"
 TEST_DB = "marketplace_test"
+EXPERIMENT_INDEXES = "04_experiment_indexes.sql"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -21,6 +22,8 @@ def test_db():
     _pg("dropdb", "--if-exists", TEST_DB)
     _pg("createdb", TEST_DB)
     for path in sorted(glob.glob(os.path.join(ROOT, "sql", "0*.sql"))):
+        if os.path.basename(path) == EXPERIMENT_INDEXES:
+            continue  # tests start from the PK/UNIQUE-only baseline
         _pg("psql", "-q", "-v", "ON_ERROR_STOP=1", "-d", TEST_DB, "-f", path)
     yield TEST_DB
 
