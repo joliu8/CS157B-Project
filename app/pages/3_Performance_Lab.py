@@ -68,25 +68,27 @@ st.caption(NOT_LIVE_NOTE)
 if "seed" not in st.session_state:
     st.session_state["seed"] = random.SystemRandom().randrange(1_000_000)
 if "runs" not in st.session_state:
-    st.session_state["runs"] = []
+    st.session_state["runs"] = {}  # experiment id -> last two runs, newest first
 
 left, mid, right = st.columns([1, 1, 2])
 use_index = left.toggle("Use index", value=True)
 if mid.button("New random parameter"):
     st.session_state["seed"] = random.SystemRandom().randrange(1_000_000)
-    st.session_state["runs"] = []
+    st.session_state["runs"] = {}
 run = right.button("Run", type="primary")
 
 if run:
     try:
         res = run_live(conn, exp_id, use_index, seed=st.session_state["seed"])
         res["exp_id"] = exp_id
-        st.session_state["runs"] = ([res] + st.session_state["runs"])[:2]
-    except psycopg.Error as e:
-        msg = e.diag.message_primary if e.diag and e.diag.message_primary else str(e)
+        history = st.session_state["runs"].get(exp_id, [])
+        st.session_state["runs"][exp_id] = ([res] + history)[:2]
+    except Exception as e:  # the run is rolled back; never show a traceback
+        diag = getattr(e, "diag", None)
+        msg = diag.message_primary if diag and diag.message_primary else str(e)
         st.error(f"Query failed: {msg}")
 
-runs = st.session_state["runs"]
+runs = st.session_state["runs"].get(exp_id, [])
 if runs:
     cols = st.columns(2)
     for col, r, label in zip(cols, runs, ["Latest run", "Previous run"]):

@@ -181,3 +181,30 @@ def test_run_live_toggle_changes_e3_plan(conn):
     assert E3_INDEX not in off["plan_text"]
     assert E3_INDEX in on["plan_text"]
     assert E3_INDEX in _index_names(conn)
+
+
+def test_queries_wait_for_run_live(conn, monkeypatch):
+    """A query from another thread must not run inside run_live's transaction."""
+    import threading
+    _seed_orders_with_index(conn)
+    entered, release = threading.Event(), threading.Event()
+    real = da.explain
+
+    def blocking(*a, **k):
+        entered.set()
+        assert release.wait(10)
+        return real(*a, **k)
+
+    monkeypatch.setattr(da, "explain", blocking)
+    done = threading.Event()
+    t1 = threading.Thread(
+        target=lambda: da.run_live(conn, "E1", use_index=False, seed=157))
+    t2 = threading.Thread(target=lambda: (da._run(conn, "SELECT 1"), done.set()))
+    t1.start()
+    assert entered.wait(10)
+    t2.start()
+    assert not done.wait(0.5)  # blocked while run_live holds the connection
+    release.set()
+    t1.join(10)
+    t2.join(10)
+    assert done.is_set()

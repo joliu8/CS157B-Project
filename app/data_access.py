@@ -6,6 +6,7 @@ connection that commits or rolls back, and inside an already-open
 transaction it becomes a savepoint.
 """
 import random
+import threading
 import time
 from decimal import Decimal
 
@@ -16,6 +17,11 @@ from bench.queries import EXPERIMENTS
 from bench.run_benchmarks import baseline_drop_statements, explain
 
 
+# The app shares one connection across sessions; serialize every query on it
+# so nothing runs inside another session's temporary index-drop transaction.
+_conn_lock = threading.Lock()
+
+
 def escape_like(keyword: str) -> str:
     """Escape LIKE metacharacters (backslash first) and wrap in %...%."""
     esc = keyword.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
@@ -24,7 +30,7 @@ def escape_like(keyword: str) -> str:
 
 def _run(conn, sql, params=None, one=False):
     """Execute a query, return (rows, elapsed_ms)."""
-    with conn.transaction():
+    with _conn_lock, conn.transaction():
         with conn.cursor(row_factory=dict_row) as cur:
             start = time.perf_counter()
             cur.execute(sql, params)
@@ -102,7 +108,7 @@ def table_counts(conn):
               "orders", "order_items", "reviews"]
     counts = {}
     start = time.perf_counter()
-    with conn.transaction():
+    with _conn_lock, conn.transaction():
         with conn.cursor() as cur:
             for t in tables:  # fixed identifiers, no user input
                 cur.execute(f"SELECT count(*) FROM {t}")
@@ -114,7 +120,7 @@ def place_order(conn, customer_id, items):
     """Returns (order_id | None, error | None, elapsed_ms)."""
     start = time.perf_counter()
     try:
-        with conn.transaction():
+        with _conn_lock, conn.transaction():
             with conn.cursor() as cur:
                 cur.execute("SELECT place_order(%s, %s::jsonb)",
                             (customer_id, psycopg.types.json.Jsonb(items)))
@@ -142,15 +148,16 @@ def run_live(conn, exp_id: str, use_index: bool, seed: int | None = None) -> dic
     exp = EXPERIMENTS[exp_id]
     if seed is None:
         seed = random.SystemRandom().randrange(1_000_000)
-    params = exp.params(conn, random.Random(seed))
-    with conn.transaction():
-        conn.execute("SET LOCAL jit = off")
-        conn.execute("SET LOCAL lock_timeout = '3s'")
-        conn.execute("SET LOCAL statement_timeout = '60s'")
-        if not use_index:
-            for stmt in baseline_drop_statements():
-                conn.execute(stmt)
-        res = explain(conn, exp.sql, params)
-        raise psycopg.Rollback()
+    with _conn_lock:
+        params = exp.params(conn, random.Random(seed))
+        with conn.transaction():
+            conn.execute("SET LOCAL jit = off")
+            conn.execute("SET LOCAL lock_timeout = '3s'")
+            conn.execute("SET LOCAL statement_timeout = '60s'")
+            if not use_index:
+                for stmt in baseline_drop_statements():
+                    conn.execute(stmt)
+            res = explain(conn, exp.sql, params)
+            raise psycopg.Rollback()
     return {"execution_ms": res["execution_ms"], "plan_text": res["plan_text"],
             "params": params, "use_index": use_index, "seed": seed}
