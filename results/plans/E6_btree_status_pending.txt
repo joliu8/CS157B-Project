@@ -1,0 +1,10 @@
+-- params: ('pending',)
+Bitmap Heap Scan on orders  (cost=72.63..2654.38 rows=6220 width=33) (actual time=0.457..1.409 rows=5971 loops=1)
+  Recheck Cond: (status = 'pending'::text)
+  Heap Blocks: exact=2246
+  Buffers: shared hit=2254
+  ->  Bitmap Index Scan on idx_orders_status  (cost=0.00..71.07 rows=6220 width=0) (actual time=0.241..0.241 rows=5971 loops=1)
+        Index Cond: (status = 'pending'::text)
+        Buffers: shared hit=8
+Planning Time: 0.031 ms
+Execution Time: 1.573 ms

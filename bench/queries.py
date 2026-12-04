@@ -27,6 +27,9 @@ class Experiment:
     classed_params: Callable[[psycopg.Connection, random.Random], tuple[tuple, str]] | None = None
     # idempotent DDL run before the variants (e.g. a scratch table the variants index)
     setup: list[str] = field(default_factory=list)
+    # per-experiment overrides of the CLI run/warm-up counts
+    runs: int | None = None
+    warmups: int | None = None
 
 
 # E1: order history
@@ -121,6 +124,79 @@ def e4_params(conn: psycopg.Connection, rng: random.Random) -> tuple:
     return (rng.choice(emails),)
 
 
+# E5: top sellers by revenue over the last 90 days (relative to the newest order,
+# so the result does not depend on today's date). Cancelled orders are excluded
+# and revenue is sum(quantity * unit_price), like v_seller_sales.
+
+E5_WINDOW = "(select max(order_date) from orders) - interval '90 days'"
+
+E5_CORRELATED_SQL = f"""
+select s.seller_id,
+       (select sum(oi.quantity * oi.unit_price)
+        from products p
+        join order_items oi on oi.product_id = p.product_id
+        join orders o on o.order_id = oi.order_id
+        where p.seller_id = s.seller_id
+          and o.status <> 'cancelled'
+          and o.order_date >= {E5_WINDOW}) as revenue
+from sellers s
+where exists (select 1 from products p2 where p2.seller_id = s.seller_id)
+order by revenue desc nulls last, s.seller_id
+limit 10
+"""
+
+E5_JOIN_SQL = f"""
+select p.seller_id, sum(oi.quantity * oi.unit_price) as revenue
+from order_items oi
+join orders o on o.order_id = oi.order_id
+join products p on p.product_id = oi.product_id
+where o.status <> 'cancelled'
+  and o.order_date >= {E5_WINDOW}
+group by p.seller_id
+order by revenue desc, p.seller_id
+limit 10
+"""
+
+
+def no_params(conn: psycopg.Connection, rng: random.Random) -> tuple:
+    """E5 has no user parameter: the same query is run every time."""
+    return ()
+
+
+def _e5_variants() -> list[Variant]:
+    return [
+        Variant("none", [], [
+            "DROP INDEX IF EXISTS idx_orders_date_cov",
+            "DROP INDEX IF EXISTS idx_order_items_product_cov",
+        ]),
+        Variant("covering", [
+            "CREATE INDEX idx_orders_date_cov ON orders (order_date) INCLUDE (order_id, status)",
+            "CREATE INDEX idx_order_items_product_cov ON order_items (product_id) INCLUDE (quantity, unit_price)",
+        ], [
+            "DROP INDEX IF EXISTS idx_orders_date_cov",
+            "DROP INDEX IF EXISTS idx_order_items_product_cov",
+        ]),
+    ]
+
+
+# E6: selectivity (delivered ~80% of rows, pending ~2%)
+
+E6_SQL = """
+select *
+from orders
+where status = %s
+"""
+
+
+def e6_classed_params(conn: psycopg.Connection, rng: random.Random) -> tuple[tuple, str]:
+    status = "delivered" if rng.random() < 0.5 else "pending"
+    return (status,), status
+
+
+def e6_params(conn: psycopg.Connection, rng: random.Random) -> tuple:
+    return e6_classed_params(conn, rng)[0]
+
+
 EXPERIMENTS: dict[str, Experiment] = {
     "E1": Experiment(
         id="E1",
@@ -200,5 +276,47 @@ EXPERIMENTS: dict[str, Experiment] = {
         ],
         best="btree_email",
         setup=E4_SETUP,
+    ),
+    "E5_correlated": Experiment(
+        id="E5_correlated",
+        title="Top sellers, last 90 days: correlated subquery",
+        sql=E5_CORRELATED_SQL,
+        params=no_params,
+        variants=_e5_variants(),
+        best="covering",
+        # without the covering index one run takes seconds to minutes
+        runs=5,
+        warmups=1,
+    ),
+    "E5_join": Experiment(
+        id="E5_join",
+        title="Top sellers, last 90 days: join + GROUP BY",
+        sql=E5_JOIN_SQL,
+        params=no_params,
+        variants=_e5_variants(),
+        best="covering",
+        # without the covering index one run takes seconds to minutes
+        runs=5,
+        warmups=1,
+    ),
+    "E6": Experiment(
+        id="E6",
+        title="Selectivity: full vs partial index on order status",
+        sql=E6_SQL,
+        params=e6_params,
+        variants=[
+            Variant("none", [], [
+                "DROP INDEX IF EXISTS idx_orders_status",
+                "DROP INDEX IF EXISTS idx_orders_pending",
+            ]),
+            Variant("btree_status",
+                    ["CREATE INDEX idx_orders_status ON orders (status)"],
+                    ["DROP INDEX IF EXISTS idx_orders_status"]),
+            Variant("partial_pending",
+                    ["CREATE INDEX idx_orders_pending ON orders (status) WHERE status = 'pending'"],
+                    ["DROP INDEX IF EXISTS idx_orders_pending"]),
+        ],
+        best="partial_pending",
+        classed_params=e6_classed_params,
     ),
 }

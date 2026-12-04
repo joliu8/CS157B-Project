@@ -1,5 +1,15 @@
 experiment,variant,index_name,size_bytes
+E1,btree_customer,idx_orders_customer,2547712
+E1,btree_customer_date,idx_orders_customer_date,9486336
+E2,cat_price,idx_products_cat_price,1589248
+E2,price_cat,idx_products_price_cat,1589248
 E3,btree_name,idx_products_name,1777664
 E3,trgm_gin,idx_products_name_trgm,3072000
 E4,btree_email,idx_cet_email_btree,1196032
 E4,hash_email,idx_cet_email_hash,1064960
+E5_correlated,covering,idx_orders_date_cov,14475264
+E5_correlated,covering,idx_order_items_product_cov,36503552
+E5_join,covering,idx_orders_date_cov,14475264
+E5_join,covering,idx_order_items_product_cov,36503552
+E6,btree_status,idx_orders_status,2129920
+E6,partial_pending,idx_orders_pending,57344

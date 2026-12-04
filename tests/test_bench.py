@@ -187,3 +187,70 @@ def test_index_sizes_and_merge(bench_db, tmp_path):
     assert sizes[("E3", "trgm_gin")] > 0
     assert sizes[("E4", "hash_email")] > 0
     assert ("E1", "btree_customer") in sizes
+
+
+def test_e5_queries_agree(bconn):
+    a = bconn.execute(EXPERIMENTS["E5_correlated"].sql).fetchall()
+    b = bconn.execute(EXPERIMENTS["E5_join"].sql).fetchall()
+    assert a and [r[0] for r in a] == [r[0] for r in b]
+    assert [r[1] for r in a] == [r[1] for r in b]
+
+
+E6_SCRATCH = "marketplace_test_e6"
+
+
+@pytest.fixture(scope="module")
+def e6_db(tmp_path_factory):
+    """Own scratch DB at scale 0.05 so the planner sees a realistic table size."""
+    out = tmp_path_factory.mktemp("e6_data")
+    generate(0.05, 157, out)
+    subprocess.run([f"{PG_BIN}/dropdb", "--if-exists", E6_SCRATCH], check=True)
+    subprocess.run([f"{PG_BIN}/createdb", E6_SCRATCH], check=True)
+    try:
+        for path in sorted(glob.glob(os.path.join(ROOT, "sql", "0*.sql"))):
+            if os.path.basename(path) == "04_experiment_indexes.sql":
+                continue
+            subprocess.run([f"{PG_BIN}/psql", "-q", "-v", "ON_ERROR_STOP=1", "-d", E6_SCRATCH, "-f", path], check=True)
+        c = get_conn(E6_SCRATCH)
+        load(c, out)
+        c.commit()
+        c.execute("ANALYZE")
+        c.commit()
+        c.close()
+        yield E6_SCRATCH
+    finally:
+        subprocess.run([f"{PG_BIN}/dropdb", "--if-exists", E6_SCRATCH], check=True)
+
+
+def test_e6_delivered_prefers_seqscan(e6_db):
+    c = get_conn(e6_db)
+    try:
+        exp = EXPERIMENTS["E6"]
+        c.autocommit = True
+        c.execute("SET jit = off")
+        rb.apply_variant(c, exp, "btree_status")
+        text = rb.explain_text(c, exp.sql, ("delivered",))
+        assert "Seq Scan" in text
+        rb.apply_variant(c, exp, exp.best)
+    finally:
+        c.close()
+
+
+def test_write_cost_rolls_back(bconn):
+    before = bconn.execute("select count(*) from orders").fetchone()[0]
+    items_before = bconn.execute("select count(*) from order_items").fetchone()[0]
+    rows = rb.measure_write_cost(bconn, batch_orders=50)
+    bconn.rollback()
+    assert bconn.execute("select count(*) from orders").fetchone()[0] == before
+    assert bconn.execute("select count(*) from order_items").fetchone()[0] == items_before
+    assert [r["indexes"] for r in rows] == ["baseline", "demo"]
+    assert all(r["rows_inserted"] > 50 and r["total_ms"] > 0 for r in rows)
+
+
+def test_storage_lists_indexes(bconn):
+    rows = rb.measure_storage(bconn)
+    tables = {r["object"] for r in rows if r["kind"] == "table"}
+    assert tables == {"customers", "sellers", "categories", "products",
+                      "orders", "order_items", "reviews"}
+    assert all(r["bytes"] > 0 for r in rows)
+    assert {r["object"] for r in rows if r["kind"] == "index"} >= {"orders_pkey", "order_items_pkey"}

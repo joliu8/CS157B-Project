@@ -2,5 +2,5 @@
 Index Scan using idx_cet_email_btree on customers_email_test  (cost=0.41..8.43 rows=1 width=43) (actual time=0.006..0.006 rows=1 loops=1)
   Index Cond: (email = 'sarahcobb.539@mail.example.com'::text)
   Buffers: shared hit=4
-Planning Time: 0.007 ms
+Planning Time: 0.008 ms
 Execution Time: 0.008 ms

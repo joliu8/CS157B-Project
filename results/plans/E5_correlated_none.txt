@@ -1,0 +1,58 @@
+-- params: ()
+Limit  (cost=26001178.37..26001178.40 rows=10 width=40) (actual time=91295.932..91295.993 rows=10 loops=1)
+  Buffers: shared hit=11490070
+  ->  Sort  (cost=26001178.37..26001180.87 rows=1000 width=40) (actual time=91295.931..91295.992 rows=10 loops=1)
+        Sort Key: ((SubPlan 2)) DESC NULLS LAST, s.seller_id
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=11490070
+        ->  Hash Join  (cost=1879.50..26001156.76 rows=1000 width=40) (actual time=135.464..91295.157 rows=1000 loops=1)
+              Hash Cond: (s.seller_id = p2.seller_id)
+              Buffers: shared hit=11490070
+              ->  Seq Scan on sellers s  (cost=0.00..32.00 rows=1000 width=8) (actual time=0.003..0.321 rows=1000 loops=1)
+                    Buffers: shared hit=22
+              ->  Hash  (cost=1867.00..1867.00 rows=1000 width=8) (actual time=6.773..6.773 rows=1000 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 48kB
+                    Buffers: shared hit=1232
+                    ->  HashAggregate  (cost=1857.00..1867.00 rows=1000 width=8) (actual time=6.657..6.719 rows=1000 loops=1)
+                          Group Key: p2.seller_id
+                          Batches: 1  Memory Usage: 129kB
+                          Buffers: shared hit=1232
+                          ->  Seq Scan on products p2  (cost=0.00..1732.00 rows=50000 width=8) (actual time=0.002..2.751 rows=50000 loops=1)
+                                Buffers: shared hit=1232
+              SubPlan 2
+                ->  Aggregate  (cost=25999.22..25999.23 rows=1 width=32) (actual time=91.285..91.286 rows=1 loops=1000)
+                      Buffers: shared hit=11488816
+                      InitPlan 1 (returns $1)
+                        ->  Finalize Aggregate  (cost=5710.00..5710.01 rows=1 width=8) (actual time=13.473..13.531 rows=1 loops=1)
+                              Buffers: shared hit=2504
+                              ->  Gather  (cost=5709.89..5710.00 rows=1 width=8) (actual time=13.400..13.528 rows=2 loops=1)
+                                    Workers Planned: 1
+                                    Workers Launched: 1
+                                    Buffers: shared hit=2504
+                                    ->  Partial Aggregate  (cost=4709.89..4709.90 rows=1 width=8) (actual time=11.608..11.608 rows=1 loops=2)
+                                          Buffers: shared hit=2504
+                                          ->  Parallel Seq Scan on orders  (cost=0.00..4268.71 rows=176471 width=8) (actual time=0.002..6.040 rows=150000 loops=2)
+                                                Buffers: shared hit=2504
+                      ->  Nested Loop  (cost=1858.05..20287.07 rows=285 width=10) (actual time=82.790..91.270 rows=68 loops=1000)
+                            Buffers: shared hit=11488816
+                            ->  Hash Join  (cost=1857.62..19871.00 rows=900 width=18) (actual time=2.585..89.360 rows=900 loops=1000)
+                                  Hash Cond: (oi.product_id = p.product_id)
+                                  Buffers: shared hit=7888000
+                                  ->  Seq Scan on order_items oi  (cost=0.00..15651.78 rows=899578 width=26) (actual time=0.001..36.096 rows=899578 loops=1000)
+                                        Buffers: shared hit=6656000
+                                  ->  Hash  (cost=1857.00..1857.00 rows=50 width=8) (actual time=2.396..2.396 rows=50 loops=1000)
+                                        Buckets: 1024  Batches: 1  Memory Usage: 39kB
+                                        Buffers: shared hit=1232000
+                                        ->  Seq Scan on products p  (cost=0.00..1857.00 rows=50 width=8) (actual time=0.062..2.387 rows=50 loops=1000)
+                                              Filter: (seller_id = s.seller_id)
+                                              Rows Removed by Filter: 49950
+                                              Buffers: shared hit=1232000
+                            ->  Index Scan using orders_pkey on orders o  (cost=0.42..0.46 rows=1 width=8) (actual time=0.002..0.002 rows=0 loops=899578)
+                                  Index Cond: (order_id = oi.order_id)
+                                  Filter: ((status <> 'cancelled'::text) AND (order_date >= ($1 - '90 days'::interval)))
+                                  Rows Removed by Filter: 1
+                                  Buffers: shared hit=3600816
+Planning:
+  Buffers: shared hit=31
+Planning Time: 0.333 ms
+Execution Time: 91296.034 ms

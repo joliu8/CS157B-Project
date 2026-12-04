@@ -5,6 +5,8 @@ import json
 import random
 import re
 import statistics
+import time
+from datetime import timedelta
 from pathlib import Path
 
 import psycopg
@@ -16,6 +18,17 @@ RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
 RUN_FIELDS = ["experiment", "variant", "run", "execution_ms", "top_node", "param_class", "params"]
 CLASS_FIELDS = ["experiment", "variant", "param_class", "mean_ms", "median_ms"]
 SIZE_FIELDS = ["experiment", "variant", "index_name", "size_bytes"]
+STORAGE_FIELDS = ["object", "kind", "bytes"]
+WRITE_FIELDS = ["indexes", "rows_inserted", "total_ms", "ms_per_1k_rows"]
+TABLES = ["customers", "sellers", "categories", "products", "orders", "order_items", "reviews"]
+# demo indexes on the tables the write-cost batch inserts into
+WRITE_COST_DEMO_INDEXES = [
+    "idx_orders_customer_date", "idx_orders_date_cov", "idx_orders_status",
+    "idx_orders_pending", "idx_order_items_product_cov",
+]
+STATEMENT_TIMEOUT = "600s"
+ORDER_STATUSES = ["delivered", "shipped", "paid", "pending", "cancelled"]
+ORDER_STATUS_WEIGHTS = [80, 8, 5, 2, 5]
 SUMMARY_FIELDS = ["experiment", "variant", "mean_ms", "median_ms", "speedup_vs_baseline"]
 
 
@@ -100,6 +113,8 @@ def run_experiment(conn: psycopg.Connection, exp: Experiment, runs: int = 30,
                    plans_dir: Path | None = None,
                    sizes: list[dict] | None = None) -> list[dict]:
     """Measure every variant of exp; the best variant is restored afterwards."""
+    runs = exp.runs if exp.runs is not None else runs
+    warmups = exp.warmups if exp.warmups is not None else warmups
     plans_dir = Path(plans_dir) if plans_dir else RESULTS_DIR / "plans"
     plans_dir.mkdir(parents=True, exist_ok=True)
     conn.rollback()
@@ -108,6 +123,7 @@ def run_experiment(conn: psycopg.Connection, exp: Experiment, runs: int = 30,
     rows: list[dict] = []
     try:
         conn.execute("SET jit = off")
+        conn.execute(f"SET statement_timeout = '{STATEMENT_TIMEOUT}'")  # constant, not user input
         rng = random.Random(seed)
         for stmt in exp.setup:
             conn.execute(stmt)
@@ -189,6 +205,80 @@ def _write_csv(path: Path, fields: list[str], rows: list[dict], ran: list[str] |
         w.writerows(rows)
 
 
+def measure_storage(conn: psycopg.Connection) -> list[dict]:
+    """Size in bytes of every table and every index currently on them."""
+    conn.rollback()
+    rows = []
+    for t in TABLES:
+        size = conn.execute("select pg_relation_size(%s::regclass)", (t,)).fetchone()[0]
+        rows.append({"object": t, "kind": "table", "bytes": size})
+    idx = conn.execute(
+        "select i.relname, pg_relation_size(i.oid) "
+        "from pg_index x join pg_class i on i.oid = x.indexrelid "
+        "join pg_class t on t.oid = x.indrelid "
+        "where t.relname = any(%s) and t.relnamespace = 'public'::regnamespace "
+        "order by t.relname, i.relname", (TABLES,)).fetchall()
+    rows += [{"object": n, "kind": "index", "bytes": b} for n, b in idx]
+    return rows
+
+
+def _insert_batch(conn: psycopg.Connection, rng: random.Random, batch_orders: int) -> int:
+    """Insert batch_orders orders with ~3 distinct items each; returns rows inserted."""
+    customers = [r[0] for r in conn.execute("select customer_id from customers order by customer_id")]
+    products = [r[0] for r in conn.execute("select product_id from products order by product_id")]
+    latest = conn.execute("select max(order_date) from orders").fetchone()[0]
+    dates = [latest - timedelta(seconds=rng.randrange(365 * 86400)) for _ in range(batch_orders)]
+    statuses = rng.choices(ORDER_STATUSES, ORDER_STATUS_WEIGHTS, k=batch_orders)
+    cust = [rng.choice(customers) for _ in range(batch_orders)]
+    order_ids = [r[0] for r in conn.execute(
+        "insert into orders (customer_id, order_date, status) "
+        "select * from unnest(%s::bigint[], %s::timestamp[], %s::text[]) returning order_id",
+        (cust, dates, statuses)).fetchall()]
+    oid, pid, qty = [], [], []
+    for o in order_ids:
+        for p in rng.sample(products, 3):
+            oid.append(o)
+            pid.append(p)
+            qty.append(rng.randint(1, 5))
+    conn.execute(
+        "insert into order_items (order_id, product_id, quantity, unit_price) "
+        "select u.o, u.p, u.q, p.price "
+        "from unnest(%s::bigint[], %s::bigint[], %s::int[]) as u(o, p, q) "
+        "join products p on p.product_id = u.p", (oid, pid, qty))
+    return len(order_ids) + len(oid)
+
+
+def measure_write_cost(conn: psycopg.Connection, batch_orders: int = 5000,
+                       seed: int = 157) -> list[dict]:
+    """Time one insert batch with only PK/UNIQUE indexes vs the demo indexes.
+
+    Each mode runs in its own transaction that is rolled back, so nothing is kept
+    (index drops are transactional too).
+    """
+    conn.rollback()
+    prev_autocommit = conn.autocommit
+    conn.autocommit = False
+    out = []
+    try:
+        for mode in ("baseline", "demo"):
+            try:
+                if mode == "baseline":
+                    for name in WRITE_COST_DEMO_INDEXES:
+                        conn.execute(f"DROP INDEX IF EXISTS {name}")
+                rng = random.Random(seed)
+                start = time.perf_counter()
+                rows = _insert_batch(conn, rng, batch_orders)
+                total_ms = (time.perf_counter() - start) * 1000
+            finally:
+                conn.rollback()
+            out.append({"indexes": mode, "rows_inserted": rows,
+                        "total_ms": round(total_ms, 3),
+                        "ms_per_1k_rows": round(total_ms / rows * 1000, 3)})
+    finally:
+        conn.autocommit = prev_autocommit
+    return out
+
+
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--only", help="comma-separated experiment ids, e.g. E1,E2")
@@ -196,6 +286,8 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--warmups", type=int, default=3)
     ap.add_argument("--scale-label", default="M")
     ap.add_argument("--db", default=None)
+    ap.add_argument("--no-extras", action="store_true",
+                    help="skip storage and write-cost measurements (also skipped with --only)")
     ap.add_argument("--results-dir", default=str(RESULTS_DIR))
     args = ap.parse_args(argv)
 
@@ -213,12 +305,18 @@ def main(argv: list[str] | None = None) -> None:
             print(f"Running {i}: {EXPERIMENTS[i].title}")
             rows += run_experiment(conn, EXPERIMENTS[i], runs=args.runs,
                                    warmups=args.warmups, plans_dir=results / "plans", sizes=sizes)
+        # after the experiments, so the demo indexes are back in place
+        extras = None if (args.only or args.no_extras) else (
+            measure_storage(conn), measure_write_cost(conn))
     summary = summarize(rows)
     _write_csv(results / f"runs_{args.scale_label}.csv", RUN_FIELDS, rows, ids)
     _write_csv(results / f"summary_{args.scale_label}.csv", SUMMARY_FIELDS, summary, ids)
     _write_csv(results / f"summary_by_class_{args.scale_label}.csv", CLASS_FIELDS,
                summarize_by_class(rows), ids)
     _write_csv(results / "index_sizes.csv", SIZE_FIELDS, sizes, ids)
+    if extras:
+        _write_csv(results / "storage.csv", STORAGE_FIELDS, extras[0])
+        _write_csv(results / "write_cost.csv", WRITE_FIELDS, extras[1])
     for s in summary:
         print(s)
 

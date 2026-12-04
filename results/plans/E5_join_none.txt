@@ -1,0 +1,62 @@
+-- params: ()
+Limit  (cost=28123.85..28123.87 rows=10 width=40) (actual time=77.532..78.672 rows=10 loops=1)
+  Buffers: shared hit=12918
+  InitPlan 1 (returns $1)
+    ->  Finalize Aggregate  (cost=5710.00..5710.01 rows=1 width=8) (actual time=13.220..13.240 rows=1 loops=1)
+          Buffers: shared hit=2504
+          ->  Gather  (cost=5709.89..5710.00 rows=1 width=8) (actual time=13.156..13.238 rows=2 loops=1)
+                Workers Planned: 1
+                Workers Launched: 1
+                Buffers: shared hit=2504
+                ->  Partial Aggregate  (cost=4709.89..4709.90 rows=1 width=8) (actual time=11.583..11.583 rows=1 loops=2)
+                      Buffers: shared hit=2504
+                      ->  Parallel Seq Scan on orders  (cost=0.00..4268.71 rows=176471 width=8) (actual time=0.002..6.032 rows=150000 loops=2)
+                            Buffers: shared hit=2504
+  ->  Sort  (cost=22413.83..22416.33 rows=1000 width=40) (actual time=77.532..78.650 rows=10 loops=1)
+        Sort Key: (sum(((oi.quantity)::numeric * oi.unit_price))) DESC, p.seller_id
+        Sort Method: top-N heapsort  Memory: 25kB
+        Buffers: shared hit=12918
+        ->  Finalize GroupAggregate  (cost=22131.38..22392.23 rows=1000 width=40) (actual time=76.223..78.538 rows=1000 loops=1)
+              Group Key: p.seller_id
+              Buffers: shared hit=12918
+              ->  Gather Merge  (cost=22131.38..22364.73 rows=2000 width=40) (actual time=76.218..77.631 rows=2999 loops=1)
+                    Workers Planned: 2
+                    Params Evaluated: $1
+                    Workers Launched: 2
+                    Buffers: shared hit=12918
+                    ->  Sort  (cost=21131.35..21133.85 rows=1000 width=40) (actual time=60.832..60.863 rows=1000 loops=3)
+                          Sort Key: p.seller_id
+                          Sort Method: quicksort  Memory: 126kB
+                          Buffers: shared hit=10414
+                          Worker 0:  Sort Method: quicksort  Memory: 126kB
+                          Worker 1:  Sort Method: quicksort  Memory: 126kB
+                          ->  Partial HashAggregate  (cost=21069.02..21081.52 rows=1000 width=40) (actual time=60.519..60.679 rows=1000 loops=3)
+                                Group Key: p.seller_id
+                                Batches: 1  Memory Usage: 577kB
+                                Buffers: shared hit=10398
+                                Worker 0:  Batches: 1  Memory Usage: 577kB
+                                Worker 1:  Batches: 1  Memory Usage: 577kB
+                                ->  Parallel Hash Join  (cost=8183.84..19883.28 rows=118574 width=18) (actual time=47.667..55.735 rows=22751 loops=3)
+                                      Hash Cond: (oi.product_id = p.product_id)
+                                      Buffers: shared hit=10398
+                                      ->  Parallel Hash Join  (cost=6290.07..17678.24 rows=118574 width=18) (actual time=44.402..49.183 rows=22751 loops=3)
+                                            Hash Cond: (oi.order_id = o.order_id)
+                                            Buffers: shared hit=9160
+                                            ->  Parallel Seq Scan on order_items oi  (cost=0.00..10404.24 rows=374824 width=26) (actual time=0.007..13.125 rows=299859 loops=3)
+                                                  Buffers: shared hit=6656
+                                            ->  Parallel Hash  (cost=5592.25..5592.25 rows=55826 width=8) (actual time=16.145..16.146 rows=7626 loops=3)
+                                                  Buckets: 131072  Batches: 1  Memory Usage: 1984kB
+                                                  Buffers: shared hit=2504
+                                                  ->  Parallel Seq Scan on orders o  (cost=0.00..5592.25 rows=55826 width=8) (actual time=13.847..15.315 rows=7626 loops=3)
+                                                        Filter: ((status <> 'cancelled'::text) AND (order_date >= ($1 - '90 days'::interval)))
+                                                        Rows Removed by Filter: 92374
+                                                        Buffers: shared hit=2504
+                                      ->  Parallel Hash  (cost=1526.12..1526.12 rows=29412 width=16) (actual time=3.215..3.215 rows=16667 loops=3)
+                                            Buckets: 65536  Batches: 1  Memory Usage: 2880kB
+                                            Buffers: shared hit=1232
+                                            ->  Parallel Seq Scan on products p  (cost=0.00..1526.12 rows=29412 width=16) (actual time=0.003..1.401 rows=16667 loops=3)
+                                                  Buffers: shared hit=1232
+Planning:
+  Buffers: shared hit=25
+Planning Time: 0.256 ms
+Execution Time: 78.701 ms
