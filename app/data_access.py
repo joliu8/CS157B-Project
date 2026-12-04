@@ -5,11 +5,15 @@ around execute + fetch.  Work runs inside conn.transaction(): on a fresh
 connection that commits or rolls back, and inside an already-open
 transaction it becomes a savepoint.
 """
+import random
 import time
 from decimal import Decimal
 
 import psycopg
 from psycopg.rows import dict_row
+
+from bench.queries import EXPERIMENTS
+from bench.run_benchmarks import baseline_drop_statements, explain
 
 
 def escape_like(keyword: str) -> str:
@@ -120,3 +124,33 @@ def place_order(conn, customer_id, items):
         msg = (e.diag.message_primary if e.diag and e.diag.message_primary
                else str(e))
         return None, msg, (time.perf_counter() - start) * 1000
+
+
+LIVE_EXPERIMENTS = ["E1", "E2", "E3", "E5_join", "E6"]
+
+
+def run_live(conn, exp_id: str, use_index: bool, seed: int | None = None) -> dict:
+    """Run one experiment query under EXPLAIN ANALYZE, with or without its indexes.
+
+    With use_index=False every experiment index is dropped inside a transaction
+    that is always rolled back, so the database is never left changed.  The
+    parameter comes from `seed`, so the same seed gives the same parameter for
+    both settings.  Returns execution_ms, plan_text, params, use_index and seed.
+    """
+    if exp_id not in LIVE_EXPERIMENTS:
+        raise ValueError(f"experiment {exp_id!r} cannot be run live")
+    exp = EXPERIMENTS[exp_id]
+    if seed is None:
+        seed = random.SystemRandom().randrange(1_000_000)
+    params = exp.params(conn, random.Random(seed))
+    with conn.transaction():
+        conn.execute("SET LOCAL jit = off")
+        conn.execute("SET LOCAL lock_timeout = '3s'")
+        conn.execute("SET LOCAL statement_timeout = '60s'")
+        if not use_index:
+            for stmt in baseline_drop_statements():
+                conn.execute(stmt)
+        res = explain(conn, exp.sql, params)
+        raise psycopg.Rollback()
+    return {"execution_ms": res["execution_ms"], "plan_text": res["plan_text"],
+            "params": params, "use_index": use_index, "seed": seed}

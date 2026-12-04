@@ -98,10 +98,15 @@ def apply_variant(conn: psycopg.Connection, exp: Experiment, name: str) -> None:
         conn.execute(f"ANALYZE {table}")
 
 
+def baseline_drop_statements() -> list[str]:
+    """DDL that drops every experiment's variant indexes (PK/UNIQUE stay)."""
+    return list(dict.fromkeys(
+        s for e in EXPERIMENTS.values() for v in e.variants for s in v.drop))
+
+
 def isolate_baseline(conn: psycopg.Connection) -> None:
     """Drop every experiment's variant indexes so only PK/UNIQUE indexes remain."""
-    for stmt in dict.fromkeys(
-            s for e in EXPERIMENTS.values() for v in e.variants for s in v.drop):
+    for stmt in baseline_drop_statements():
         conn.execute(stmt)
     for table in sorted({t for e in EXPERIMENTS.values() for t in _tables(e)}):
         if conn.execute("select to_regclass(%s)", (table,)).fetchone()[0]:
