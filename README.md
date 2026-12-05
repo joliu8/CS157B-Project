@@ -117,7 +117,7 @@ command works as is, and fails with a missing-file error on a results directory 
 .venv/bin/streamlit run app/Home.py
 ```
 
-Open http://localhost:8501. Pages: Home (table row counts), Shop (search, cart, place
+Open http://localhost:8501. Pages: Home (table row counts), Shop (search, product reviews, place
 orders, with query timings), Seller Dashboard, and Performance Lab (toggle an index on or
 off and compare plans and timings live).
 

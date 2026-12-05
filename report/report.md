@@ -47,7 +47,9 @@ The schema (`sql/01_schema.sql`) has seven tables. All primary keys are
 `BIGINT GENERATED ALWAYS AS IDENTITY`, except `order_items`, whose key is the composite
 `(order_id, product_id)`.
 
-![ER diagram (source: `report/er_diagram.mmd`, same as `docs/er_diagram.md`).](er_diagram.png){width=50%}
+<p align="center"><img src="er_diagram.png" width="50%" alt="ER diagram (source: `report/er_diagram.mmd`, same as `docs/e"></p>
+
+<p align="center"><em>ER diagram (source: `report/er_diagram.mmd`, same as `docs/er_diagram.md`).</em></p>
 
 Constraints enforce business rules in the database: `price > 0`, `stock >= 0`,
 `quantity > 0`, `rating BETWEEN 1 AND 5`, a `CHECK` on the five order statuses, `UNIQUE`
@@ -107,7 +109,9 @@ The Performance Lab's "index off" mode runs `BEGIN; DROP INDEX ...; EXPLAIN ANAL
 <query>; ROLLBACK`, so the database is never left changed; an in-process lock keeps other
 pages' queries out of that temporary drop.
 
-![Shop page: searching "lamp" uses the trigram index through `v_product_catalog`. The home page (`screenshots/home.png`) shows live row counts.](screenshots/shop_search_lamp.png){width=48%}
+<p align="center"><img src="screenshots/shop_search_lamp.png" width="48%" alt="Shop page: searching lamp uses the trigram index through `"></p>
+
+<p align="center"><em>Shop page: searching "lamp" uses the trigram index through `v_product_catalog`. The home page (`screenshots/home.png`) shows live row counts.</em></p>
 
 # 5. Techniques and how they improve the system
 
@@ -115,11 +119,11 @@ pages' queries out of that temporary drop.
 under a shallow tree, so a lookup is a few page reads and a range is one descent plus a
 walk along the leaves. A composite index `(a, b)` is sorted by `a` then `b`, so it serves
 equality on `a` plus a range or ordering on `b`. `INCLUDE` adds non-key columns to the
-leaves so a query can run as an **index-only scan**. B-trees serve E1, E2, E4 and E5 here.
+leaves so a query can run as an **index-only scan**. B-trees serve E1, E2, E4, E5 and E6 here; they make order history 333x faster (9.863 → 0.030 ms), which is what keeps the Shop and order pages interactive.
 
 **Hash indexes** store a hash of the key in buckets: an equality lookup reads one bucket
 page with no tree to descend, but they cannot answer ranges, `ORDER BY` or prefixes, or
-enforce `UNIQUE` (E4). Two supporting types also appear: **GIN trigram** indexes
+enforce `UNIQUE` (E4). Here hash was the fastest equality probe (3.6 µs vs 13.4 µs), but it was not adopted because it cannot enforce UNIQUE. Two supporting types also appear: **GIN trigram** indexes
 (`pg_trgm`, E3) index every three-character substring so `ILIKE '%word%'` can use an
 index, and **partial indexes** (E6) cover only rows matching a predicate.
 
@@ -154,6 +158,7 @@ taken from `summary_M.csv`, which divides unrounded means; for times under 0.1 m
 dividing the rounded table values can give a different ratio. Bar charts for every
 experiment are in `results/figures/` (`e1_times.png` to `e6_times.png`, `write_cost.png`,
 `index_sizes.png`); only the scalability chart is reproduced here.
+Plan excerpts come from one extra `EXPLAIN (ANALYZE, BUFFERS)` run made after the timed runs, so their times differ slightly from the table means.
 
 # 7. Results
 
@@ -379,9 +384,13 @@ reusing one random parameter so both runs compare the same query (E4 and correla
 are shown from stored results). The Seller Dashboard ranks sellers from `v_seller_sales`
 (cached for five minutes) and shows one seller's totals, monthly revenue and top products.
 
-![Performance Lab, E3 with the same keyword ("Hanger"): index off 40.57 ms (Seq Scan), index on 1.71 ms (trigram Bitmap Index Scan). Single live runs are noisier than the 30-run benchmark.](screenshots/perf_lab_e3_on_off.png){width=50%}
+<p align="center"><img src="screenshots/perf_lab_e3_on_off.png" width="50%" alt="Performance Lab, E3 with the same keyword (Hanger): index "></p>
 
-![Seller Dashboard for the top seller by revenue (totals and monthly revenue; the page continues with a top products table).](screenshots/seller_dashboard.png){width=40%}
+<p align="center"><em>Performance Lab, E3 with the same keyword ("Hanger"): index off 40.57 ms (Seq Scan), index on 1.71 ms (trigram Bitmap Index Scan). Single live runs are noisier than the 30-run benchmark.</em></p>
+
+<p align="center"><img src="screenshots/seller_dashboard.png" width="40%" alt="Seller Dashboard for the top seller by revenue (totals and m"></p>
+
+<p align="center"><em>Seller Dashboard for the top seller by revenue (totals and monthly revenue; the page continues with a top products table).</em></p>
 
 # 9. Storage and write cost
 
@@ -448,7 +457,9 @@ reloads the database at each scale and finishes back at M. Row counts are from
 | E3 | none | 1.952 | 19.703 | 28.572 |
 | E3 | trgm_gin | 0.057 | 0.589 | 2.000 |
 
-![Median time vs table size, no index vs best index (log scale)](../results/figures/scalability.png){width=78%}
+<p align="center"><img src="../results/figures/scalability.png" width="78%" alt="Median time vs table size, no index vs best index (log scale"></p>
+
+<p align="center"><em>Median time vs table size, no index vs best index (log scale)</em></p>
 
 From M to L the rows grow 3.33 times but the unindexed medians grow only 2.4 times (E1),
 2.2 times (E2) and 1.45 times (E3), so the L times look faster per row than S and M (see
