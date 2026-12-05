@@ -30,7 +30,7 @@ def scratch_rows(test_db):
         c.execute("DELETE FROM sellers")
 
 
-@pytest.mark.parametrize("page", ["app/app.py", "app/pages/1_Shop.py",
+@pytest.mark.parametrize("page", ["app/Home.py", "app/pages/1_Shop.py",
                                   "app/pages/2_Seller_Dashboard.py",
                                   "app/pages/3_Performance_Lab.py"])
 @pytest.mark.parametrize("seeded", [False, True])
@@ -42,7 +42,7 @@ def test_pages_run_without_exception(test_db, monkeypatch, request, page, seeded
     at = AppTest.from_file(os.path.join(ROOT, page), default_timeout=30).run()
     assert not at.exception, [e.value for e in at.exception]
     assert not at.error, [e.value for e in at.error]
-    expected = {"app/app.py": "Marketplace", "app/pages/1_Shop.py": "Shop",
+    expected = {"app/Home.py": "Marketplace", "app/pages/1_Shop.py": "Shop",
                 "app/pages/2_Seller_Dashboard.py": "Seller Dashboard",
                 "app/pages/3_Performance_Lab.py": "Performance Lab"}[page]
     assert expected in at.title[0].value
