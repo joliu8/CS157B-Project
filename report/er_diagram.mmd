@@ -1,0 +1,61 @@
+erDiagram
+    CUSTOMERS ||--o{ ORDERS : places
+    CUSTOMERS ||--o{ REVIEWS : writes
+    SELLERS ||--o{ PRODUCTS : lists
+    CATEGORIES ||--o{ PRODUCTS : classifies
+    CATEGORIES |o--o{ CATEGORIES : "parent of"
+    PRODUCTS ||--o{ ORDER_ITEMS : "appears in"
+    ORDERS ||--|{ ORDER_ITEMS : contains
+    PRODUCTS ||--o{ REVIEWS : "reviewed in"
+
+    CUSTOMERS {
+        bigint customer_id PK
+        text email UK
+        text full_name
+        text city
+        text state
+        timestamp created_at
+    }
+    SELLERS {
+        bigint seller_id PK
+        text name
+        text email UK
+        text city
+        text state
+        timestamp created_at
+    }
+    CATEGORIES {
+        bigint category_id PK
+        text name UK
+        bigint parent_id FK
+    }
+    PRODUCTS {
+        bigint product_id PK
+        bigint seller_id FK
+        bigint category_id FK
+        text name
+        text description
+        numeric price
+        int stock
+        timestamp created_at
+    }
+    ORDERS {
+        bigint order_id PK
+        bigint customer_id FK
+        timestamp order_date
+        text status
+    }
+    ORDER_ITEMS {
+        bigint order_id PK, FK
+        bigint product_id PK, FK
+        int quantity
+        numeric unit_price
+    }
+    REVIEWS {
+        bigint review_id PK
+        bigint product_id FK
+        bigint customer_id FK
+        smallint rating
+        text body
+        timestamp created_at
+    }
