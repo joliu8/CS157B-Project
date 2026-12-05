@@ -15,8 +15,10 @@ Streamlit app (Shop, Seller Dashboard, Performance Lab) that shows the effect of
 
 - macOS or Linux with a shell (bash)
 - PostgreSQL 16 with the `pg_trgm` contrib extension (the `postgresql@16` Homebrew
-  package includes it). `setup.sh` adds `/opt/homebrew/opt/postgresql@16/bin` to its PATH;
-  on other systems edit the PATH line at the top of `setup.sh`.
+  package includes it). macOS with Homebrew PostgreSQL 16 is the supported setup. The
+  path `/opt/homebrew/opt/postgresql@16/bin` is hardcoded in three places: the PATH line
+  in `setup.sh`, the PATH line in `bench/scalability.sh`, and `PG_BIN` in
+  `tests/conftest.py` (which `tests/test_bench.py` imports). On other installs, edit all three.
 - Python 3.12 or newer
 - Python packages from `requirements.txt` (psycopg 3, Faker, pandas, matplotlib, Streamlit, pytest)
 
@@ -55,7 +57,8 @@ dataset is regenerated from the seed by `setup.sh`.
 
 All commands run from the repo root.
 
-**Tests** (they use their own `marketplace_test` database, which they drop and recreate):
+**Tests** (they use their own scratch databases `marketplace_test`, `marketplace_test_bench` and
+`marketplace_test_e6`, which they drop and recreate):
 
 ```bash
 .venv/bin/pytest -q
@@ -65,8 +68,11 @@ All commands run from the repo root.
 
 ```bash
 .venv/bin/python -m bench.run_benchmarks                 # all experiments E1-E6 plus extras
-.venv/bin/python -m bench.run_benchmarks --only E1,E2    # a subset (no extras)
+.venv/bin/python -m bench.run_benchmarks --only E1,E2 --results-dir /tmp/bench_out   # a subset (no extras)
 ```
+
+Warning: without `--results-dir`, a run writes into `results/` and overwrites the committed
+CSVs and plans that the report cites. Point `--results-dir` somewhere else when experimenting.
 
 Options: `--only IDS`, `--runs N` (default 30), `--warmups N` (default 3),
 `--scale-label LABEL` (default M; names the output files), `--db NAME` (default `$PGDATABASE`),
@@ -77,16 +83,19 @@ Options: `--only IDS`, `--runs N` (default 30), `--warmups N` (default 3),
   restores the demo indexes afterwards.
 - The storage and write-cost extras (`storage.csv`, `write_cost.csv`) run only on a full
   run without `--only`.
-- A full run at scale M takes a long time (roughly an hour or more): the unindexed
-  `E5_correlated` query alone takes about 90 s per run. Use `--only` or `--runs` to shorten it.
+- A full run at scale M takes roughly 10-15 minutes, mostly because the unindexed
+  `E5_correlated` query takes about 92 s per run (1 warm-up plus 5 runs is about 9 minutes
+  by itself). Use `--only` or `--runs` to shorten it. All timings here are approximate.
 - Output goes to `results/`: `runs_*.csv`, `summary_*.csv`, `summary_by_class_*.csv`,
   `index_sizes.csv`, `storage.csv`, `write_cost.csv` and one plan text file per variant in
   `results/plans/`.
+- The committed `results/` came from `bench/scalability.sh` at scales S, M and L with
+  seed 157. The app and the report use scale M.
 - `customers_email_test` is a helper table created by the benchmark for experiment E4 (hash
   vs B-tree on email). It is not part of the application schema.
 
 **Scalability** (E1-E3 at S and L, then a full run at M; it resets `$PGDATABASE` several
-times and takes a long time):
+times; it takes roughly 20-30 minutes including the data loads):
 
 ```bash
 bench/scalability.sh
